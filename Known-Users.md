@@ -1,0 +1,18 @@
+Some known users of phase4 - mostly in the context of Peppol - are (in alphabetical order):
+
+* A-Cube S.r.l. (IT) - https://acubeapi.com/
+* Bundesrechenzentrum / Federal Computing Center (AT) - https://www.brz.gv.at/
+* DE4A (EU project) - http://www.de4a.eu/
+* ecosio GmbH (AT) - https://ecosio.com/
+* Fitek AS (EE) - https://fitek.com/
+* Formware GmbH (DE) - https://www.formware.de/
+* GHX LLC (UK) - https://www.ghx.com/
+* Qvalia Group AB (SE) - https://qvalia.com/
+* Storecove (Global) - https://www.storecove.com/
+* Strands (ES) - https://strands.com/
+* T-Systems Multimedia Solutions GmbH (DE) - https://www.t-systems-mms.com
+* Telema AS (EE) - https://telema.com/
+* TOOP4EU (EU project) - http://toop.eu/
+* unifiedpost group (BE) - https://www.unifiedpost.com/
+
+If you are a phase4 user and want to be listed here, write me an email to phase4[at]helger[dot]com

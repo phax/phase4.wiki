@@ -1,5 +1,7 @@
 phase4 was originally developed for usage in the [Peppol](https://www.peppol.eu) eDelivery network.
 
+This solution is Peppol compliant since 2019. See the test report at https://github.com/phax/phase4/blob/master/docs/Peppol/TestBedReport-POP000306-20190906T103327.pdf
+
 ## Peppol Prerequisites
 
 To perform testing with Peppol you **MUST** have a valid Peppol certificate.

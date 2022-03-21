@@ -2,10 +2,14 @@ To handle common parts of AS4 PModes this project uses so called "profiles". Cur
 
 ## Supported Profiles out of the box
 
-* CEF with ID `cef` in submodule `phase4-profile-cef` - see https://ec.europa.eu/cefdigital/wiki/display/CEFDIGITAL/eDelivery+AS4+-+1.14 for the full specification
-* Peppol with ID `peppol` in submodule `phase4-profile-peppol` - see https://docs.peppol.eu/edelivery/as4/specification/ for the full specification
-  * See [[Peppol]] for further explanations
-* ENTSOG with ID `entsog` in submodule `phase4-profile-entsog` - see https://www.entsog.eu/interoperability-and-data-exchange-nc for the full specification
+* Peppol with ID `peppol` in submodule `phase4-profile-peppol`
+  * Source: https://docs.peppol.eu/edelivery/as4/specification/ for the full specification
+  * See [[Profile Peppol]] for further explanations
+* CEF with ID `cef` in submodule `phase4-profile-cef`
+  * Source: https://ec.europa.eu/cefdigital/wiki/display/CEFDIGITAL/eDelivery+AS4+-+1.14 for the full specification
+  * See [[Profile CEF]] for further explanations
+* ENTSOG with ID `entsog` in submodule `phase4-profile-entsog`
+  * Source: https://www.entsog.eu/interoperability-and-data-exchange-nc for the full specification
 
 ## Using predefined profiles
 

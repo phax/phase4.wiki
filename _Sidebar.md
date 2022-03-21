@@ -2,8 +2,11 @@
 
 * [[Home]]
 * [[Configuration]]
-* [[Development]]
 * [[Profiles]]
-  * [[Peppol]]
+  * [[Profile CEF]]
+  * [[Profile Peppol]]
+* [[Development]]
+* [[Known Users]]
 * [[News and noteworthy]]
 * [[License]]
+* [[Known Limitations]]
