@@ -1,6 +1,13 @@
 phase4 was originally developed for usage in the [Peppol](https://www.peppol.eu) eDelivery network.
 
+Underlying specification: https://docs.peppol.eu/edelivery/as4/specification/ for the full specification
+
 This solution is Peppol compliant since 2019. See the test report at https://github.com/phax/phase4/blob/master/docs/Peppol/TestBedReport-POP000306-20190906T103327.pdf
+
+## AS4 Profiles
+
+This submodule comes with one profile only:
+* ID `peppol`
 
 ## Peppol Prerequisites
 

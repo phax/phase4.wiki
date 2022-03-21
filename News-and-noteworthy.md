@@ -1,5 +1,8 @@
 ## Releases
 
+* v1.3.6 - work in progress
+    * Moved all the documentation into a Wiki for better structuring of information
+    * Added support for a CEF two-corner profile. See [issue #79](https://github.com/phax/phase4/issues/79). Thx @Nagendra-Naidu1629
 * v1.3.5 - 2021-12-21
     * Updated to Log4J 2.17.0 for security reasons (CVE-2021-45105) - see https://logging.apache.org/log4j/2.x/security.html
 * v1.3.4 - 2021-12-14
@@ -9,14 +12,14 @@
     * Updated to WSS4J 2.4.0
     * Updated to xmlsec 2.3.0
     * Fixed a typo in method name of class `AbstractPeppolUserMessageBuilder` (missing `p` of `endpoint`)
-    * Fixed the interface name from `IPhase4PeppolValidatonResultHandler` to `IPhase4PeppolValidationResultHandler` (see [issue #68](https://github.com/phax/phase4/issues/68))
+    * Fixed the interface name from `IPhase4PeppolValidatonResultHandler` to `IPhase4PeppolValidationResultHandler`. See [issue #68](https://github.com/phax/phase4/issues/68).
     * Updated the Maven JAXB2 plugin so that it also build with Java 17
 * v1.3.2 - 2021-09-27
     * Updated to ph-web 9.6.1
     * Updated to phive-rules 2.1.7
     * Updated to xmlsec 2.2.3 (security fix)
     * Allowing to set the "RefToMessageId" in the client sender builders
-    * Improved the error handling of `ISOAPHeaderElementProcessor` invocations (see [issue #52](https://github.com/phax/phase4/issues/52))
+    * Improved the error handling of `ISOAPHeaderElementProcessor` invocations. See [issue #52](https://github.com/phax/phase4/issues/52).
 * v1.3.1 - 2021-05-21
     * Updated to xmlsec 2.2.2
     * Added the possibility to provide the content ID in the Peppol AS4 sender
