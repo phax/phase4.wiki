@@ -1,0 +1,361 @@
+## Releases
+
+* v1.3.5 - 2021-12-21
+    * Updated to Log4J 2.17.0 for security reasons (CVE-2021-45105) - see https://logging.apache.org/log4j/2.x/security.html
+* v1.3.4 - 2021-12-14
+    * Updated to Log4J 2.16.0 for security reasons (CVE-2021-45046) - see https://www.lunasec.io/docs/blog/log4j-zero-day/
+* v1.3.3 - 2021-12-10
+    * Updated to Log4J 2.15.0 for security reasons (CVE-2021-44228) - see https://www.lunasec.io/docs/blog/log4j-zero-day/
+    * Updated to WSS4J 2.4.0
+    * Updated to xmlsec 2.3.0
+    * Fixed a typo in method name of class `AbstractPeppolUserMessageBuilder` (missing `p` of `endpoint`)
+    * Fixed the interface name from `IPhase4PeppolValidatonResultHandler` to `IPhase4PeppolValidationResultHandler` (see [issue #68](https://github.com/phax/phase4/issues/68))
+    * Updated the Maven JAXB2 plugin so that it also build with Java 17
+* v1.3.2 - 2021-09-27
+    * Updated to ph-web 9.6.1
+    * Updated to phive-rules 2.1.7
+    * Updated to xmlsec 2.2.3 (security fix)
+    * Allowing to set the "RefToMessageId" in the client sender builders
+    * Improved the error handling of `ISOAPHeaderElementProcessor` invocations (see [issue #52](https://github.com/phax/phase4/issues/52))
+* v1.3.1 - 2021-05-21
+    * Updated to xmlsec 2.2.2
+    * Added the possibility to provide the content ID in the Peppol AS4 sender
+    * Changed the layout of the default, random Content-IDs to match RFC 822
+    * The error handling of the SPI invocations was improved
+    * `AS4MessageProcessorResult.createFailure` now also takes empty arguments
+    * Extended the internal API of `AS4XServletHandler` to make calls from the outside simpler
+    * Added a new class `AS4DumpReader` that can be helpful in reading dumped ".as4in" messages at a later point in time
+* v1.3.0 - 2021-05-02
+    * Updated to ph-commons 10.1
+    * Moved the classes `AS4IncomingDumperFileBased`, `AS4OutgoingDumperFileBased` and `AS4RawResponseConsumerWriteToFile` from package `com.helger.phase4.servlet.dump` to package `com.helger.phase4.dump`. The old classes remain there, but deprecated.
+    * `IAS4IncomingDumper.onEndRequest` is only called if `onNewRequest` returned a non-null stream
+    * Improved logging in case of failed sending prerequisites
+    * Changed from `Offset(Date|Time|DateTime)` to `XMLOffset(Date|Time|DateTime)` where the message exchange is affected
+    * The JAXB implementation must now explicitly be added to an application `pom.xml` e.g. like this:
+```xml
+<dependency>
+  <groupId>com.sun.xml.bind</groupId>
+  <artifactId>jaxb-impl</artifactId>
+</dependency>
+```
+        
+* v1.2.0 - 2021-03-28
+    * Added the response AS4 Message ID as parameter to `IAS4ServletMessageProcessorSPI.processAS4ResponseMessage`
+    * Renamed class `EAS4IncomingMessageMode` to `EAS4MessageMode`
+    * Extended `IAS4OutgoingDumper` API with an `EAS4MessageMode` param
+    * Extended the `IAS4MessageState` with "ref to message ID" and "message timestamp"
+* v1.1.1 - 2021-03-23
+    * Made the AS4 message ID suffix customizable (see [issue #50](https://github.com/phax/phase4/issues/50)) using `MessageHelperMethods.setCustomMessageIDSuffix(String)`
+* v1.1.0 - 2021-03-22
+    * Updated to ph-commons 10
+    * Changed from `Local(Date|Time|DateTime)` to `Offset(Date|Time|DateTime)` where the message exchange is affected
+* v1.0.0 - 2021-03-10
+    * Updated to phive-rules 2.0.5 with the more lightweight Peppol validation
+    * Changed the default timeout of the Peppol HTTP settings from 100 seconds to 300 seconds (5 minutes) to comply with the TIA requirements
+    * Added new submodule `phase4-spring-boot-demo` kindly provided by [@jmrleal](https://github.com/jmrleal) from [Opensoft](https://www.opensoft.pt)
+* v1.0.0-rc1 - 2021-02-17
+    * Updated to peppol-commons 8.4.0
+    * The configuration files `private-crypto.properties`, `crypto.properties`, `private-as4.properties` and `as4.properties` are no longer read
+    * The configuration properties `server.debug`, `server.production`, `server.nostartupinfo`, `server.datapath`, `server.profile`, `server.incoming.duplicatedisposal.minutes` and `server.address` are no longer supported
+    * Removed all deprecated elements
+    * Extended the API of `ESimpleUserMessageSendResult`
+    * Added `AbstractAS4UserMessageBuilder.sendMessageAndCheckForReceipt` overload with an exception consumer (see [issue #48](https://github.com/phax/phase4/pull/48))
+* v0.14.0 - 2021-01-27
+    * Changed the default directory structure of the incoming and outgoing dumper as well as the raw response consumer to have subdirectories for year, month and day of month
+    * Extended `Phase4OutgoingAttachment` to also have a `Charset` parameter. Thanks to [@pavelrotek](https://github.com/pavelrotek) for pointing this out.
+    * `Phase4OutgoingAttachment` can now work on `byte[]` and `File`.
+    * Added support for the ENTSOG AS4 profile (see [issue #46](https://github.com/phax/phase4/pull/46)). Therefore the new submodules `phase4-profile-entsog` as well as `phase4-entsog-client` were added. Thanks to [@pavelrotek](https://github.com/pavelrotek) for providing it.
+    * Removed all elements deprecated in 0.13.x or earlier
+* v0.13.2 - 2021-01-22
+    * Fixed an error that an empty `MessageProperties` element is created which would not be XSD compliant. Thanks to Amish Regmi for pointing this out.
+* v0.13.1 - 2021-01-20
+    * Updated to WSS4J 2.3.1
+    * Updated to ph-web 9.5.2 updating the U-NAPTR lookup code for BDXL lookups
+    * Added new class `EbmsError` to implement `IEbmsError` next to `EEbmsError`
+    * The `AS4RequestHandler` received a `SoapProcessingFinalizedCallback` to be able to get notified on asynchronous processing finalization
+    * Extended `IAS4IncomingProfileSelector` to allow to disable the AS4 profile validation of PModes
+    * Remembering the MessageID earlier in the process, so that error messages can always use the `RefToMessageId` properly
+    * Fine-tuned the CEF and Peppol PMode checks a bit
+* v0.13.0 - 2020-12-11
+    * Extended exception API to that constructors with only another exception are present
+    * Extended the Peppol demo server to store the attachments by default, even if the payload check does not work
+    * Updated to peppol-commons 8.3.1 that fixes the Peppol SBDH `TypeVersion` check
+    * The Peppol client builder no longer sets an invalid default `TypeVersion` in the SBDH
+    * Added new interface `IAS4SenderInterrupt` to allow all sender builders to interrupt sending at a late stage
+    * The HTTP retry settings are now assembled in the class `HttpRetrySettings`
+    * `AbstractAS4Client` is no longer derived from `BasicHttpPoster` but instead has a customizable member that is responsible for the sending. This allows for exchanging the underlying HTTP engine.
+    * The UserMessage builder now has a simplified `sendMessageAndCheckForReceipt` method that does all the success/error checks internally
+    * Extended the `AS4ClientSentMessage` to also contain the HTTP response status line and the response HTTP headers
+    * Added a new interface `IAS4IncomingProfileSelector` to make profile selection customizable
+    * Renamed interface `IIncomingAttachmentFactory` to `IAS4IncomingAttachmentFactory`
+    * Added new abstract base class `AbstractAS4RawResponseConsumer` to customize handling of status line and http headers
+    * `AS4RawResponseConsumerWriteToFile` now logs the status line and the response headers by default (backward incompatible change)
+    * The default filenames created from `AS4RawResponseConsumerWriteToFile` now use the extension `.as4response` instead of `-response.xml` because they are no longer pure XML
+    * Moved method `readCryptoPropertiesFromFile` from `AS4CryptoFactoryPropertiesFile` to `AS4CryptoFactoryProperties`
+* v0.12.6 - 2020-11-25
+    * Updated from "ph-bdve*" to "phive*" - see https://github.com/phax/phive and https://github.com/phax/phive-rules for details
+* v0.12.5 - 2020-11-25
+    * Updated to peppol-commons 8.3.0
+* v0.12.4 - 2020-11-18
+    * Remembering the original compression state of incoming attachments
+    * Updated to ph-bdve-rules 1.0.14 including Peppol Fall 2020 release corrigendum
+* v0.12.3 - 2020-11-06
+    * The `phase4-server-webapp` project now also stores all incoming messages to the dump path
+    * Ensure the incoming dumper `AS4IncomingDumperFileBased` creates a unique filename by default
+    * Allow an empty AS4 Conversation ID in a UserMessage
+    * Ensuring that outgoing messages can be dumped, even if retries is set to 0 (see [issue #43](https://github.com/phax/phase4/issues/43))
+* v0.12.2 - 2020-10-05
+    * Extended the `IPhase4PeppolIncomingSBDHandlerSPI` interface to be able to reject messages on the AS4 layer
+    * Updated to ph-bdve-rules 1.0.8
+* v0.12.1 - 2020-09-28
+    * Updated to peppol-commons 8.2.4
+    * Made the value checks when reading Peppol SBDH documents customizable via `Phase4PeppolServletConfiguration.setPerformSBDHValueChecks`
+    * Extended the Peppol client sender API to easily send special binary and text payload
+* v0.12.0 - 2020-09-22
+    * Extended the `IPModeResolver` to also contain the agreementRef value (for ENTSOG) - backwards incompatible change
+    * Added support for custom "Part properties" in `IAS4Attachment` (for ENTSOG)
+    * The sending date and time of the AS4 message can now be configured in the client
+    * Made class `PMode` more static (see [issue #41](https://github.com/phax/phase4/issues/41))
+    * `PModeValidationException` is now a subclass of `Phase4Exception`
+    * Added setters to some PMode related domain classes
+    * A default serialization of the PMode objects as JSON is available (see [issue #40](https://github.com/phax/phase4/issues/40))
+    * The internal interface `IAS4MessageState` is now standalone
+    * Made the incoming message metadata in class `AS4XServletHandler` easily customizable.
+    * Made truststore accessible through `IAS4CryptoFactory`
+    * Added new interface `IAS4UserMessageConsumer`
+    * Extended API to make PullRequest sending simpler
+    * Moved shared fields from `AbstractAS4UserMessageBuilder` to `AbstractAS4MessageBuilder`
+    * Added new sanity builder for AS4 Pull Requests using `Phase4Sender.builderPullRequest()`
+    * Changed `PMode IAS4ServletPullRequestProcessorSPI.processAS4UserMessage` to `IPMode IAS4ServletPullRequestProcessorSPI.findPMode`
+* v0.11.1 - 2020-09-17
+    * Updated to Jakarta JAXB 2.3.3
+    * Updated to ph-sbdh 4.1.1
+    * Updated to peppol-commons 8.2.2
+* v0.11.0 - 2020-09-08
+    * Extracted new enum `ECryptoKeyIdentifierType` to make the key information type customizable
+    * Reworked the configuration so that system properties and environment variables can also be used
+    * The class `AS4Configuration` is now the primary source for configuration stuff
+    * Class `AS4ServerConfiguration` was deleted
+    * Extracted the class `AS4CryptoFactoryProperties` as the base class for `AS4CryptoFactoryPropertiesFile`
+    * Deprecated class `AS4CryptoFactoryPropertiesFile` in favour of `AS4CryptoFactoryProperties`
+    * The file `crypto.properties` is considered deprecated. All values should be placed now in `phase4.properties`.
+    * By default the "in memory" managers are enabled. To disable this, add `phase4.manager.inmemory=false` in your configuration.
+    * Dumping interfaces no longer implement `Serializable`
+    * Added missing `onEndRequest` call to the outgoing dumper when sending responses
+* v0.10.6 - 2020-09-03
+    * The CEF client now has support for OASIS BDXR SMP v2
+    * The signature canonicalization method can now be customized
+    * Created new submodule `phase4-dynamic-discovery` that contains the shared parts used for dynamic discovery with SML and SMP
+    * `phase4-peppol-client` and `phase4-cef-client` use the classes from `phase4-dynamic-discovery` - backwards incompatible change
+* v0.10.5 - 2020-08-30
+    * Updated to ph-commons 9.4.7
+    * Updated to ph-oton 8.2.6
+    * Updated to peppol-commons 8.1.7
+    * Replaced `AS4WorkerPool` with `PhotonWorkerPool`
+    * Improved validation of Peppol requirements for incoming messages, if the correct AS4 Profile "peppol" is selected
+    * Using Java 8 date and time classes for JAXB created classes
+* v0.10.4 - 2020-07-22
+    * Extracted `IAS4ProfileManager` interface
+    * Added profile manager to the `IManagerFactory` interface
+    * Reworked the WSS4J initialization code to try to avoid the WSS-660 issue
+* v0.10.3 - 2020-07-15
+    * Updated to ph-commons 9.4.6
+    * Added `AS4ServerInitializer.shutdownAS4Server` to gracefully unschedule all jobs
+    * Improved customizability of the `Phase4CEFSender` to define if the `@type` attribute should be emitted or not
+    * Fixed an invalid `Content-Type` parsing issue, if an empty parameter is contained
+* v0.10.2 - 2020-07-07
+    * Fixed an UnsupportedOperationException when AS4 HTTP Debugging was enabled AND an outgoing dumper was registered (see [issue #39](https://github.com/phax/phase4/issues/39))
+    * Extended Peppol SBDH based builder to set the identifiers from the SBDH (see [issue #22](https://github.com/phax/phase4/issues/22))
+    * Moved the `HttpClientFactory` setting one class up from `AbstractAS4UserMessageBuilder` to `AbstractAS4MessageBuilder`
+    * Improved the configurability of the dumpers   
+* v0.10.1 - 2020-06-24
+    * Added the possibility to provide a custom VESRegistry to the Peppol client to provide additional validation rules
+    * Changed the method `IAS4DuplicateManager` method `findFirst` to `getItemOfMessageID` to be implementable in different ways
+    * Updated to WSS4J 2.3.0 and XMLSec 2.2.0
+    * Using `ph-xsds-xlink` and `ph-xsds-xml` for a shared "XLink" JAXB artefact
+* v0.10.0 - 2020-06-08
+    * Updated to ph-bdve 6.0.0
+    * Merged `phase4-servlet` into `phase4-lib`; therefore dropped `phase4-servlet` submodule
+    * Moved internal classes to new packages: `BasicHttpPoster`, `AS4BidirectionalClientHelper`
+    * Added a new class `Phase4Sender` that does offer sending capabilities with the builder pattern
+    * All the client builders were unified - that creates incompatible name changes to `Phase4PeppolSender` (as in `setSenderPartyID` &rarr; `senderPartyID`)
+    * Extracted `IAS4TimestampManager` to be able to provide custom timestamps 
+* v0.9.17 - 2020-05-27
+    * Changed Maven groupId to `com.helger.phase4`
+    * Updated to ph-commons 9.4.4
+* v0.9.16 - 2020-05-20
+    * Becoming more specific in thrown exceptions. Avoiding all "throws Exception"
+    * Fixed a potential concurrency error in `IPModeManager` implementations when calling "createOrUpdatePMode"
+    * Fixed a potential concurrency error in `AS4CryptoFactoryPropertiesFile.getDefaultInstance()`
+    * Added new class `Phase4OutgoingAttachment` for easier creation of outgoing attachments
+    * Extended the `Phase4CEFSender` to handle multiple attachments. 
+    * Extended the `Phase4CEFSender` to allow overriding "Action" and "Service" 
+* v0.9.15 - 2020-05-19
+    * Increased customizability of `AS4XServletHandler`
+    * Added a new submodule `phase4-cef-client` for easy sending using the CEF profile
+    * Note: this version had a problem when deploying to Maven Central - **so it's binary representation is broken**
+* v0.9.14 - 2020-04-28
+    * Updated to WSS4J 2.2.5
+    * Updated to ph-commons 9.4.1
+    * Improved configurability of `MetaAS4Manager`
+    * Moved callback interface `IPhase4PeppolResponseConsumer` to `IAS4RawResponseConsumer` in `phase4-lib` 
+    * Moved callback interface `IPhase4PeppolSignalMessageConsumer` to `IAS4SignalMessageConsumer` in `phase4-lib`
+    * Moved `Phase4PeppolSender.parseSignalMessage` to class `AS4IncomingHandler` in `phase4-servlet`
+    * Removed the check for the `refToMessageInError` attribute when receiving "Error SignalMessages"
+* v0.9.13 - 2020-03-17
+    * Moved `originalSender` and `finalRecipient` tests to the CEF and Peppol profiles (see [issue #33](https://github.com/phax/phase4/issues/33))
+    * Added new class `AS4ProfileSelector` for more flexible profile selection
+    * Added possibility for dumping the created SBDH in `Phase4PeppolSender.Builder` (see [issue #34](https://github.com/phax/phase4/issues/34))
+    * Made the setter of `Phase4PeppolServletMessageProcessorSPI` chainable
+    * Extracted class `Phase4PeppolReceiverCheckData` to make the consistency check more flexible.
+* v0.9.12 - 2020-03-09
+    * Fixed potential NPE in error case (see [issue #32](https://github.com/phax/phase4/issues/32))
+    * Fixed the setting of the `originalSender` and the `finalRecipient` message properties for Peppol. The `type` attribute must contain the identifier scheme.
+* v0.9.11 - 2020-03-03
+    * Updated to ph-web 9.1.10
+    * Propagating processing errors to the client (see [issue #30](https://github.com/phax/phase4/issues/30)) - thanks to https://github.com/RovoMe
+    * Replaced the unchecked `AS4BadRequestException` with the checked `Phase4Exception` (backwards incompatible change)
+* v0.9.10 - 2020-02-16
+    * Fixed a stupid error in the demo code that prohibits the correct receiver check activation - see https://github.com/phax/phase4/commit/796c054d972562d31fe33597b8f7938081b8183e for the resolution
+    * Invoking the `AS4RequestHandler` error consumer also on asynchronous processing
+    * Extended the error consumer interface of `AS4RequestHandler` from `Consumer` to `IAS4RequestHandlerErrorConsumer` (backwards incompatible change)
+    * Extended the message metadata class `AS4IncomingMessageMetadata`
+    * Updated to ph-web 9.1.9
+* v0.9.9 - 2020-02-09
+    * Removed the methods deprecated in v0.9.8
+    * Updated to peppol-commons 8.x
+    * Extended `Phase4PeppolEndpointDetailProviderSMP` API
+    * Added new subproject `phase4-peppol-server-webapp` with a demo server for receiving messages via Peppol
+    * Extended `IAS4IncomingDumper` API with an "end request" notifier
+    * The asynchronous response now also uses the outgoing dumper
+    * Merged two methods in class `IAS4ResponseAbstraction` into one (backwards incompatible change)
+    * Invoking the outgoing dumper also for responses sent for incoming messages
+* v0.9.8 - 2020-01-29
+    * Added possibility to use external message ID in Peppol client
+    * Added new classes `AS4IncomingDumperSingleUse` and `AS4OutgoingDumperSingleUse` for easier per-call dumping
+    * Peppol client now has an additional callback to retrieve the AS4 URL where the message is send to
+    * No longer throwing an exception if `phase4.properties` is not available. Changed to a warning.
+    * Added new class `AS4IncomingMessageMetadata` to hold metadata for each incoming message
+    * The `IAS4ServletMessageProcessorSPI` API was modified to now include `IAS4IncomingMessageMetadata` (backwards incompatible change)  
+    * The `IPhase4PeppolIncomingSBDHandlerSPI` API was modified to now include `IAS4IncomingMessageMetadata` as well as `PeppolSBDHDocument`, `Ebms3UserMessage` and `IAS4MessageState` (backwards incompatible change)  
+    * The `IAS4IncomingDumper` API was modified to now include `IAS4IncomingMessageMetadata` (backwards incompatible change)  
+    * Added the original (potentially encrypted) SOAP document into `IAS4MessageState`
+    * Renamed type `ESOAPVersion` to `ESoapVersion` (backwards incompatible change)
+    * Method names in `IAS4ClientBuildMessageCallback` changed to use `Soap` instead of `SOAP`
+    * Extended `IAS4ServletMessageProcessorSPI` with a possibility to process the response message send out
+    * Renamed `AS4CryptoFactory` to `AS4CryptoFactoryPropertiesFile` (backwards incompatible change)
+* v0.9.7 - 2020-01-20
+    * Removed the default configuration files from `phase4-peppol-client`
+    * Added the new submodule `phase4-peppol-servlet` with the Peppol specific receiving stuff
+    * Extracted interface `IAS4Attachment` from `WSS4JAttachment` for read-only access
+    * Fixed NPE when receiving an attachment without a "Content-ID"
+    * Removed all deprecated and unused methods from previous versions
+    * Extracted `IAS4CryptoFactory` interface for broader usage
+    * Added possibility to use a preconfigured receiver AP certificate and endpoint URL for the Peppol client
+    * Changed `IPhase4PeppolValidatonResultHandler` to be an empty interface and `Phase4PeppolValidatonResultHandler` is the default implementation
+    * The base class of `Phase4PeppolException` changed from `Exception` to `Phase4Exception`
+    * Incoming messages are checked via against the values configured in class `Phase4PeppolServletConfiguration`
+    * For security reasons the dependency to the XML pull parser "woodstox" was removed
+    * For security reasons the dependency to the DNS library "dnsjava" was removed
+    * Added the new class `AS4CryptoFactoryInMemoryKeyStore` that takes an in-memory key store and trust store (see [issue #28](https://github.com/phax/phase4/issues/28))
+    * Updated to peppol-commons 7.0.6 with more flexible SMP client API
+    * `SOAPHeaderElementProcessorRegistry` is no longer a singleton
+    * The Peppol client can now handle Receipts that are MIME encoded
+    * The Peppol client now verifies the signatures of the response messages
+    * The Peppol client now honours the "incoming dumper" for the response messages
+* v0.9.6 - 2019-12-12
+    * Removed the "ExceptionCallback" from `Phase4PeppolSender`
+    * Changed the data types of "ResponseConsumer" and "SignalMsgConsumer" from `Phase4PeppolSender` to be able to throw exception (binary incompatible change)
+    * Added the possibility to configure the keystore without the need of having the `crypto.properties` file
+    * Extracted interface `IMPCManager` from `MPCManager` and using it internally
+    * Extracted interface `IPModeManager` from `PModeManager` and using it internally
+    * The method `IPModeManager.validatePMode` now throws a checked `PModeValidationException` exception (incompatible change)
+    * Added the possibility to customize the outgoing dumper in class `Phase4PeppolSender`
+    * Added specific `Phase4PeppolSMPException` for SMP lookup errors (incompatible change)
+    * Extracted interface `IAS4DuplicateManager` from `AS4DuplicateManager` and using it internally
+    * Added the possibility to send pre-build SBDH messages (see [issue #22](https://github.com/phax/phase4/issues/22)) (binary incompatible change)
+    * Added support for creating in-memory managers only, using the system property `phase4.manager.inmemory`
+    * Parameter type of `IAS4IncomingDumper.onNewRequest` changed to `HttpHeaderMap` (incompatible change)
+    * Made `AS4RequestHandler` usage more flexible to not solely rely on the Servlet API
+    * New logo thanks to Maria Petritsopoulou - http://stirringpixels.com/
+* v0.9.5 - 2019-11-27
+    * Enforcing the usage of `Phase4PeppolSender.builder()` by making the main sending method private
+    * Updated to peppol-commons 7.0.4 (moved classes `PeppolCerticateChecker` and `EPeppolCertificateCheckResult` there) (incompatible change)
+    * Replaced the Peppol client "certificate consumer" type to be `IPhase4PeppolCertificateCheckResultHandler` (incompatible change)
+* v0.9.4 - 2019-11-20
+    * Updated to ph-commons 9.3.8
+    * Added OCSP/CLR check for Peppol certificates
+    * Added support for validation of outgoing Peppol messages using the default Peppol Schematrons
+    * Extended the Peppol client API a bit for client side validation (see [issue #19](https://github.com/phax/phase4/issues/19))
+    * Outgoing messages now have the User-Agent HTTP header set (see [issue #20](https://github.com/phax/phase4/issues/20))
+    * Fixed a typo in the short name of `EBMS_FAILED_DECRYPTION` (see [issue #21](https://github.com/phax/phase4/issues/21))
+    * Added a new `Builder` class for the Peppol AS4 client - use `Phase4PeppolSender.builder()` to get started
+* v0.9.3 - 2019-11-05
+    * Updated to peppol-commons 7.0.3
+    * Added new subproject `phase4-peppol-client` to easily send AS4 messages to Peppol
+    * Fixed default initiator URL (see [issue #18](https://github.com/phax/phase4/issues/18))
+* v0.9.2 - 2019-10-07
+    * Fixed an invalid assumption in the Peppol PMode validator.
+* v0.9.1 - 2019-09-06 - Peppol conformant
+    * Ignored WSS4J dependency "ehcache" to create smaller deployments
+    * Added new subproject `phase4-profile-peppol` for the Peppol AS4 profile
+    * From Party ID type and To Party ID type can now be set in the client
+    * The service type can now be set in a PMode
+    * Requires ph-commons 9.3.6
+    * Requires ph-web 9.1.3
+    * This is the first version passing the Peppol Testbed v1
+* v0.9.0 - 2019-08-08 - CEF conformant
+    * The GitHub repository was officially renamed to **phase4**
+    * All Maven artifact IDs were renamed from `ph-as4-*` to `phase4-*`
+    * The package names changes from `com.helger.as4.*` to `com.helger.phase4.*`
+    * Updated to WSS4J 2.2.4
+    * Updated to ph-oton 8.2.0
+    * Updated to peppol-commons 7.0.0
+    * Updated to ph-commons 9.3.5
+    * The submodule `ph-as4-esens` was renamed to `phase4-profile-cef`
+    * The AS4 message handler now have a chance to access the received HTTP headers
+    * Renamed `ph-as4-server-webapp-test` to `phase4-test`
+    * Improved Crypto stuff configurability
+    * Renamed `AS4ResourceManager` to `AS4ResourceHelper`
+    * Renamed `AS4Handler` to `AS4RequestHandler`
+    * Reworked client API so that it can be used chainable
+    * Added retry support to clients
+    * Added possibility to dump incoming and outgoing requests using `AS4DumpManager`
+    * This version passes the CEF "AS4 Basic Connectivity Tests"
+    * This version passes the CEF "AS4 Common Profile Test Assertions"
+    * This version passes the CEF "AS4 Four Corner Profile Enhancement Test Assertions" 
+* v0.8.2 - 2019-02-27
+    * Adoptions for integration into TOOP
+* v0.8.1 - 2018-11-26
+    * The web application now uses LOG4J 2.x
+    * Requires at least ph-commons 9.2.0
+    * Added `@type`-fix from https://issues.oasis-open.org/projects/EBXMLMSG/issues/EBXMLMSG-2
+* v0.8.0 - 2018-06-21
+    * Updated to ph-commons 9.1.2
+    * Updated to BouncyCastle 1.59
+    * Updated to WSS4J 2.2.2
+    * Successfully send test messages to AS4.NET and Holodeck 3.x
+* v0.7.0 - 2017-07-24
+    * Added HTTP retry for client
+    * Added server duplicate message detection for incoming messages
+    * `MessageInfo/Timestamp` uses UTC - thanks Sander
+    * Added two-way handling
+    * Fixed bug that Receipt is not signed (if desired)
+    * Removed `PModeConfig` in favor of redundant `PMode` objects
+    * Removed partner handling - not needed anymore 
+    * To be on the safe side, delete all previously created `as4-*.xml` files as there were incompatible changes.
+    * Added a second webapp - one for demo, one for testing
+* v0.6.0 - 2017-01-26
+    * Extracted subproject `ph-as4-servlet` with only the AS4Servlet
+    * Unified the namespaces across the sub-projects
+    * Requires ph-web 8.7.2 or higher
+    * Renamed `ph-as4-server` to `ph-as4-server-webapp-demo`
+* v0.5.0 - 2017-01-18
+    * Initial release
+    * Has everything needs for sending and receiving using the eSENS P-Mode profiles
+    * Basic compatibility with Holodeck 2.1.2 is provided
+    * Supports signed messages
+    * Supports encrypted messages
+    * Supports compressed messages
+    * Targets to be easily integrateable into existing solutions
+    * Requires Java 8 for building and execution
