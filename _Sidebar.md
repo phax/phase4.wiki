@@ -4,6 +4,7 @@
 * [[Configuration]]
 * [[Profiles]]
   * [[Profile CEF]]
+  * [[Profile ENTSOG]]
   * [[Profile Peppol]]
 * [[Development]]
 * [[Known Users]]

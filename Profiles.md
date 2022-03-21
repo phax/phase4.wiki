@@ -3,17 +3,17 @@ Profiles are very similar to PModes but they don't necessarily contain all infor
 
 ## Supported Profiles out of the box
 
-Currently the following profiles are provided out of the box:
+Currently the following profiles are provided out of the box, in alphabetic order:
 
-* Peppol with ID `peppol` in submodule `phase4-profile-peppol`
-  * Source: https://docs.peppol.eu/edelivery/as4/specification/ for the full specification
-  * See [[Profile Peppol]] for further explanations
 * CEF with ID `cef` in submodule `phase4-profile-cef`
   * Source: https://ec.europa.eu/cefdigital/wiki/display/CEFDIGITAL/eDelivery+AS4+-+1.14 for the full specification
   * See [[Profile CEF]] for further explanations
 * ENTSOG with ID `entsog` in submodule `phase4-profile-entsog`
   * Source: https://www.entsog.eu/interoperability-and-data-exchange-nc for the full specification
   * See [[Profile ENTSOG]] for further explanations
+* Peppol with ID `peppol` in submodule `phase4-profile-peppol`
+  * Source: https://docs.peppol.eu/edelivery/as4/specification/ for the full specification
+  * See [[Profile Peppol]] for further explanations
 
 ## Developing custom profiles
 
