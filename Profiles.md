@@ -1,6 +1,9 @@
-To handle common parts of AS4 PModes this project uses so called "profiles". Currently the following profiles are provided out of the box:
+To handle common parts of AS4 PModes this project uses so called "profiles".
+Profiles are very similar to PModes but they don't necessarily contain all information of a PMode but leave room for dynamic injections like certificates or URLs as e.g. required by the Dynamic Discovery mechanism of Peppol.
 
 ## Supported Profiles out of the box
+
+Currently the following profiles are provided out of the box:
 
 * Peppol with ID `peppol` in submodule `phase4-profile-peppol`
   * Source: https://docs.peppol.eu/edelivery/as4/specification/ for the full specification
@@ -10,39 +13,11 @@ To handle common parts of AS4 PModes this project uses so called "profiles". Cur
   * See [[Profile CEF]] for further explanations
 * ENTSOG with ID `entsog` in submodule `phase4-profile-entsog`
   * Source: https://www.entsog.eu/interoperability-and-data-exchange-nc for the full specification
-
-## Using predefined profiles
-
-To use one of these profiles, the respective Maven artifacts must be added as dependencies to your project as in
-
-```xml
-    <dependency>
-      <groupId>com.helger</groupId>
-      <artifactId>phase4-profile-cef</artifactId>
-      <version>x.y.z</version>
-    </dependency>
-```
-
-or
-
-```xml
-    <dependency>
-      <groupId>com.helger</groupId>
-      <artifactId>phase4-profile-peppol</artifactId>
-      <version>x.y.z</version>
-    </dependency>
-```
-
-or
-
-```xml
-    <dependency>
-      <groupId>com.helger</groupId>
-      <artifactId>phase4-profile-entsog</artifactId>
-      <version>x.y.z</version>
-    </dependency>
-```
+  * See [[Profile ENTSOG]] for further explanations
 
 ## Developing custom profiles
 
-If you want to create your own profile, you need to provide an [SPI](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html) implementation of the `phase4-lib` interface `com.helger.phase4.profile.IAS4ProfileRegistrarSPI`. See the above mentioned submodules as examples on how to do that.
+If you want to create your own profile, you need to provide an [SPI](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html) implementation of the `phase4-lib` interface `com.helger.phase4.profile.IAS4ProfileRegistrarSPI`. See the above mentioned predefined profiles as examples on how to do that.
+This is e.g. how it was done in the ENTSOG case: https://github.com/phax/phase4/blob/master/phase4-profile-entsog/src/main/java/com/helger/phase4/profile/entsog/AS4ENTSOGProfileRegistarSPI.java
+
+If you have developed an AS4 profile that you want to share with the community, feel free to ping me. I am always happy to onboard external contributions, as long as you agree to the [[License]] terms.

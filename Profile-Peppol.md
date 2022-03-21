@@ -23,6 +23,16 @@ Peppol has a very limited use of AS4. Some highlights are:
 * The payload is always an SBD envelope (Standard Business Document; mostly wrongly addressed as SBDH - Standard Business Document Header) - same as for Peppol AS2
 * Compression must be supported but can be chosen on the senders discretion
 
+## Maven Coordinates
+
+```xml
+    <dependency>
+      <groupId>com.helger.phase4</groupId>
+      <artifactId>phase4-profile-peppol</artifactId>
+      <version>x.y.z</version>
+    </dependency>
+```
+
 ## Subproject phase4-peppol-client
 
 This subproject is your entry point for **sending** messages into the Peppol eDelivery network.
