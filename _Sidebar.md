@@ -6,6 +6,7 @@
   * [[Profile CEF]]
   * [[Profile ENTSOG]]
   * [[Profile Peppol]]
+* [[Testing]]
 * [[Development]]
 * [[Known Users]]
 * [[News and noteworthy]]
