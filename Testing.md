@@ -13,6 +13,7 @@ This chapter describes, how you can setup a local test system and send something
 * The server part for receiving message is the `phase4-peppol-server-webapp` module
     * Modify the file `src/main/resources/application.properties` according to the rules in [[Configuration]]
         * You need to configure your Peppol AP Test certificate in there
+        * Make sure the property `smp.url` is NOT set or commented out. Otherwise receiver checks are enabled which will reject your message. You may check that the logging entry "Peppol receiver checks are disabled" is present on startup.
     * Start the server locally, by running the Java application `src/test/java/com.helger.phase4.peppol.server.standalone.RunInJettyPHASE4PEPPOL`. This will spawn a local Jetty at port 8080. Please check the logs to see if startup worked. If not, fix the errors :)
         * Hint for all IntelliJ IDE users: the start directory should be the projects directory (the directory that contains `pom.xml`). IntelliJ might use `src` as the default working directory. Please change this.
 * To send a message to your local server, you need to have a client. An example client can be found in the module `phase4-peppol-client` in the class `src/test/java/com.helger.phase4.peppol.MainPhase4PeppolSenderLocalHost8080`.
