@@ -4,7 +4,7 @@ This page tries to give potential ways of testing phase4, especially related to 
 
 ## Testing for Peppol
 
-### Testing locally
+### Testing locally (without an SMP)
 
 This chapter describes, how you can setup a local test system and send something to yourself. This might be a good step to familiarize yourself with the components.
 * Prerequisites:
@@ -23,6 +23,16 @@ This chapter describes, how you can setup a local test system and send something
         * This is the certificate the message gets encrypted with. By default this is my personal certificate. As long as you don't have my private key, you will not be able to decrypt messages and therefore you will receive an error
         * To access your public Peppol AP Test Certificate try this: open your keystore in [KeyStore Explorer](https://keystore-explorer.org). Double click the matching key. In the dialog that appears, click the "PEM" button. This is your public AP Certificate part, that you can paste into this field. It should start with `-----BEGIN CERTIFICATE-----` (followed by a new newline) and end with `-----END CERTIFICATE-----` (with a preceding newline).
     * This is a Java `main` application, so you can just "run" it. If everything worked, you should see `Peppol send result: SUCCESS`
+    
+### Testing with an external application server (without an SMP)
+
+Assuming you successfully ran the previous local test (without an SMP) it's just a few steps to move this onto a server:
+* Build the binary version of the `phase4-peppol-server-webapp` web application (or use a binary version from https://repo1.maven.org/maven2/com/helger/phase4/phase4-peppol-server-webapp/)
+* Deploy that on an existing application server
+    * Make sure the configuration file can be found. See [[Configuration]] for details.
+    * If the configuration property `phase4.endpoint.address` is defined, change it to the new "remote URL" (as in https://yopurserver.example.com/as4).
+* If the start of the phase application was successful, go and try sending to it
+    * Edit the `MainPhase4PeppolSenderLocalHost8080` application from the local testing and change the receiving URL from `http://localhost:8080/as4` to your servers domain
 
 ### Peppol Testbed
 
