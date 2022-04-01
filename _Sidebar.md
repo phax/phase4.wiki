@@ -3,6 +3,7 @@
 * [[Home]]
 * [[Configuration]]
 * [[Profiles]]
+  * [[Profile BPC]]
   * [[Profile CEF]]
   * [[Profile ENTSOG]]
   * [[Profile Peppol]]
