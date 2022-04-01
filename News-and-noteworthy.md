@@ -1,6 +1,6 @@
 ## Releases
 
-* v1.3.6 - work in progress
+* v1.3.6 - 2022-04-02
     * Moved all the documentation into a Wiki for better structuring of information
     * Added new submodule `phase4-profile-bpc` to support the BPC market pilot
     * Added support for a CEF two-corner profile. See [issue #79](https://github.com/phax/phase4/issues/79). Thx @Nagendra-Naidu1629
