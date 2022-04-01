@@ -5,9 +5,11 @@ Profiles are very similar to PModes but they don't necessarily contain all infor
 
 Currently the following profiles are provided out of the box, in alphabetic order:
 
+* BPC in submodule `phase4-profile-bpc` (since v1.3.6)
+  * See [[Profile BPC]] for further details
 * CEF in submodule `phase4-profile-cef`
   * See [[Profile CEF]] for further details
-* ENTSOG in submodule `phase4-profile-entsog`
+* ENTSOG in submodule `phase4-profile-entsog` (since v0.14.0)
   * See [[Profile ENTSOG]] for further details
 * Peppol in submodule `phase4-profile-peppol`
   * See [[Profile Peppol]] for further details
