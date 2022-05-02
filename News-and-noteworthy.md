@@ -2,6 +2,7 @@
 
 * v1.3.7 - work in progress
     * Updated the callback interface of `AS4DumpReader` to be able to decrypt all attachments
+    * The Peppol, BPC and ENTSOG profile now also try to use TLS 1.3 connections
 * v1.3.6 - 2022-04-02
     * Moved all the documentation into a Wiki for better structuring of information
     * Added new submodule `phase4-profile-bpc` to support the BPC market pilot
