@@ -1,8 +1,10 @@
 ## Releases
 
-* v1.3.7 - work in progress
+* v1.3.7 - 2022-05-04
     * Updated the callback interface of `AS4DumpReader` to be able to decrypt all attachments
     * The Peppol, BPC and ENTSOG profile now also try to use TLS 1.3 connections
+    * Added new submodule `phase4-profile-eespa` to support the EESPA AS4 profile
+    * Deprecated class `Phase4PeppolServlet` in favour of `AS4Servlet` because they do the same thing
 * v1.3.6 - 2022-04-02
     * Moved all the documentation into a Wiki for better structuring of information
     * Added new submodule `phase4-profile-bpc` to support the BPC market pilot
