@@ -1,5 +1,7 @@
 ## Releases
 
+* v1.3.8 - 2022-05-06
+    * Reverted the change to try to use TLS 1.3 connections. See [issue #80](https://github.com/phax/phase4/issues/80). Thx @Florianisme
 * v1.3.7 - 2022-05-04
     * Updated the callback interface of `AS4DumpReader` to be able to decrypt all attachments
     * The Peppol, BPC and ENTSOG profile now also try to use TLS 1.3 connections
