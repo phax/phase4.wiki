@@ -1,6 +1,6 @@
 ## Releases
 
-* v1.3.9 - work in progress
+* v1.3.9 - 2022-05-25
     * Updated to xmlsec 2.3.1
     * Updated to peppol-commons 8.7.5 with Peppol Code Lists v8.1
     * Improved the ENTSOG profile to remove some checks
