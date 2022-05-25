@@ -2,6 +2,8 @@
 
 * v1.3.9 - work in progress
     * Updated to xmlsec 2.3.1
+    * Updated to peppol-commons 8.7.5 with Peppol Code Lists v8.1
+    * Improved the ENTSOG profile to remove some checks
 * v1.3.8 - 2022-05-06
     * Reverted the change to try to use TLS 1.3 connections. See [issue #80](https://github.com/phax/phase4/issues/80). Thx @Florianisme
 * v1.3.7 - 2022-05-04
