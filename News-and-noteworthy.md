@@ -1,6 +1,7 @@
 ## Releases
 
 * v1.3.10 - 2022-08-17
+    * Updated to peppol-commons 8.7.6 with Peppol Code Lists v8.2
     * Extended API of `AbstractPeppolUserMessageBuilder` to disable the AP receiver certificate check
     * Extended API of `AbstractAS4MessageBuilder` to provide a custom `IHttpPoster` implementation
     * The `httpRetrySettings` of the sending builder are not correctly honoured and not overwritten by the PMode settings
