@@ -1,5 +1,10 @@
 ## Releases
 
+* v1.4.0 - 2022-08-17
+    * Updated to Apache HttpClient v5.x - incompatible change
+    * Updated to peppol-commons 8.8.0
+    * Updated to ph-web 9.7.1
+    * Needed to make the `HttpMimeMessageEntity` constructor protected - use the static `create` method instead
 * v1.3.10 - 2022-08-17
     * Updated to peppol-commons 8.7.6 with Peppol Code Lists v8.2
     * Extended API of `AbstractPeppolUserMessageBuilder` to disable the AP receiver certificate check
