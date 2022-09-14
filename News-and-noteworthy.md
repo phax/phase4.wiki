@@ -2,6 +2,8 @@
 
 * v1.4.1 - work in progress
     * Updated to BouncyCastle 1.71 using the new artefact names `bc*-jdk18on` (instead of the old `bc*-jdk15on`)
+    * Included a small change in `IAS4CryptoFactory` that allows to make the key password flexible per chosen alias
+    * Extended the API in `AS4RawResponseConsumerWriteToFile` to have a callback that receives opened files
 * v1.4.0 - 2022-08-17
     * Updated to Apache HttpClient v5.x - incompatible change
     * Updated to peppol-commons 8.8.0
