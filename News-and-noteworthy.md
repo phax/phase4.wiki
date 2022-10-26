@@ -1,5 +1,7 @@
 ## Releases
 
+* v1.4.2 - work in progress
+    * Fixed an NPE in `AS4RawResponseConsumerWriteToFile` when the file could not be opened for writing
 * v1.4.1 - 2022-10-21
     * Updated to BouncyCastle 1.72 using the new artefact names `bc*-jdk18on` (instead of the old `bc*-jdk15on`)
     * Included a small change in `IAS4CryptoFactory` that allows to make the key password flexible per chosen alias
