@@ -3,7 +3,9 @@
 * v1.4.2 - work in progress
     * Updated to peppol-commons 8.8.1
     * Fixed an NPE in `AS4RawResponseConsumerWriteToFile` when the file could not be opened for writing
-    * Added another overload of `Phase4PeppolSender.Builder.payload(IHasInputStream)` to be more memory efficient 
+    * Added another overload of `Phase4PeppolSender.Builder.payload(IHasInputStream)` to be more memory efficient
+    * Extended API of `EAS4MessageMode` with `isRequest` and `isResponse` methods
+    * Extended API of `AS4IncomingMessageMetadata` to include the request AS4 message ID, if this is for a response message  
 * v1.4.1 - 2022-10-21
     * Updated to BouncyCastle 1.72 using the new artefact names `bc*-jdk18on` (instead of the old `bc*-jdk15on`)
     * Included a small change in `IAS4CryptoFactory` that allows to make the key password flexible per chosen alias
