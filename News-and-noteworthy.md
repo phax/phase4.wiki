@@ -4,6 +4,7 @@
     * Updated to peppol-commons 8.8.1
     * Added new submodule `phase4-eudamed-client` that offers a specific client builder for the CEF profile 
     * Fixed an NPE in `AS4RawResponseConsumerWriteToFile` when the file could not be opened for writing
+    * Allow RSA 1.5 Key Transport Algorithm in WSS4J
     * Added another overload of `Phase4PeppolSender.Builder.payload(IHasInputStream)` to be more memory efficient
     * Extended API of `EAS4MessageMode` with `isRequest` and `isResponse` methods
     * Extended API of `AS4IncomingMessageMetadata` to include the request AS4 message ID, if this is for a response message
