@@ -2,6 +2,7 @@
 
 * v1.4.3 - work in progress
     * Updated to xmlsec 2.3.2
+    * Added new class `Phase4PeppolClientException` for more control over error message handling
 * v1.4.2 - 2022-12-27
     * Updated to peppol-commons 8.8.1
     * Added new submodule `phase4-eudamed-client` that offers a specific client builder for the CEF profile 
