@@ -1,6 +1,6 @@
 ## Releases
 
-* v1.4.3 - work in progress
+* v1.4.3 - 2023-01-12
     * Updated to xmlsec 2.3.2
     * Added new class `Phase4PeppolClientException` for more control over error message handling
 * v1.4.2 - 2022-12-27
