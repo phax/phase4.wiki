@@ -9,6 +9,12 @@
     * Updated to xmlsec 3.0.1
     * Updated to WSS4J 3.0.0
     * Removed deprecated classes and methods
+    * Renamed class `Phase4OutgoingAttachment` to `AS4OutgoingAttachment`
+    * Renamed class `IManagerFactory` to `IAS4ManagerFactory`
+    * Renamed class `ManagerFactoryInMemory` to `AS4ManagerFactoryInMemory`
+    * Renamed class `ManagerFactoryPersistingFileSystem` to `AS4ManagerFactoryPersistingFileSystem`
+    * Renamed class `Phase4Sender` to `AS4Sender`
+    * Renamed class `Phase4KeyStoreCallbackHandler` to `AS4KeyStoreCallbackHandler`
 * v1.4.3 - 2023-01-12
     * Updated to xmlsec 2.3.2
     * Added new class `Phase4PeppolClientException` for more control over error message handling
