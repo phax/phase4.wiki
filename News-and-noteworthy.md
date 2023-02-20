@@ -1,5 +1,14 @@
 ## Releases
 
+* v2.0.0 - work in progress
+    * Using Java 11 as the baseline
+    * Updated to ph-commons 11
+    * Using **Servlet API 4.0.1** as the baseline: **JakartaEE 8, Java 11+, Apache Tomcat v9.x, Jetty 10.0.x**
+    * Using Jakarta Mail 2.0.1 (because Bouncycastle is not yet available for Eclipse Angus)
+    * Using Jakarta Activation 2.0.1
+    * Updated to xmlsec 3.0.1
+    * Updated to WSS4J 3.0.0
+    * Removed deprecated classes and methods
 * v1.4.3 - 2023-01-12
     * Updated to xmlsec 2.3.2
     * Added new class `Phase4PeppolClientException` for more control over error message handling
