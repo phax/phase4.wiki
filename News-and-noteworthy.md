@@ -1,5 +1,9 @@
 ## Releases
 
+* v1.4.4 - work in progress
+    * Added new base interfaces `ICryptoAlgorithm(C14N|Crypt|Sign|SignDigest)` for future usage
+    * Added new enum entry `ECryptoKeyIdentifierType.ISSUER_SERIAL_QUOTE_FORMAT`
+    * Added support for new signing algorithms (`ECDSA with SHA (256|384|512)`, `RSA with SHA (256|384|512) and MGF1` and `RSA with SHA3 (256|384|512) and MGF1`)
 * v1.4.3 - 2023-01-12
     * Updated to xmlsec 2.3.2
     * Added new class `Phase4PeppolClientException` for more control over error message handling
