@@ -1,6 +1,20 @@
 ## Releases
 
-* v1.4.4 - work in progress
+* v2.0.0 - work in progress
+    * Using Java 11 as the baseline
+    * Updated to ph-commons 11
+    * Using **Servlet API 4.0.1** as the baseline: **JakartaEE 8, Java 11+, Apache Tomcat v9.x, Jetty 10.0.x**
+    * Using Jakarta Mail 2.0.1 (because Bouncycastle is not yet available for Eclipse Angus)
+    * Using Jakarta Activation 2.0.1
+    * Updated to xmlsec 3.0.1
+    * Updated to WSS4J 3.0.0
+    * Removed deprecated classes and methods
+    * Renamed class `Phase4OutgoingAttachment` to `AS4OutgoingAttachment`
+    * Renamed class `IManagerFactory` to `IAS4ManagerFactory`
+    * Renamed class `ManagerFactoryInMemory` to `AS4ManagerFactoryInMemory`
+    * Renamed class `ManagerFactoryPersistingFileSystem` to `AS4ManagerFactoryPersistingFileSystem`
+    * Renamed class `Phase4Sender` to `AS4Sender`
+    * Renamed class `Phase4KeyStoreCallbackHandler` to `AS4KeyStoreCallbackHandler`
     * Added new base interfaces `ICryptoAlgorithm(C14N|Crypt|Sign|SignDigest)` for future usage
     * Added new enum entry `ECryptoKeyIdentifierType.ISSUER_SERIAL_QUOTE_FORMAT`
     * Added support for new signing algorithms (`ECDSA with SHA (256|384|512)`, `RSA with SHA (256|384|512) and MGF1` and `RSA with SHA3 (256|384|512) and MGF1`)
