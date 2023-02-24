@@ -1,13 +1,13 @@
 ## Releases
 
-* v2.0.0 - work in progress
+* v2.0.0-RC1 - 2023-02-24
     * Using Java 11 as the baseline
-    * Updated to ph-commons 11
-    * Using **Servlet API 4.0.1** as the baseline: **JakartaEE 8, Java 11+, Apache Tomcat v9.x, Jetty 10.0.x**
-    * Using Jakarta Mail 2.0.1 (because Bouncycastle is not yet available for Eclipse Angus)
-    * Using Jakarta Activation 2.0.1
+    * Using **Servlet API 5.0.0** as the baseline: **JakartaEE 9, Java 11+, Apache Tomcat v10.0.x, Jetty 11.x**
+    * Using Eclipse Angus 2.0.x
     * Updated to xmlsec 3.0.1
     * Updated to WSS4J 3.0.0
+    * Updated to ph-commons 11
+    * Updated to Spring Boot 3.0.x
     * Removed deprecated classes and methods
     * Renamed class `Phase4OutgoingAttachment` to `AS4OutgoingAttachment`
     * Renamed class `IManagerFactory` to `IAS4ManagerFactory`
