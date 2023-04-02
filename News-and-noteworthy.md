@@ -1,5 +1,7 @@
 ## Releases
 
+* v2.0.0 - work in progress
+    * Updated to xmlsec 3.0.2
 * v2.0.0-RC1 - 2023-02-24
     * Using Java 11 as the baseline
     * Using **Servlet API 5.0.0** as the baseline: **JakartaEE 9, Java 11+, Apache Tomcat v10.0.x, Jetty 11.x**
