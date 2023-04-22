@@ -5,6 +5,7 @@
 * [[Migrations]]
 * [[Configuration]]
 * [[Profiles]]
+  * [[Profile BDEW]]
   * [[Profile BPC]]
   * [[Profile CEF]]
   * [[Profile EESPA]]

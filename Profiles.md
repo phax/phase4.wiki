@@ -5,6 +5,8 @@ Profiles are very similar to PModes but they don't necessarily contain all infor
 
 Currently the following profiles are provided out of the box, in alphabetic order:
 
+* BDEW in submodule `phase4-profile-bdew` (since v2.1.0)
+  * See [[Profile BDEW]] for further details
 * BPC in submodule `phase4-profile-bpc` (since v1.3.6)
   * See [[Profile BPC]] for further details
 * CEF in submodule `phase4-profile-cef`
@@ -27,4 +29,5 @@ If multiple AS4 profiles are available at runtime, and you need to choose a diff
 MetaAS4Manager.getProfileMgr ().setDefaultProfileID (profileID);
 ```
 
-If you have developed an AS4 profile that you want to share with the community, feel free to ping me. I am always happy to onboard external contributions, as long as you agree to the [[License]] terms.
+If you have developed an AS4 profile that you want to share with the community, feel free to ping me.
+I am always happy to onboard external contributions, as long as you agree to the [[License]] terms.

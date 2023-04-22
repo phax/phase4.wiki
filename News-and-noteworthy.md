@@ -1,5 +1,10 @@
 ## Releases
 
+* v2.1.0 - work in progress
+    * Added new submodules `phase4-profile-bdew` and `phase4-bdew-client` to support the German BDEW profile for the gas industry. See [PR #122](https://github.com/phax/phase4/pull/122) - thanks to @sopgreg 
+    * Added interface `IAS4PModeAwareCryptoFactory` to make keystore / truststore decisions based on the selected PMode. See [PR #121](https://github.com/phax/phase4/pull/121) - thanks to @sopgreg 
+    * Deprecated class `EXMLDSigDocumentType`
+    * Avoid closing the dumping `OutputStream` more then once. See [issue #120](https://github.com/phax/phase4/issues/120)
 * v2.0.0 - 2023-04-13
     * Updated to xmlsec 3.0.2
     * Using XML marshalling based on `GenericJAXBMarshaller` instead of separate reader/writer classes
