@@ -1,6 +1,6 @@
 ## Releases
 
-* v2.1.0 - work in progress
+* v2.1.0 - 2023-04-30
     * Requires at least ph-commons 11.0.4
     * Requires at least peppol-commons 9.0.4
     * Added new submodules `phase4-profile-bdew` and `phase4-bdew-client` to support the German BDEW profile for the gas industry. See [PR #122](https://github.com/phax/phase4/pull/122) - thanks to @sopgreg 
