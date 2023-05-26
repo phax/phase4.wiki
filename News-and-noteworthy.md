@@ -1,7 +1,9 @@
 ## Releases
 
-* v2.1.1 - work in progress
-    * Requires at least peppol-commons 9.0.5
+* v2.1.1 - 2023-05-26
+    * Updated to Spring Boot 3.1.0 fixing CVE-2023-20883
+    * Requires at least peppol-commons 9.0.6
+    * Added support for the COUNTRY_C1 field in Peppol SBDH 
 * v2.1.0 - 2023-04-30
     * Requires at least ph-commons 11.0.4
     * Requires at least peppol-commons 9.0.4
@@ -32,6 +34,7 @@
     * Added new base interfaces `ICryptoAlgorithm(C14N|Crypt|Sign|SignDigest)` for future usage
     * Added new enum entry `ECryptoKeyIdentifierType.ISSUER_SERIAL_QUOTE_FORMAT`
     * Added support for new signing algorithms (`ECDSA with SHA (256|384|512)`, `RSA with SHA (256|384|512) and MGF1` and `RSA with SHA3 (256|384|512) and MGF1`)
+    * Enabled the variable replacement in the default configuration properties
 * v1.4.4 - 2023-05-26 [backport]
     * Updated to Spring Boot 2.7.12 fixing CVE-2023-20883
     * Requiring peppol-commons 8.8.6
