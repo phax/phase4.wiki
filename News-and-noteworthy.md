@@ -1,6 +1,6 @@
 ## Releases
 
-* v2.1.2 - work in progress
+* v2.1.2 - 2023-06-06
     * Made the session key provider for AS4 encryption session keys customizable
     * Made some backwards incompatible changes to the API of `BDEWPayloadParams` so that it is chainable
 * v2.1.1 - 2023-05-26
