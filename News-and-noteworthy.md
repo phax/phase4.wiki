@@ -1,7 +1,8 @@
 ## Releases
 
 * v2.1.2 - work in progress
-    * Made the session key provider for AS4 encryption session keys customizable 
+    * Made the session key provider for AS4 encryption session keys customizable
+    * Made some backwards incompatible changes to the API of `BDEWPayloadParams` so that it is chainable
 * v2.1.1 - 2023-05-26
     * Updated to Spring Boot 3.1.0 fixing CVE-2023-20883
     * Requires at least peppol-commons 9.0.6
