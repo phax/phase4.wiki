@@ -1,12 +1,15 @@
 ## Releases
 
+* v2.1.3 - work in progress
+    * Improved support for the COUNTRY_C1 field in Peppol SBDH
+    * Added a consistency check to avoid that pre-built SBD documents are used with the plain Peppol sender builder
 * v2.1.2 - 2023-06-06
     * Made the session key provider for AS4 encryption session keys customizable
     * Made some backwards incompatible changes to the API of `BDEWPayloadParams` so that it is chainable
 * v2.1.1 - 2023-05-26
     * Updated to Spring Boot 3.1.0 fixing CVE-2023-20883
     * Requires at least peppol-commons 9.0.6
-    * Added support for the COUNTRY_C1 field in Peppol SBDH 
+    * Added support for the COUNTRY_C1 field in Peppol SBDH
 * v2.1.0 - 2023-04-30
     * Requires at least ph-commons 11.0.4
     * Requires at least peppol-commons 9.0.4
