@@ -3,6 +3,7 @@
 * v2.1.3 - work in progress
     * Improved support for the COUNTRY_C1 field in Peppol SBDH
     * Added a consistency check to avoid that pre-built SBD documents are used with the plain Peppol sender builder
+    * The BinarySecurityToken for signed AS4 messages now uses the `ValueType` of `...#X509PKIPathv1` by default
 * v2.1.2 - 2023-06-06
     * Made the session key provider for AS4 encryption session keys customizable
     * Made some backwards incompatible changes to the API of `BDEWPayloadParams` so that it is chainable
