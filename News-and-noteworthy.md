@@ -6,6 +6,7 @@
     * Added a consistency check to avoid that pre-built SBD documents are used with the plain Peppol sender builder
     * The BinarySecurityToken for signed AS4 messages now uses the `ValueType` of `...#X509PKIPathv1` by default
     * The default response timeout for Peppol client messages was changed from 5 minutes to 2 minutes to reflect SLA changes
+    * Added new interface `IAS4IncomingSecurityConfiguration` to customize `AS4RequestHandler` security configuration
 * v2.1.2 - 2023-06-06
     * Made the session key provider for AS4 encryption session keys customizable
     * Made some backwards incompatible changes to the API of `BDEWPayloadParams` so that it is chainable
