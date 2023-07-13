@@ -1,6 +1,6 @@
 ## Releases
 
-* v2.1.3 - work in progress
+* v2.1.3 - 2023-07-13
     * Updated to BouncyCastle 1.75
     * Improved support for the COUNTRY_C1 field in Peppol SBDH
     * Added a consistency check to avoid that pre-built SBD documents are used with the plain Peppol sender builder
