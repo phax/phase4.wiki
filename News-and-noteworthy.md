@@ -1,5 +1,8 @@
 ## Releases
 
+* v2.1.4 - work in progress
+    * Add a possibility to customize the `sessionKeyProvider` in `AbstractAS4UserMessageBuilder`
+    * Add a possibility to customize the `receiverCertificateAlias` in `AbstractAS4UserMessageBuilder`
 * v2.1.3 - 2023-07-13
     * Updated to BouncyCastle 1.75
     * Improved support for the COUNTRY_C1 field in Peppol SBDH
