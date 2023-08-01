@@ -1,10 +1,11 @@
 ## Releases
 
-* v2.1.4 - work in progress
+* v2.1.4 - 2023-08-01
     * Updated to WSS4J 3.0.1
-    * Add a possibility to customize the `sessionKeyProvider` in `AbstractAS4UserMessageBuilder`
-    * Add a possibility to customize the `receiverCertificateAlias` in `AbstractAS4UserMessageBuilder`
-    * Made the Java security Provider for encryption customizable 
+    * Updated to ph-commons 11.1
+    * Add a possibility to customize the `signingParams` and `cryptParams` in `AbstractAS4MessageBuilder`
+    * Made the Java security Provider for encryption customizable
+    * Increased customizability of security configuration
 * v2.1.3 - 2023-07-13
     * Updated to BouncyCastle 1.75
     * Improved support for the COUNTRY_C1 field in Peppol SBDH
