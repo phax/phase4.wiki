@@ -1,5 +1,7 @@
 ## Releases
 
+* v2.1.5 - 2023-08-03
+    * Reverted the incorrect use of the Binary Security Token value type "#X509PKIPathv1" for Peppol and others (introduced in v2.1.3). Only BDEW needs this. See [Discussion #149](https://github.com/phax/phase4/discussions/149) - thanks to @binaradarsha
 * v2.1.4 - 2023-08-01
     * Updated to WSS4J 3.0.1
     * Updated to ph-commons 11.1
