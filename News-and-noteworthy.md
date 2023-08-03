@@ -1,11 +1,12 @@
 ## Releases
 
 * v2.2.0 - work in progress
-    * Allowing separate `IAS4CryptoFactory` configurations for signing/signature verification and encrypting/decrypting. See [issue #13](https://github.com/phax/phase4/issues/139)
+    * Allowing separate `IAS4CryptoFactory` configurations for signing/signature verification and encrypting/decrypting. See [issue #139](https://github.com/phax/phase4/issues/139) - thanks @sopgreg
         * Most internal APIs that previously took one parameter for "cryptoFactory" now take two parameters for "cryptoFactorySign" and "cryptoFactoryCrypt"
     * Removed `IAS4CryptoFactory.isAllowRSA15KeyTransportAlgorithm()`
         * The configuration property `org.apache.wss4j.dom.handler.RequestData.allowRSA15KeyTransportAlgorithm` is no longer supported
         * As an alternative the interface `IAS4DecryptRequestDataModifier` was introduced to allow even more fine-grained customization
+    * Improved the unique PMode determination, by comparing all fields of Initiator and Responder. See [issue #118](https://github.com/phax/phase4/issues/118) - thanks @sopgreg
 * v2.1.5 - 2023-08-03
     * Reverted the incorrect use of the Binary Security Token value type "#X509PKIPathv1" for Peppol and others (introduced in v2.1.3). Only BDEW needs this. See [Discussion #149](https://github.com/phax/phase4/discussions/149) - thanks to @binaradarsha
 * v2.1.4 - 2023-08-01
