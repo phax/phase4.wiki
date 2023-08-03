@@ -5,7 +5,7 @@
         * Most internal APIs that previously took one parameter for "cryptoFactory" now take two parameters for "cryptoFactorySign" and "cryptoFactoryCrypt"
     * Removed `IAS4CryptoFactory.isAllowRSA15KeyTransportAlgorithm()`
         * The configuration property `org.apache.wss4j.dom.handler.RequestData.allowRSA15KeyTransportAlgorithm` is no longer supported
-        * As an alternative the  
+        * As an alternative the interface `IAS4DecryptRequestDataModifier` was introduced to allow even more fine-grained customization
 * v2.1.5 - 2023-08-03
     * Reverted the incorrect use of the Binary Security Token value type "#X509PKIPathv1" for Peppol and others (introduced in v2.1.3). Only BDEW needs this. See [Discussion #149](https://github.com/phax/phase4/discussions/149) - thanks to @binaradarsha
 * v2.1.4 - 2023-08-01
