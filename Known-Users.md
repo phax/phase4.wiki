@@ -8,6 +8,7 @@ Some known users of phase4 - mostly in the context of Peppol - are (in alphabeti
 * Fitek AS (EE) - https://fitek.com/
 * Formware GmbH (DE) - https://www.formware.de/
 * GHX LLC (UK) - https://www.ghx.com/
+* OpenPeppol AISBL (BE) - https://peppol.org/
 * Qvalia Group AB (SE) - https://qvalia.com/
 * Storecove (Global) - https://www.storecove.com/
 * Strands (ES) - https://strands.com/
