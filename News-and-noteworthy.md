@@ -7,9 +7,10 @@
         * The configuration property `org.apache.wss4j.dom.handler.RequestData.allowRSA15KeyTransportAlgorithm` is no longer supported
         * As an alternative the interface `IAS4DecryptParameterModifier` was introduced to allow even more fine-grained customization
     * Improved the unique PMode determination, by comparing all fields of Initiator and Responder. See [issue #118](https://github.com/phax/phase4/issues/118) - thanks @sopgreg
-    * Interface `IPModeIDProvider` no longer implements `Serializable`
+    * Removed the `Serializable` interface from objects where it is not needed
     * The interface `IPModeIDProvider` now relies on the `PModeParty` of initiator and responder instead on the ID only
     * Allowed an external customization of the `WSSConfig` object created for decryption. See [issue #150](https://github.com/phax/phase4/issues/150) - thanks @sopgreg
+        * This and the `RequestData` object can be customized via a callback using `IAS4DecryptParameterModifier` 
 * v2.1.5 - 2023-08-03
     * Reverted the incorrect use of the Binary Security Token value type "#X509PKIPathv1" for Peppol and others (introduced in v2.1.3). Only BDEW needs this. See [Discussion #149](https://github.com/phax/phase4/discussions/149) - thanks to @binaradarsha
 * v2.1.4 - 2023-08-01
