@@ -1,6 +1,6 @@
 ## Releases
 
-* v2.2.0 - work in progress
+* v2.2.0 - 2023-08-20
     * Allowing separate `IAS4CryptoFactory` configurations for signing/signature verification and encrypting/decrypting. See [issue #139](https://github.com/phax/phase4/issues/139) - thanks @sopgreg
         * Most internal APIs that previously took one parameter for "cryptoFactory" now take two parameters for "cryptoFactorySign" and "cryptoFactoryCrypt"
     * Removed `IAS4CryptoFactory.isAllowRSA15KeyTransportAlgorithm()`
