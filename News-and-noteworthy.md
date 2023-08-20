@@ -1,5 +1,8 @@
 ## Releases
 
+* v2.2.1 - 2023-08-20
+    * Updated to ph-oton 9.2.0 for reduced dependencies
+    * Reduced defined versions in the parent-pom and moved it to the module POMs where applicable
 * v2.2.0 - 2023-08-20
     * Allowing separate `IAS4CryptoFactory` configurations for signing/signature verification and encrypting/decrypting. See [issue #139](https://github.com/phax/phase4/issues/139) - thanks @sopgreg
         * Most internal APIs that previously took one parameter for "cryptoFactory" now take two parameters for "cryptoFactorySign" and "cryptoFactoryCrypt"
