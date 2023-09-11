@@ -3,6 +3,11 @@
 * v2.2.2 - work in progress
     * Updated to peppol-commons 9.0.8
     * The "Certificate Consumer" in the Peppol client is now also invoked, when `.checkReceiverAPCertificate(false)` is called
+    * The class `AbstractENTSOGUserMessageBuilder` is now derived from `AbstractAS4UserMessageBuilderMIMEPayload` and yet customization of the attachment part works
+    * The class `AbstractBDEWUserMessageBuilder` is now derived from `AbstractAS4UserMessageBuilderMIMEPayload` and yet customization of the attachment part works
+    * Added new interface `IAS4SendingDateTimeConsumer` to determine the effective sending date and time
+    * Made the determination of the effective sending date and time more consistent
+    * In the Peppol client, the country code of C1 will be checked for mandatoriness from 1.1.2024 onwards
 * v2.2.1 - 2023-08-20
     * Updated to ph-oton 9.2.0 for reduced dependencies
     * Reduced defined versions in the parent-pom and moved it to the module POMs where applicable
