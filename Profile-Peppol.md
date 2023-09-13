@@ -19,16 +19,19 @@ To retrieve a Peppol certificate, you must be a member of OpenPeppol AISBL - see
 
 ## Peppol AS4 specifics
 
-OASIS AS4 is a profile of OASIS EBMS v3. CEF AS4 is a profile of OASIS AS4. Peppol AS4 is a profile of CEF AS4. Find the Peppol specification document at https://docs.peppol.eu/edelivery/as4/specification/
+OASIS AS4 is a profile of OASIS EBMS v3.
+CEF AS4 is a profile of OASIS AS4.
+Peppol AS4 is a profile of CEF AS4.
+Find the Peppol specification document at https://docs.peppol.eu/edelivery/as4/specification/
 
 Peppol has a very limited use of AS4. Some highlights are:
 * It uses only one-way push
 * TLS certificates must have SSL labs test grade "A" - that means e.g. no TLS 1.0 or 1.1 support
 * Signing and encryption rules follow the CEF AS4 profile requirements (AES 128 CGM, SHA-256)
-* It allows only for one payload
-* You have to use MIME encoding for the payload - and are not allowed to add it into the SOAP body
-* The payload is always an SBD envelope (Standard Business Document; mostly wrongly addressed as SBDH - Standard Business Document Header) - same as for Peppol AS2
-* Compression must be supported but can be chosen on the senders discretion
+* It allows only for one AS4 payload
+* You have to use MIME encoding for the payload (as defined by the underlying SOAP with Attachments specification) - and are not allowed to add it into the SOAP body
+* The payload is always an SBD envelope (Standard Business Document; mostly wrongly addressed as SBDH - Standard Business Document Header) - same as it was for Peppol AS2
+* Compression must be supported but can be chosen on the senders choice
 
 ## Maven Coordinates
 
@@ -44,19 +47,32 @@ Peppol has a very limited use of AS4. Some highlights are:
 
 This subproject is your entry point for **sending** messages into the Peppol eDelivery network.
 
-The contained project contains a class called `Phase4PeppolSender.Builder` (accessible via factory method `Phase4PeppolSender.builder()`) - it contains all the parameters with some example values so that you can start easily. Alternatively the class `Phase4PeppolSender.SBDHBuilder` (accessible via factory method `Phase4PeppolSender.sbdhBuilder()`) offers a build class where you can add your pre-build StandardBusinessDocument, which implies that no implicit validation of the business document takes place. This class contains utility methods to explicitly validate the payload.
+The contained project contains a class called `Phase4PeppolSender.Builder` (accessible via factory method `Phase4PeppolSender.builder()`) - it contains 
+  all the parameters with some example values so that you can start easily. 
+  Alternatively the class `Phase4PeppolSender.SBDHBuilder` (accessible via factory method `Phase4PeppolSender.sbdhBuilder()`) 
+  offers a builder class where you can add your pre-build `StandardBusinessDocument`, which implies that no implicit validation 
+  of the business document takes place. This class contains utility methods to explicitly validate the payload.
 
-As a prerequisite, the file `phase4.properties` must be filled out correctly and your Peppol AP certificate must be provided (the default configured name is `test-ap.p12`).
+As a prerequisite, the file `application.properties` must be filled out correctly and your Peppol AP certificate must be provided.
 
-See the folder https://github.com/phax/phase4/tree/master/phase4-peppol-client/src/test/java/com/helger/phase4/peppol for different examples on how to send messages via the Peppol AS4 client.
+See the folder https://github.com/phax/phase4/tree/master/phase4-peppol-client/src/test/java/com/helger/phase4/peppol for different examples 
+  on how to send messages via the Peppol AS4 client. Some of them use the SMP client to find the connection parameters, in some cases the
+  X.509 certificates and endpoint URLs are provided explicitly (for testing purposes only of course).
 
-The client side validation of outgoing business documents is implemented using [PHIVE](https://github.com/phax/phive) (Philip Helger Integrative Validation Engine).
+The client side validation of outgoing business documents is implemented using
+  [phive](https://github.com/phax/phive) 
+  (Philip Helger Integrative Validation Engine, OSS, Apache 2.0 Licence).
+  By default the Peppol rules are available. Additional rules for other formats are available via 
+  [phive-rules](https://github.com/phax/phive-rules) (OSS, Apache 2.0 License)
+  and can be added to the configuration.
 
 ## Subproject phase4-peppol-servlet
 
 This subproject is your entry point for **receiving** messages from the Peppol eDelivery network using the well known Servlet technology.
 
-It assumes you are running an Application server like [Apache Tomcat](https://tomcat.apache.org/) or [Eclipse Jetty](https://www.eclipse.org/jetty/) to handle incoming connections. Integrations into other application servers like vertx or even the deployment as an AWS Lambda is possible but needs a bit more handcrafting.
+It assumes you are running an Application server like [Apache Tomcat](https://tomcat.apache.org/) or [Eclipse Jetty](https://www.eclipse.org/jetty/)
+  to handle incoming connections. Integrations into other application servers like vertx or even the deployment as an AWS Lambda is possible
+  but needs a bit more hand-crafting.
 
 Register the Servlet `com.helger.phase4.peppol.servlet.Phase4PeppolServlet` in your application.
 Then implement the SPI interface `com.helger.phase4.peppol.servlet.IPhase4PeppolIncomingSBDHandlerSPI` to handle incoming Peppol messages. See [Introduction to the Service Providers Interface](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html) if you are not familiar with the Java concept of SPI.
@@ -100,3 +116,26 @@ Note: this application uses the property `smp.url` in configuration file `phase4
 To start it from within your IDE you may run the test class `com.helger.phase4.peppol.server.standalone.RunInJettyPHASE4PEPPOL` - it will spawn on http://localhost:8080`.
 For IntelliJ users: make sure the folder `phase4-peppol-server-webapp` is the startup directory.
 
+## Special handling for Peppol Reporting
+
+Since phase4 v2.2.2 it supports creation of Peppol Reporting items. It uses the [peppol-reporting](https://github.com/phax/peppol-reporting) (OSS, Apache 2.0 license)
+  library to create `PeppolReportingItem` objects. Please the website of the other module for the details of the process.
+  
+**Creating records on sending**
+
+When sending messages via the builder classes `Phase4PeppolSender.Builder` or `Phase4PeppolSender.SBDHBuilder` two new methods are provided
+* `createPeppolReportingItemAfterSending(...)` - creates an instance of `PeppolReportingItem` but you need to store the entry manually
+* `createAndStorePeppolReportingItemAfterSending(...)` - as the name suggest it use the above mentioned method to create a `PeppolReportingItem` and then stores it to a Reporting backend based on the `PeppolReportingBackend`
+    * This may fail if no Peppol Reporting Backend is configured (one implementation must be provided)
+    * This may fail with a backend specific error (e.g. no database connection created)
+    * Some document types are excluded from reporting, so they are not stored. This is ensured via `PeppolReportingHelper.isDocumentTypeEligableForReporting`
+    
+The configuration parameters for an eventually used reporting backend are taken from the same [[configuration]] sources as for the rest of phase4.
+    
+**Creating records on receiving**
+
+For receiving messages, the support is not as good as for sending, as additional information is required (country code of C4 and the main end user ID), that is 
+  most likely not available in the AccessPoint itself but in a separate system.
+
+The class `Phase4PeppolServletMessageProcessorSPI` received a static method `createPeppolReportingItemForReceivedMessage` to create a `PeppolReportingInstance` for
+  a received message. However no specific storage shortcut is provided as `PeppolReportingBackend.withBackendDo` already provides a relatively convenient wrapper.
