@@ -1,5 +1,10 @@
 ## Releases
 
+* v2.3.0 - work in progress
+    * Updated to phive 9.x
+    * Deprecated `AS4MessageProcessorResult.createFailure(String)` in favour of `AS4MessageProcessorResult.createFailure()`. See [issue #162](https://github.com/phax/phase4/issues/162) - thanks @sopgreg
+    * Deprecated `AS4SignalMessageProcessorResult.createFailure(String)` in favour of `AS4SignalMessageProcessorResult.createFailure()`. See [issue #162](https://github.com/phax/phase4/issues/162) - thanks @sopgreg
+    * Extended the `AS4UserMessage.create` message to also include the optional MPC parameter
 * v2.2.2 - 2023-09-12
     * Updated to peppol-commons 9.0.8
     * The "Certificate Consumer" in the Peppol client is now also invoked, when `.checkReceiverAPCertificate(false)` is called
