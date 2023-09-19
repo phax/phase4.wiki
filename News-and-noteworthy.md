@@ -6,6 +6,7 @@
     * Deprecated `AS4SignalMessageProcessorResult.createFailure(String)` in favour of `AS4SignalMessageProcessorResult.createFailure()`. See [issue #162](https://github.com/phax/phase4/issues/162) - thanks @sopgreg
     * Extended the `AS4UserMessage.create` message to also include the optional MPC parameter
     * Peppol incoming handler denies messages that are not signed and encrypted
+    * Fixed the default BDEW crypting key identifier. See [issue #167](https://github.com/phax/phase4/issues/167) - thanks @problemzebra2
 * v2.2.2 - 2023-09-12
     * Updated to peppol-commons 9.0.8
     * The "Certificate Consumer" in the Peppol client is now also invoked, when `.checkReceiverAPCertificate(false)` is called
