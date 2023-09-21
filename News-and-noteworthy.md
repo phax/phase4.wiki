@@ -7,7 +7,8 @@
     * Extended the `AS4UserMessage.create` message to also include the optional MPC parameter
     * Peppol incoming handler denies messages that are not signed and encrypted
     * Fixed the default BDEW crypting key identifier. See [issue #167](https://github.com/phax/phase4/issues/167) - thanks @problemzebra2
-    * Extended the `IAS4IncomingSecurityConfiguration` interface to include the full `AS4SigningParams` and `AS4CryptParams` objects. See [#165](https://github.com/phax/phase4/discussions/165) and [issue #166](https://github.com/phax/phase4/issues/166) - thanks @sopgreg and @problemzebra2  
+    * Extended the `IAS4IncomingSecurityConfiguration` interface to include the full `AS4SigningParams` and `AS4CryptParams` objects. See [#165](https://github.com/phax/phase4/discussions/165) and [issue #166](https://github.com/phax/phase4/issues/166) - thanks @sopgreg and @problemzebra2
+    * The method `AS4ProfileSelector.getAS4ProfileID ()` now also falls back to `IAS4ProfileManager.getDefaultProfileOrNull()`  
 * v2.2.2 - 2023-09-12
     * Updated to peppol-commons 9.0.8
     * The "Certificate Consumer" in the Peppol client is now also invoked, when `.checkReceiverAPCertificate(false)` is called
