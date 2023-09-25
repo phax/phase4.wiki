@@ -1,8 +1,10 @@
 ## Releases
 
-* v2.3.1 - work in progress
+* v2.4.0 - work in progress
     * Updated to peppol-reporting 2.1.3 containing the updated Schematron rules for EUSR and TSR
     * The BDEW client sets a the `agreementRef` value to `https://www.bdew.de/as4/communication/agreement` by default
+    * Added new enum `ECryptoMode` to differentiate between sign/encrypt and verify/decrypt
+    * Added a mandatory `ECryptoMode` parameter to `IAS4CryptoFactory.getCrypto(...)`
 * v2.3.0 - 2023-09-20
     * Updated to phive 9.x
     * Deprecated `AS4MessageProcessorResult.createFailure(String)` in favour of `AS4MessageProcessorResult.createFailure()`. See [issue #162](https://github.com/phax/phase4/issues/162) - thanks @sopgreg
