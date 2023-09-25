@@ -5,6 +5,7 @@
     * The BDEW client sets a the `agreementRef` value to `https://www.bdew.de/as4/communication/agreement` by default
     * Added new enum `ECryptoMode` to differentiate between sign/encrypt and verify/decrypt
     * Added a mandatory `ECryptoMode` parameter to `IAS4CryptoFactory.getCrypto(...)`
+    * Fixed a regression introduced in v2.2.2 that affects BDEW and ENTSOG - the payload parameters are set correctly again. See [#172](https://github.com/phax/phase4/discussions/172) - thanks @problemzebra2
 * v2.3.0 - 2023-09-20
     * Updated to phive 9.x
     * Deprecated `AS4MessageProcessorResult.createFailure(String)` in favour of `AS4MessageProcessorResult.createFailure()`. See [issue #162](https://github.com/phax/phase4/issues/162) - thanks @sopgreg
