@@ -1,8 +1,8 @@
 ## Releases
 
-* v2.4.0 - work in progress
+* v2.4.0 - 2023-09-26
     * Updated to peppol-reporting 2.1.3 containing the updated Schematron rules for EUSR and TSR
-    * The BDEW client sets a the `agreementRef` value to `https://www.bdew.de/as4/communication/agreement` by default
+    * The BDEW sender client sets a the `agreementRef` value to `https://www.bdew.de/as4/communication/agreement` by default
     * Added new enum `ECryptoMode` to differentiate between sign/encrypt and verify/decrypt
     * Added a mandatory `ECryptoMode` parameter to `IAS4CryptoFactory.getCrypto(...)`
     * Fixed a regression introduced in v2.2.2 that affects BDEW and ENTSOG - the payload parameters are set correctly again. See [#172](https://github.com/phax/phase4/discussions/172) - thanks @problemzebra2
