@@ -6,6 +6,9 @@ See https://www.bundesnetzagentur.de/DE/Beschlusskammern/1_GZ/BK6-GZ/2021/BK6-21
 
 The BDEW profile was kindly contributed by [Gregor Scholtysik](https://github.com/sopgreg)
 
+Note: the BDEW profile is **NOT** fully supported out-of-the box by phase4. It just provides all the interfaces that makes it *possible* to perform a BDEW compliant message exchange.
+  Especially all the code related to the Key Exchange is currently not supported by the underlying WSS4J library, but all the hooks are present to implement it yourself.
+
 ## Profiles
 
 This submodule comes with one profile:
