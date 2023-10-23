@@ -36,10 +36,11 @@ Assuming you successfully ran the previous local test (without an SMP) it's just
 
 ### Peppol Testbed
 
-To onboard Peppol, you need to pass the [Peppol Testbed](https://testbed.peppol.eu/secure/suite/view) once. 
+To onboard Peppol, you need to pass the [Peppol Testbed](https://www.testbed.peppol.org/) once. 
 Currently the Peppol Testbed includes sending and receiving of messages.
 To use the Peppol Testbed you **must** have a Peppol Test AP certificate. This will **not** work with a self-signed certificate
-Ensure to have read the official [OpenPeppol Centralized Testbed User guide](http://peppol.eu/wp-content/uploads/2018/12/PEPPOL-Testbed-and-Onboarding_v1p2.pdf) before continuing here.
+Ensure to have read the official [Testbed - eDelivery test suite environment description](https://www.testbed.peppol.org/assets/documentation/post_award/accreditation/Peppol-Testbed-eDelivery-Environment-Description-v1.0.pdf)
+ and [Testbed - eDelivery test suite user guide](https://www.testbed.peppol.org/assets/documentation/post_award/accreditation/Testbed-eDelivery-User-Guide-v1.0.pdf) before continuing here.
 
 To fulfill the requirements of the Peppol Testbed, you need to be familiar with the following aspects of the Peppol components.
 * When receiving a message **from** the Testbed
