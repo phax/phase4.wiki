@@ -1,9 +1,10 @@
 ## Releases
 
 * v2.4.1 - work in progress
+    * Updated to peppol-reporting 2.1.4 containing the updated Schematron rules for EUSR and TSR
     * Added the missing call to `IAS4ProfileValidator.validateSignalMessage`
     * Fixed the ID type for BDEW participants. See [#178](https://github.com/phax/phase4/discussions/178) - thanks @problemzebra2
-    * Updated to peppol-reporting 2.1.4 containing the updated Schematron rules for EUSR and TSR
+    * Made the payload check for BDEW optional. See [#180](https://github.com/phax/phase4/issues/180) - thanks @problemzebra2
 * v2.4.0 - 2023-09-26
     * Updated to peppol-reporting 2.1.3 containing the updated Schematron rules for EUSR and TSR
     * The BDEW sender client sets a the `agreementRef` value to `https://www.bdew.de/as4/communication/agreement` by default
