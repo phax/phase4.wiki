@@ -1,6 +1,6 @@
 ## Releases
 
-* v2.5.0 - work in progress
+* v2.5.0 - 2023-10-25
     * Updated to peppol-reporting 2.1.4 containing the updated Schematron rules for EUSR and TSR
     * Added the missing call to `IAS4ProfileValidator.validateSignalMessage`
     * Fixed the ID type for BDEW participants. See [#178](https://github.com/phax/phase4/discussions/178) - thanks @problemzebra2
