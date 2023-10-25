@@ -7,6 +7,8 @@
     * Made the payload check for BDEW optional. See [#180](https://github.com/phax/phase4/issues/180) - thanks @problemzebra2
     * Added new SPI interface `com.helger.phase4.incoming.spi.IAS4IncomingMessageProcessingStatusSPI` to be used as a callback for incoming message processing start and end 
     * Added a possibility to verify the TLS client certificate via the AS4 profile. See [#182](https://github.com/phax/phase4/issues/182) - thanks @problemzebra2
+    * Extended the API of `IAS4SignalMessageConsumer.handleSignalMessage` with `IAS4IncomingMessageMetadata`. (backward incompatible change) See [#177](https://github.com/phax/phase4/issues/177) - thanks @sopgreg
+    * Extended the API of `IAS4UserMessageConsumer.handleUserMessage` with `IAS4IncomingMessageMetadata` for consistency. (backward incompatible change)
 * v2.4.0 - 2023-09-26
     * Updated to peppol-reporting 2.1.3 containing the updated Schematron rules for EUSR and TSR
     * The BDEW sender client sets a the `agreementRef` value to `https://www.bdew.de/as4/communication/agreement` by default
