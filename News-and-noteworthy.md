@@ -1,5 +1,7 @@
 ## Releases
 
+* v2.5.1 - work in progress
+    * Added a parameter to enforce the packaging in MIME messages, even if no attachment is present. See [#186](https://github.com/phax/phase4/discussions/186) - thanks @problemzebra2
 * v2.5.0 - 2023-10-25
     * Updated to peppol-reporting 2.1.4 containing the updated Schematron rules for EUSR and TSR
     * Added the missing call to `IAS4ProfileValidator.validateSignalMessage`
