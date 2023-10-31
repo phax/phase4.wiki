@@ -4,6 +4,8 @@ Underlying specification: https://docs.peppol.eu/edelivery/as4/specification/ fo
 
 This solution is Peppol compliant since 2019. See the test report at https://github.com/phax/phase4/blob/master/docs/Peppol/TestBedReport-POP000306-20190906T103327.pdf
 
+See also https://github.com/phax/phase4-peppol-standalone for an example of a standalone application
+
 ## AS4 Profiles
 
 This submodule comes with one profile only:
