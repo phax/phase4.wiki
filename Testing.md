@@ -4,6 +4,29 @@ This page tries to give potential ways of testing phase4, especially related to 
 
 ## Testing for Peppol
 
+### Testing without an official Peppol certificate 
+
+This section is written solely for developers that want to test phase4 before onboarding with OpenPeppol.
+Not everything can be tested without an official Peppol certificate.
+
+The following things cannot be done without an official Peppol AP certificate:
+* Send messages to an existing Peppol Service Provider (that uses a Peppol certificate)
+* Receiving messages from an existing Peppol Service Provider (that uses a Peppol certificate)
+* The usage of the SMP service is limited - out of scope for this project
+
+What needs to be done for testing with two instances of phase4:
+1. Create two new self-signed certificate pairs (calling them `cert1` and `cert2`)
+1. Create one new key store (JKS or PKCS12) that only contains `cert1`. Use the alias `cert1` for it. The key store is called `ks1`. 
+1. Create another new key store (JKS or PKCS12) that only contains `cert2`. Use the alias `cert2` for it. The key store is called `ks2`.
+1. Create a new trust store (JKS or PKCS12) that contains only the public parts (!) of `cert1` and `cert2`. The public parts can be extracted from `cert1` and `cert2` as so called `PEM` files. They can be identified as text files that start with `-----BEGIN CERTIFICATE-----` and end with `-----END CERTIFICATE-----`.
+1. Configure the first instance of phase4 with `ks1` and the trust store (both in file `application.properties`) 
+1. Configure the second instance of phase4 with `ks1` and the trust store (both in file `application.properties`)
+1. Try sending from first phase4 instance to second phase4 instance 
+
+The tool of choice to create the key stores and trust stores is [KeyStore Explorer](https://keystore-explorer.org/) - it's open source and runs on all major platforms.
+
+**Note:** A trust store is technically also a key store, with the convention to only contain public (=sharable) certificates and *no* private keys.
+
 ### Testing locally (without an SMP)
 
 This chapter describes, how you can setup a local test system and send something to yourself. This might be a good step to familiarize yourself with the components.
@@ -23,8 +46,8 @@ This chapter describes, how you can setup a local test system and send something
         * This is the certificate the message gets encrypted with. By default this is my personal certificate. As long as you don't have my private key, you will not be able to decrypt messages and therefore you will receive an error
         * To access your public Peppol AP Test Certificate try this: open your keystore in [KeyStore Explorer](https://keystore-explorer.org). Double click the matching key. In the dialog that appears, click the "PEM" button. This is your public AP Certificate part, that you can paste into this field. It should start with `-----BEGIN CERTIFICATE-----` (followed by a new newline) and end with `-----END CERTIFICATE-----` (with a preceding newline).
     * This is a Java `main` application, so you can just "run" it. If everything worked, you should see `Peppol send result: SUCCESS`
-    
-### Testing with an external application server (without an SMP)
+
+### Testing within an application server (without an SMP)
 
 Assuming you successfully ran the previous local test (without an SMP) it's just a few steps to move this onto a server:
 * Build the binary version of the `phase4-peppol-server-webapp` web application (or use a binary version from https://repo1.maven.org/maven2/com/helger/phase4/phase4-peppol-server-webapp/)
