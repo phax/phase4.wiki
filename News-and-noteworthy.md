@@ -4,6 +4,7 @@
     * Updated to peppol-reporting 2.1.5 containing the updated Schematron rules for EUSR and TSR
     * Updated to WSS4J 3.0.2
     * Improved the BDEW PMode validator etc. See [#187](https://github.com/phax/phase4/pull/187) and [#190](https://github.com/phax/phase4/pull/190) - thanks @koes-soptim
+    * The classes `AbstractAS4IncomingDumperWithHeaders` and `AbstractAS4OutgoingDumperWithHeaders` can now configure if headers should be dumped or not
 * v2.5.1 - 2023-10-27
     * Added a parameter to enforce the packaging in MIME messages, even if no attachment is present. See [#186](https://github.com/phax/phase4/discussions/186) - thanks @problemzebra2
     * Fixed an error that if no payload is present no encryption will be performed
