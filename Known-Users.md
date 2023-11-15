@@ -3,6 +3,7 @@ Some known users of phase4 - mostly in the context of Peppol - are (in alphabeti
 * A-Cube S.r.l. (IT) - https://acubeapi.com/
 * Billit (BE) - https://www.billit.eu/en-int/
 * Bundesrechenzentrum / Federal Computing Center (AT) - https://www.brz.gv.at/
+* compacer GmbH (DE) - https://compacer.com/en/
 * DE4A (EU project) - http://www.de4a.eu/
 * ecosio GmbH (AT) - https://ecosio.com/
 * Fitek AS (EE) - https://fitek.com/
