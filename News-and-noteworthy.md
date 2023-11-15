@@ -1,7 +1,8 @@
 ## Releases
 
-* v2.5.2 - work in progress
-    * Updated to peppol-reporting 2.1.5 containing the updated Schematron rules for EUSR and TSR
+* v2.5.2 - 2023-11-15
+    * Updated to BouncyCastle 1.77
+    * Updated to peppol-reporting 2.1.6 containing the updated Schematron rules for EUSR and TSR
     * Updated to WSS4J 3.0.2
     * Improved the BDEW PMode validator etc. See [#187](https://github.com/phax/phase4/pull/187) and [#190](https://github.com/phax/phase4/pull/190) - thanks @koes-soptim
     * The classes `AbstractAS4IncomingDumperWithHeaders` and `AbstractAS4OutgoingDumperWithHeaders` can now configure if headers should be dumped or not
