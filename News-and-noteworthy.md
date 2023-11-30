@@ -1,5 +1,7 @@
 ## Releases
 
+* v2.5.3 - work in progress
+    * For the BDEW profile the ping messages are now passed into the custom SPI handler. See [#175](https://github.com/phax/phase4/discussions/175) - thanks @problemzebra2
 * v2.5.2 - 2023-11-15
     * Updated to BouncyCastle 1.77
     * Updated to peppol-reporting 2.1.6 containing the updated Schematron rules for EUSR and TSR
