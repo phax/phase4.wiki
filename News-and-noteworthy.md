@@ -3,6 +3,7 @@
 * v2.6.0 - work in progress
     * For the BDEW profile the ping messages are now passed into the custom SPI handler. See [#175](https://github.com/phax/phase4/discussions/175) - thanks @problemzebra2
     * Added a new parameter to `IPhase4PeppolIncomingSBDHandlerSPI.handleIncomingSBD` to be able to provide better error messages. (backward incompatible change) See [#196](https://github.com/phax/phase4/issues/196)
+    * Improved the internal error handling, so that errors are propagated with more details. (backward incompatible change) See [#198](https://github.com/phax/phase4/issues/198) - thx @arj03
 * v2.5.2 - 2023-11-15
     * Updated to BouncyCastle 1.77
     * Updated to peppol-reporting 2.1.6 containing the updated Schematron rules for EUSR and TSR
