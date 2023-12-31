@@ -8,6 +8,7 @@
   * [[Profile BDEW]]
   * [[Profile BPC]]
   * [[Profile CEF]]
+  * [[Profile DBNAlliance]]
   * [[Profile EESPA]]
   * [[Profile ENTSOG]]
   * [[Profile Peppol]]

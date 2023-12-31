@@ -11,6 +11,8 @@ Currently the following profiles are provided out of the box, in alphabetic orde
   * See [[Profile BPC]] for further details
 * CEF in submodule `phase4-profile-cef`
   * See [[Profile CEF]] for further details
+* DBNAlliance in submodule `phase4-profile-dbnalliance` (since v2.6.1)
+  * See [[Profile DBNAlliance]] for further details
 * EESPA in submodule `phase4-profile-eespa` (since v1.3.7)
   * See [[Profile EESPA]] for further details
 * ENTSOG in submodule `phase4-profile-entsog` (since v0.14.0)

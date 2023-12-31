@@ -1,5 +1,7 @@
 The BPC AS4 profile is independent from CEF and Peppol.
 
+This profile is deprecated and replaced by the "DBN Alliance" profile.
+
 Underlying specification can be obtained from the Business Payments Coalition.
 
 ## Profiles

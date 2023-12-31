@@ -1,5 +1,7 @@
 ## Releases
 
+* v2.6.1 - work in progress
+    * Added new AS4 profile "DBN Alliance". See [#200](https://github.com/phax/phase4/pull/200) - thanks @ri4a  
 * v2.6.0 - 2023-12-07
     * Updated to peppol-reporting 2.2.0
     * For the BDEW profile the ping messages are now passed into the custom SPI handler. See [#175](https://github.com/phax/phase4/discussions/175) - thanks @problemzebra2
