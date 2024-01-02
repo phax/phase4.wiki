@@ -5,7 +5,7 @@ Underlying specification can be obtained from the Digital Business Networks Alli
 ## Profiles
 
 This submodule comes with one profile only:
-* ID `dbnalliance` (since v2.6.1) - "DBN Alliance"
+* ID `dbnalliance` (since v2.7.0) - "DBN Alliance"
 
 ## Maven Coordinates
 

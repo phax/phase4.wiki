@@ -1,6 +1,9 @@
 ## Releases
 
-* v2.6.1 - work in progress
+* v2.7.0 - work in progress
+    * Updated to peppol-commons 9.2.0
+        * All occurrences of `PeppolSBDHDocument` need to be changed to `PeppolSBDHData`
+        * The "Country C1" field is now always mandatory 
     * Added new AS4 profile "DBN Alliance". See [#200](https://github.com/phax/phase4/pull/200) - thanks @ri4a
     * Removed the date check for the mandatoriness of the "Country C1" field in the Peppol SBDH when sending out messages
 * v2.6.0 - 2023-12-07
