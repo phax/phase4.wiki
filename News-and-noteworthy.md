@@ -6,6 +6,7 @@
         * The "Country C1" field is now always mandatory 
     * Added new AS4 profile "DBN Alliance". See [#200](https://github.com/phax/phase4/pull/200) - thanks @ri4a
     * Removed the date check for the mandatoriness of the "Country C1" field in the Peppol SBDH when sending out messages
+    * Fixed an invalid `@Nonnull` annotation at `IPhase4PeppolCertificateCheckResultHandler`. See [#206](https://github.com/phax/phase4/issues/206) - thanks @Florianisme
 * v2.6.0 - 2023-12-07
     * Updated to peppol-reporting 2.2.0
     * For the BDEW profile the ping messages are now passed into the custom SPI handler. See [#175](https://github.com/phax/phase4/discussions/175) - thanks @problemzebra2
