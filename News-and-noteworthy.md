@@ -1,12 +1,13 @@
 ## Releases
 
-* v2.7.0 - work in progress
+* v2.7.0 - 2024-01-07
     * Updated to peppol-commons 9.2.0
         * All occurrences of `PeppolSBDHDocument` need to be changed to `PeppolSBDHData`
         * The "Country C1" field is now always mandatory 
     * Added new AS4 profile "DBN Alliance". See [#200](https://github.com/phax/phase4/pull/200) - thanks @ri4a
     * Removed the date check for the mandatoriness of the "Country C1" field in the Peppol SBDH when sending out messages
     * Fixed an invalid `@Nonnull` annotation at `IPhase4PeppolCertificateCheckResultHandler`. See [#206](https://github.com/phax/phase4/issues/206) - thanks @Florianisme
+    * AS4 Error Messages are signed if possible, but it is still possible that unsigned error messages are returned. See [#188](https://github.com/phax/phase4/issues/188) - thanks @problemzebra2; also affects [Oxalis-AS4#205](https://github.com/OxalisCommunity/Oxalis-AS4/issues/205)
 * v2.6.0 - 2023-12-07
     * Updated to peppol-reporting 2.2.0
     * For the BDEW profile the ping messages are now passed into the custom SPI handler. See [#175](https://github.com/phax/phase4/discussions/175) - thanks @problemzebra2
