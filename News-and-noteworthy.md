@@ -1,7 +1,10 @@
 ## Releases
 
 * v2.7.1 - work in progress
-    * Added a signing certificate revocation check when receiving Peppol messages 
+    * Updated to peppol-commons 9.2.2
+    * Added a signing certificate revocation check when receiving Peppol messages
+    * Via `Phase4PeppolServletConfiguration.setCheckSigningCertificateRevocation(boolean)` the signing certificate revocation check can be disabled globally 
+    * Via `Phase4PeppolServletConfiguration.setCheckSBDHForMandatoryCountryC1(boolean)` the check for the mandatory `COUNTRY_C1` Peppol SBDH element can be disabled globally
 * v2.7.0 - 2024-01-07
     * Updated to peppol-commons 9.2.0
         * All occurrences of `PeppolSBDHDocument` need to be changed to `PeppolSBDHData`
