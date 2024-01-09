@@ -1,6 +1,6 @@
 ## Releases
 
-* v2.7.1 - work in progress
+* v2.7.1 - 2024-01-09
     * Updated to peppol-commons 9.2.2
     * Added a signing certificate revocation check when receiving Peppol messages
     * Via `Phase4PeppolServletConfiguration.setCheckSigningCertificateRevocation(boolean)` the signing certificate revocation check can be disabled globally 
