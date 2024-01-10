@@ -1,37 +1,40 @@
 ## Releases
 
+* v2.7.2 - 2024-01-10
+    * [Peppol] Updated to peppol-commons 9.2.3
+    * [Peppol] The default revocation check method for Peppol was changed from `OCSP` to `CRL_BEFORE_OCSP` to work around the issue mentioned at https://github.com/phax/phase4/issues/124#issuecomment-1884441835. Use `CertificateRevocationChecker.setRevocationCheckMode (ERevocationCheckMode)` to change the default value in your code.
 * v2.7.1 - 2024-01-09
-    * Updated to peppol-commons 9.2.2
-    * Added a signing certificate revocation check when receiving Peppol messages
-    * Via `Phase4PeppolServletConfiguration.setCheckSigningCertificateRevocation(boolean)` the signing certificate revocation check can be disabled globally 
-    * Via `Phase4PeppolServletConfiguration.setCheckSBDHForMandatoryCountryC1(boolean)` the check for the mandatory `COUNTRY_C1` Peppol SBDH element can be disabled globally
+    * [Peppol] Updated to peppol-commons 9.2.2
+    * [Peppol] Added a signing certificate revocation check when receiving Peppol messages
+    * [Peppol] Via `Phase4PeppolServletConfiguration.setCheckSigningCertificateRevocation(boolean)` the signing certificate revocation check can be disabled globally 
+    * [Peppol] Via `Phase4PeppolServletConfiguration.setCheckSBDHForMandatoryCountryC1(boolean)` the check for the mandatory `COUNTRY_C1` Peppol SBDH element can be disabled globally
 * v2.7.0 - 2024-01-07
-    * Updated to peppol-commons 9.2.0
+    * [Peppol] Updated to peppol-commons 9.2.0
         * All occurrences of `PeppolSBDHDocument` need to be changed to `PeppolSBDHData`
         * The "Country C1" field is now always mandatory 
-    * Added new AS4 profile "DBN Alliance". See [#200](https://github.com/phax/phase4/pull/200) - thanks @ri4a
-    * Removed the date check for the mandatoriness of the "Country C1" field in the Peppol SBDH when sending out messages
-    * Fixed an invalid `@Nonnull` annotation at `IPhase4PeppolCertificateCheckResultHandler`. See [#206](https://github.com/phax/phase4/issues/206) - thanks @Florianisme
+    * [DBNA] Added new AS4 profile "DBN Alliance". See [#200](https://github.com/phax/phase4/pull/200) - thanks @ri4a
+    * [Peppol] Removed the date check for the mandatoriness of the "Country C1" field in the Peppol SBDH when sending out messages
+    * [Peppol] Fixed an invalid `@Nonnull` annotation at `IPhase4PeppolCertificateCheckResultHandler`. See [#206](https://github.com/phax/phase4/issues/206) - thanks @Florianisme
     * AS4 Error Messages are signed if possible, but it is still possible that unsigned error messages are returned. See [#188](https://github.com/phax/phase4/issues/188) - thanks @problemzebra2; also affects [Oxalis-AS4#205](https://github.com/OxalisCommunity/Oxalis-AS4/issues/205)
 * v2.6.0 - 2023-12-07
-    * Updated to peppol-reporting 2.2.0
-    * For the BDEW profile the ping messages are now passed into the custom SPI handler. See [#175](https://github.com/phax/phase4/discussions/175) - thanks @problemzebra2
-    * Added a new parameter to `IPhase4PeppolIncomingSBDHandlerSPI.handleIncomingSBD` to be able to provide better error messages. (backward incompatible change) See [#196](https://github.com/phax/phase4/issues/196)
+    * [Peppol] Updated to peppol-reporting 2.2.0
+    * [BDEW] For the BDEW profile the ping messages are now passed into the custom SPI handler. See [#175](https://github.com/phax/phase4/discussions/175) - thanks @problemzebra2
+    * [Peppol] Added a new parameter to `IPhase4PeppolIncomingSBDHandlerSPI.handleIncomingSBD` to be able to provide better error messages. (backward incompatible change) See [#196](https://github.com/phax/phase4/issues/196)
     * Improved the internal error handling, so that EBMS errors are propagated with more details. (backward incompatible change) See [#198](https://github.com/phax/phase4/issues/198) - thx @arj03
 * v2.5.2 - 2023-11-15
     * Updated to BouncyCastle 1.77
-    * Updated to peppol-reporting 2.1.6 containing the updated Schematron rules for EUSR and TSR
     * Updated to WSS4J 3.0.2
-    * Improved the BDEW PMode validator etc. See [#187](https://github.com/phax/phase4/pull/187) and [#190](https://github.com/phax/phase4/pull/190) - thanks @koes-soptim
+    * [Peppol] Updated to peppol-reporting 2.1.6 containing the updated Schematron rules for EUSR and TSR
+    * [BDEW] Improved the BDEW PMode validator etc. See [#187](https://github.com/phax/phase4/pull/187) and [#190](https://github.com/phax/phase4/pull/190) - thanks @koes-soptim
     * The classes `AbstractAS4IncomingDumperWithHeaders` and `AbstractAS4OutgoingDumperWithHeaders` can now configure if headers should be dumped or not
 * v2.5.1 - 2023-10-27
     * Added a parameter to enforce the packaging in MIME messages, even if no attachment is present. See [#186](https://github.com/phax/phase4/discussions/186) - thanks @problemzebra2
     * Fixed an error that if no payload is present no encryption will be performed
 * v2.5.0 - 2023-10-25
-    * Updated to peppol-reporting 2.1.4 containing the updated Schematron rules for EUSR and TSR
+    * [Peppol] Updated to peppol-reporting 2.1.4 containing the updated Schematron rules for EUSR and TSR
     * Added the missing call to `IAS4ProfileValidator.validateSignalMessage`
-    * Fixed the ID type for BDEW participants. See [#178](https://github.com/phax/phase4/discussions/178) - thanks @problemzebra2
-    * Made the payload check for BDEW optional. See [#180](https://github.com/phax/phase4/issues/180) - thanks @problemzebra2
+    * [BDEW] Fixed the ID type for BDEW participants. See [#178](https://github.com/phax/phase4/discussions/178) - thanks @problemzebra2
+    * [BDEW] Made the payload check for BDEW optional. See [#180](https://github.com/phax/phase4/issues/180) - thanks @problemzebra2
     * Added new SPI interface `com.helger.phase4.incoming.spi.IAS4IncomingMessageProcessingStatusSPI` to be used as a callback for incoming message processing start and end 
     * Added a possibility to verify the TLS client certificate via the AS4 profile. See [#182](https://github.com/phax/phase4/issues/182) - thanks @problemzebra2
     * Extended the API of `IAS4SignalMessageConsumer.handleSignalMessage` with `IAS4IncomingMessageMetadata`. (backward incompatible change) See [#177](https://github.com/phax/phase4/issues/177) - thanks @sopgreg
