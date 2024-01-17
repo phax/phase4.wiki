@@ -1,5 +1,7 @@
 ## Releases
 
+* v2.7.3 - work in progress
+    * The `IAS4IncomingMessageMetadata` now also contains the HTTP headers of the source request
 * v2.7.2 - 2024-01-10
     * [Peppol] Updated to peppol-commons 9.2.3
     * [Peppol] The default revocation check method for Peppol was changed from `OCSP` to `CRL_BEFORE_OCSP` to work around the issue mentioned at https://github.com/phax/phase4/issues/124#issuecomment-1884441835. Use `CertificateRevocationChecker.setRevocationCheckMode (ERevocationCheckMode)` to change the default value in your code.
