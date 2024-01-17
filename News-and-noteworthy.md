@@ -133,6 +133,13 @@
     * Added new enum entry `ECryptoKeyIdentifierType.ISSUER_SERIAL_QUOTE_FORMAT`
     * Added support for new signing algorithms (`ECDSA with SHA (256|384|512)`, `RSA with SHA (256|384|512) and MGF1` and `RSA with SHA3 (256|384|512) and MGF1`)
     * Enabled the variable replacement in the default configuration properties
+* v1.4.5 - 2024-01-17 [backport]
+    * Updated to Spring Boot 2.7.18
+    * Updated to xmlsec to 2.3.4
+    * Updated to wss4j to 2.4.2
+    * Updated to Log4J to 2.22.1
+    * [Peppol] Added a signing certificate revocation check when receiving Peppol messages
+    * [Peppol] Via `Phase4PeppolServletConfiguration.setCheckSigningCertificateRevocation(boolean)` the signing certificate revocation check can be disabled globally 
 * v1.4.4 - 2023-05-26 [backport]
     * Updated to Spring Boot 2.7.12 fixing CVE-2023-20883
     * Requiring peppol-commons 8.8.6
