@@ -9,6 +9,20 @@ The BDEW profile was kindly contributed by [Gregor Scholtysik](https://github.co
 Note: the BDEW profile is **NOT** fully supported out-of-the box by phase4. It just provides all the interfaces that makes it *possible* to perform a BDEW compliant message exchange.
   Especially all the code related to the Key Exchange is currently not supported by the underlying WSS4J library, but all the hooks are present to implement it yourself.
 
+According to [#105](https://github.com/phax/phase4/discussions/105) relevant documents (by BDEW/BSI/Root-CA/BNetzA) are (at least):
+* TR-03109-1, Anforderungen an die Interoperabilität der Kommunikationseinheit eines intelligenten Messsystems
+* TR-03109-4, Smart Metering PKI – Public Key Infrastructure für Smart Meter Gateways.
+* TR-03116-3, Kryptographische Vorgaben für Projekte der Bundesregierung, Teil 3: Intelligente Messsysteme.
+* SM-PKI-CP: Certificate Policy der Smart Metering PKI
+* KLC-SR: Key Lifecycle Security Requirements
+* TR-02102-1, Kryptographische Verfahren: Empfehlungen und Schlüssellängen.
+* TR-03116-4, Kryptographische Vorgaben für Projekte der Bundesregierung, Teil 4: Kommunikationsverfahren in Anwendungen.
+* Regelungen zum Übertragungsweg für AS4 2.0
+* BDEW AS4-Profil: AS4-Nutzungsprofil zum Datenaustausch für regulierte Prozesse in der Energiewirtschaft
+* BNetzA BK6-21-282
+* BNetzA BK6-18-032
+* BNetzA BK7-16-142
+
 ## Profiles
 
 This submodule comes with one profile:
