@@ -1,5 +1,7 @@
 ## Releases
 
+* v2.7.4 - work in progress
+    * [Peppol] Fixed the `ErrorDetail` value, if a participant is not serviced by an AP
 * v2.7.3 - 2024-01-23
     * [Peppol] Updated to peppol-commons 9.3.0
     * The `IAS4IncomingMessageMetadata` now also contains the HTTP headers of the source request
