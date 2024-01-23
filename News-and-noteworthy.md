@@ -1,6 +1,7 @@
 ## Releases
 
-* v2.7.3 - work in progress
+* v2.7.3 - 2024-01-23
+    * [Peppol] Updated to peppol-commons 9.3.0
     * The `IAS4IncomingMessageMetadata` now also contains the HTTP headers of the source request
     * Fixed a typo in an error message. Used that to further improve the specific error messages. See [#211](https://github.com/phax/phase4/pull/211) - thanks @problemzebra2
     * [Peppol] Extended `Phase4PeppolReceiverCheckData` with the SMP wildcard lookup selection mode
