@@ -2,6 +2,8 @@
 
 * v2.7.4 - work in progress
     * [Peppol] Fixed the `ErrorDetail` value, if a participant is not serviced by an AP
+    * [Peppol] Moved class `Phase4PeppolHttpClientSettings` from `com.helger.phase4.peppol` to `com.helger.phase4.profile.peppol` in module `phase4-profile-peppol` 
+    * [Peppol] Added new class `PeppolCRLDownloader` to allow the CRL download via Apache HttpClient for easier customization
 * v2.7.3 - 2024-01-23
     * [Peppol] Updated to peppol-commons 9.3.0
     * The `IAS4IncomingMessageMetadata` now also contains the HTTP headers of the source request
