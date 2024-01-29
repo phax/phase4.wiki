@@ -30,10 +30,20 @@ This submodule comes with one profile:
 
 ## Maven Coordinates
 
+phase4 profile:
 ```xml
     <dependency>
       <groupId>com.helger.phase4</groupId>
       <artifactId>phase4-profile-bdew</artifactId>
+      <version>x.y.z</version>
+    </dependency>
+```
+
+phase4 client:
+```xml
+    <dependency>
+      <groupId>com.helger.phase4</groupId>
+      <artifactId>phase4-bdew-client</artifactId>
       <version>x.y.z</version>
     </dependency>
 ```
