@@ -1,5 +1,7 @@
 ## Releases
 
+* v2.7.5 - work in progress
+    * Added new class `Ebms3SignalMessageMarshaller` to easy the logging of `Ebms3SignalMessage` messages
 * v2.7.4 - 2024-01-29
     * [Peppol] Updated to peppol-reporting 2.2.2
     * [Peppol] Fixed the `ErrorDetail` value, if a participant is not serviced by an AP ([Peppol AS4 profile section 4.4](https://docs.peppol.eu/edelivery/as4/specification/#_feedback_when_receiver_is_not_serviced))
