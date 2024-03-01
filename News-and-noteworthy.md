@@ -1,6 +1,7 @@
 ## Releases
 
 * v2.7.5 - work in progress
+    * Updated to xmlsec 3.0.4
     * Added new class `Ebms3SignalMessageMarshaller` to easy the logging of `Ebms3SignalMessage` messages
 * v2.7.4 - 2024-01-29
     * [Peppol] Updated to peppol-reporting 2.2.2
