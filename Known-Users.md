@@ -1,4 +1,4 @@
-Some known users of phase4 - mostly in the context of Peppol - are (in alphabetical order):
+Some known users of phase4 are (in alphabetical order):
 
 * A-Cube S.r.l. (IT) - https://acubeapi.com/
 * APRO Software Solutions (NL) - https://aprosoftwaresolutions.com/
@@ -10,6 +10,7 @@ Some known users of phase4 - mostly in the context of Peppol - are (in alphabeti
 * Fitek AS (EE) - https://fitek.com/
 * Formware GmbH (DE) - https://www.formware.de/
 * GHX LLC (UK) - https://www.ghx.com/
+* menten GmbH (DE) - https://www.menten.com/
 * OpenPeppol AISBL (BE) - https://peppol.org/
 * Pagero Group (SE) - https://www.pagero.com/
 * Qvalia Group AB (SE) - https://qvalia.com/
