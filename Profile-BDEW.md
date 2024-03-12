@@ -47,3 +47,14 @@ phase4 client:
       <version>x.y.z</version>
     </dependency>
 ```
+
+## Implementation Notes
+
+* I've seen a live implementation with Java 11
+* If you have issues with the TLS certificates, make sure to use the BouncyCastle's TLS implementation
+* If you run into issue `fatal(2) handshake_failure(40)` make sure, you set the TLS named groups correctly, e.g. like this:
+```java
+private static final String JDK_TLS_NAMED_GROUPS = "jdk.tls.namedGroups";
+private static final String BRAINPOOL_SECP = "brainpoolP256r1, brainpoolP384r1, brainpoolP512r1, secp256r1, secp384r1";
+System.setProperty(JDK_TLS_NAMED_GROUPS, BRAINPOOL_SECP);
+```
