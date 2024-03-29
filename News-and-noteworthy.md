@@ -1,10 +1,13 @@
 ## Releases
 
-* v2.7.5 - work in progress
+* v2.7.5 - 2024-03-29
     * Updated to WSS4J 3.0.3
     * Updated to xmlsec 3.0.4
+    * Updated to ph-commons 11.1.5
+    * Ensured Java 21 compatibility
     * Added new class `Ebms3SignalMessageMarshaller` to easy the logging of `Ebms3SignalMessage` messages
     * Added new configuration property `phase4.errormsg.include.stacktraces` to be able to disable stack traces in AS4 Error messages. See [#225](https://github.com/phax/phase4/issues/225)
+    * Started more structured logging around specific activity sections. See [#219](https://github.com/phax/phase4/issues/219) - thx @Stefan4112
 * v2.7.4 - 2024-01-29
     * [Peppol] Updated to peppol-reporting 2.2.2
     * [Peppol] Fixed the `ErrorDetail` value, if a participant is not serviced by an AP ([Peppol AS4 profile section 4.4](https://docs.peppol.eu/edelivery/as4/specification/#_feedback_when_receiver_is_not_serviced))
