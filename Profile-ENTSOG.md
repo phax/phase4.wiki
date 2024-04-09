@@ -18,3 +18,7 @@ This submodule comes with one profile only:
       <version>x.y.z</version>
     </dependency>
 ```
+
+## References
+
+* https://www.entsog.eu/sites/default/files/2024-02/INT2490_23%20AS4%20Usage%20Profile_Version_4.0%20draft%20of%202024-02-06.pdf
