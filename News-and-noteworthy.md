@@ -1,5 +1,8 @@
 ## Releases
 
+* v2.7.6 - work in progress
+    * Updated to BouncyCastle 1.78
+    * [BDEW] Increased the compliance of the validator to check for EMT/MAKO certificates. See [#235](https://github.com/phax/phase4/pull/235) - thx @problemzebra2
 * v2.7.5 - 2024-03-29
     * Updated to WSS4J 3.0.3
     * Updated to xmlsec 3.0.4
