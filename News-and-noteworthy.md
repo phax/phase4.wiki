@@ -1,9 +1,10 @@
 ## Releases
 
-* v2.7.6 - work in progress
+* v2.7.6 - 2024-05-07
     * Updated to BouncyCastle 1.78
     * [BDEW] Increased the compliance of the validator to check for EMT/MAKO certificates. See [#235](https://github.com/phax/phase4/pull/235) - thx @problemzebra2
     * Extended API to support `AgreementRef/@type` attribute as well. See [#238](https://github.com/phax/phase4/pull/238) - thx @sywong2000
+    * In case a reception SPI processor returned a failure without an error message, a default error message with code `EBMS:0004` is returned.
 * v2.7.5 - 2024-03-29
     * Updated to WSS4J 3.0.3
     * Updated to xmlsec 3.0.4
