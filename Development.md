@@ -137,7 +137,7 @@ The `phase4-lib` depends at runtime on the following libraries:
 
 ### Dependencies `phase4-peppol-client`
 
-The submodule `phase4-peppol-client` adds the following libraries compared to `phase4-lib`:
+The submodule `phase4-peppol-client` **adds** the following libraries on top of `phase4-lib`:
 
 | Artefact                                     | Vendor                          |
 | -------------------------------------------- | ------------------------------- |
@@ -177,7 +177,7 @@ The submodule `phase4-peppol-client` adds the following libraries compared to `p
 
 ### Dependencies `phase4-peppol-servlet`
 
-The submodule `phase4-peppol-servlet` adds the following libraries compared to `phase4-lib`:
+The submodule `phase4-peppol-servlet` **adds** the following libraries on top of `phase4-lib`:
 
 | Artefact                                     | Vendor                          |
 | -------------------------------------------- | ------------------------------- |
