@@ -21,7 +21,8 @@ What needs to be done for testing with two instances of phase4:
 1. Create a new trust store (JKS or PKCS12) that contains only the public parts (!) of `cert1` and `cert2`. The public parts can be extracted from `cert1` and `cert2` as so called `PEM` files. They can be identified as text files that start with `-----BEGIN CERTIFICATE-----` and end with `-----END CERTIFICATE-----`.
 1. Configure the first instance of phase4 with `ks1` and the trust store (both in file `application.properties`) 
 1. Configure the second instance of phase4 with `ks2` and the trust store (both in file `application.properties`)
-1. Try sending from first phase4 instance to second phase4 instance 
+1. Try sending from first phase4 instance to second phase4 instance
+    * When using `Phase4PeppolSender.Builder` as the sender, make sure to use `.receiverEndpointDetails(X509Certificate, String)` to provide the public AP certificate as well as the AP endpoint URL of the receiver.
 
 The tool of choice to create the key stores and trust stores is [KeyStore Explorer](https://keystore-explorer.org/) - it's open source and runs on all major platforms.
 
