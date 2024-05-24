@@ -1,7 +1,10 @@
 ## Releases
 
-* v2.7.7 - work in progress
+* v2.7.7 - 2024-05-24
     * Updated to peppol-commons 9.4.0
+    * Added new submodule `phase4-dbnalliance-client`
+    * Renamed the AS4 profile names for the EESPA module to "GENA". The AS4 profile IDs are unchanged.
+    * Added new `ICryptoSessionKeyProvider.INSTANCE_RANDOM_AES_256` constant
 * v2.7.6 - 2024-05-07
     * Updated to BouncyCastle 1.78
     * [BDEW] Increased the compliance of the validator to check for EMT/MAKO certificates. See [#235](https://github.com/phax/phase4/pull/235) - thx @problemzebra2

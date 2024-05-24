@@ -9,10 +9,20 @@ This submodule comes with one profile only:
 
 ## Maven Coordinates
 
+phase4 profile:
 ```xml
     <dependency>
       <groupId>com.helger.phase4</groupId>
       <artifactId>phase4-profile-dbnalliance</artifactId>
+      <version>x.y.z</version>
+    </dependency>
+```
+
+phase4 client (since v2.7.7):
+```xml
+    <dependency>
+      <groupId>com.helger.phase4</groupId>
+      <artifactId>phase4-dbnalliance-client</artifactId>
       <version>x.y.z</version>
     </dependency>
 ```

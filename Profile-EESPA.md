@@ -1,6 +1,6 @@
-The EESPA AS4 profile is independent from CEF and Peppol.
+The GENA (previously EESPA) AS4 profile is independent from CEF and Peppol.
 
-Underlying specification can be obtained from EESPA.
+Underlying specification can be obtained from GENA.
 
 ## Profiles
 
