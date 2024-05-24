@@ -1,5 +1,7 @@
 ## Releases
 
+* v2.7.7 - work in progress
+    * Updated to peppol-commons 9.4.0
 * v2.7.6 - 2024-05-07
     * Updated to BouncyCastle 1.78
     * [BDEW] Increased the compliance of the validator to check for EMT/MAKO certificates. See [#235](https://github.com/phax/phase4/pull/235) - thx @problemzebra2
