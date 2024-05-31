@@ -1,5 +1,7 @@
 ## Releases
 
+* v2.7.8 - work in progress
+    * Extended the UserMessage builder to be able to set the AgreementRef "type" value. See [#243](https://github.com/phax/phase4/pull/243) - thx @sywong2000
 * v2.7.7 - 2024-05-24
     * Updated to peppol-commons 9.4.0
     * Added new submodule `phase4-dbnalliance-client`
