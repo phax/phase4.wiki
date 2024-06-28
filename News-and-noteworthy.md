@@ -1,6 +1,7 @@
 ## Releases
 
-* v2.7.8 - work in progress
+* v2.8.0 - work in progress
+    * [Peppol] Updated to peppol-reporting 3.0.0
     * Added new AS4 profiles for "EU CTP" supporting the exchange of messages in customs. See [#39](https://github.com/phax/phase4/pull/239) - thx @jonrios
     * Extended the UserMessage builder to be able to set the AgreementRef "type" value. See [#243](https://github.com/phax/phase4/pull/243) - thx @sywong2000
 * v2.7.7 - 2024-05-24
