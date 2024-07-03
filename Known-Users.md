@@ -5,6 +5,7 @@ Some known users of phase4 are (in alphabetical order):
 * Billit (BE) - https://www.billit.eu/en-int/
 * Bundesrechenzentrum / Federal Computing Center (AT) - https://www.brz.gv.at/
 * compacer GmbH (DE) - https://compacer.com/en/
+* Complyance.io (MY) - https://www.complyance.io/
 * DE4A (EU project) - http://www.de4a.eu/
 * ecosio GmbH (AT) - https://ecosio.com/
 * Fitek AS (EE) - https://fitek.com/
