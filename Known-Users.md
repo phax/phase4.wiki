@@ -11,6 +11,7 @@ Some known users of phase4 are (in alphabetical order):
 * Fitek AS (EE) - https://fitek.com/
 * Formware GmbH (DE) - https://www.formware.de/
 * GHX LLC (UK) - https://www.ghx.com/
+* Melasoft GmbH (DE) - https://www.melasoft.com/
 * menten GmbH (DE) - https://www.menten.com/
 * NTT DATA Business Solutions AG (DE) - https://www.nttdata-solutions.com 
 * OpenPeppol AISBL (BE) - https://peppol.org/
