@@ -4,6 +4,7 @@
     * [Peppol] Updated to peppol-reporting 3.0.0
     * Added new AS4 profiles for "EU CTP" supporting the exchange of messages in customs. See [#39](https://github.com/phax/phase4/pull/239) - thx @jonrios
     * Extended the UserMessage builder to be able to set the AgreementRef "type" value. See [#243](https://github.com/phax/phase4/pull/243) - thx @sywong2000
+    * [BDEW] Extended the PMode configuration for the BDEW profile. See [#251](https://github.com/phax/phase4/pull/251) - thx @koreiffer
 * v2.7.7 - 2024-05-24
     * Updated to peppol-commons 9.4.0
     * Added new submodule `phase4-dbnalliance-client`
