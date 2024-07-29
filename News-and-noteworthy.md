@@ -5,9 +5,10 @@
     * Added new AS4 profiles for "EU CTP" supporting the exchange of messages in customs. See [#39](https://github.com/phax/phase4/pull/239) - thx @jonrios
     * Extended the UserMessage builder to be able to set the AgreementRef "type" value. See [#243](https://github.com/phax/phase4/pull/243) - thx @sywong2000
     * [BDEW] Extended the PMode configuration for the BDEW profile. See [#251](https://github.com/phax/phase4/pull/251) - thx @koreiffer
+    * [DBNAlliance] improved the DBNAlliance client to create the XHE. See [#247](https://github.com/phax/phase4/pull/247) - thx @robinsongarciax
 * v2.7.7 - 2024-05-24
     * Updated to peppol-commons 9.4.0
-    * Added new submodule `phase4-dbnalliance-client`
+    * [DBNAlliance] Added new submodule `phase4-dbnalliance-client`. 
     * Renamed the AS4 profile names for the EESPA module to "GENA". The AS4 profile IDs are unchanged.
     * Added new `ICryptoSessionKeyProvider.INSTANCE_RANDOM_AES_256` constant
     * Deprecated the BPC PMode classes
