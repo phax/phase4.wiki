@@ -1,9 +1,11 @@
 ## Releases
 
-* v2.8.0 - work in progress
-    * [Peppol] Updated to peppol-reporting 3.0.0
-    * Added new AS4 profiles for "EU CTP" supporting the exchange of messages in customs. See [#39](https://github.com/phax/phase4/pull/239) - thx @jonrios
+* v2.8.0 - 2027-07-30
     * Extended the UserMessage builder to be able to set the AgreementRef "type" value. See [#243](https://github.com/phax/phase4/pull/243) - thx @sywong2000
+    * [Peppol] Updated to dnsjava 3.6.0 fixing CVE-2024-25638
+    * [Peppol] Updated to peppol-reporting 3.0.0
+    * [Peppol] Updated to Peppol eDEC Code Lists v8.9
+    * [EuCtp] Added new AS4 profiles for "EU CTP" supporting the exchange of messages in customs. See [#39](https://github.com/phax/phase4/pull/239) - thx @jonrios
     * [BDEW] Extended the PMode configuration for the BDEW profile. See [#251](https://github.com/phax/phase4/pull/251) - thx @koreiffer
     * [DBNAlliance] improved the DBNAlliance client to create the XHE. See [#247](https://github.com/phax/phase4/pull/247) - thx @robinsongarciax
 * v2.7.7 - 2024-05-24
