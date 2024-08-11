@@ -1,7 +1,8 @@
 ## Releases
 
 * v2.8.1 - work in progress
-    * [Peppol] Improved support for determining availability status of Participants. See [#248](https://github.com/phax/phase4/issues/248) - thx @tonytram 
+    * [Peppol] Improved support for determining availability status of Participants. See [#248](https://github.com/phax/phase4/issues/248) - thx @tonytram
+    * [Peppol] Extended class `Phase4PeppolReceiverCheckData` to contain all settings of `Phase4PeppolServletConfiguration`. See [#250](https://github.com/phax/phase4/issues/250)
 * v2.8.0 - 2024-07-30
     * Extended the UserMessage builder to be able to set the AgreementRef "type" value. See [#243](https://github.com/phax/phase4/pull/243) - thx @sywong2000
     * [Peppol] Updated to dnsjava 3.6.0 fixing CVE-2024-25638
