@@ -1,6 +1,6 @@
 ## Releases
 
-* v2.8.1 - work in progress
+* v2.8.1 - 2024-08-13
     * Updated to peppol-commons 9.5.1
     * [Peppol] Improved support for determining availability status of Participants. See [#248](https://github.com/phax/phase4/issues/248) - thx @tonytram
     * [Peppol] Extended class `Phase4PeppolReceiverCheckData` to contain all settings of `Phase4PeppolServletConfiguration`. See [#250](https://github.com/phax/phase4/issues/250)
