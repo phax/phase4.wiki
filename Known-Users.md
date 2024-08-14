@@ -20,6 +20,7 @@ Some known users of phase4 are (in alphabetical order):
 * Qvalia Group AB (SE) - https://qvalia.com/
 * Storecove (Global) - https://www.storecove.com/
 * Strands (ES) - https://strands.com/
+* stratEDI GmbH (DE) - https://www.stratedi.de/
 * T-Systems Multimedia Solutions GmbH (DE) - https://www.t-systems-mms.com
 * Telema AS (EE) - https://telema.com/
 * TOOP4EU (EU project) - http://toop.eu/
