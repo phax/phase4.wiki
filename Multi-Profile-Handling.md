@@ -20,7 +20,7 @@ As the sending of the document can usually be triggered without additional conte
   
 * `.cryptoFactory(...)`, `.cryptoFactorySign(...)` and `.cryptoFactoryCrypt (...)` to define key store and trust store for signing and/or encryption
 * `.pmode(...)` or `.pmodeResolve(...)` to set the PMode parameters/templates
-* `.as4Profile(...)` to set the AS4 profile ID (since v2.8.2) - please note: implicitly uses the PMode Resolver to do the job. So if you use a custom `IPModeResolver`, please make sure to use it there.
+* `.as4Profile(...)` to set the AS4 profile ID (since v2.8.2) - please note: implicitly uses the PMode Resolver to do the job. So if you use a custom `IPModeResolver`, please make sure to use the correct AS4 profile there.
 * `.httpClientFactory(...)`, `.httpRetrySettings(...)`and `.customHttpPoster(...)` to define HTTP specific settings
 
 ## Receiving considerations
@@ -33,3 +33,6 @@ There are some general decisions to be made to handle multiple profiles on recep
     * Handle each Request URL by the *same Servlet* - than some kind of differentiation is needed per reception, based on the request URL (or the proxied request URL)
 * Use the same request URL for each profile and differentiate based on the message content
     * This is not recommended because it becomes more difficult, especially if not just UserMessages are exchanged but also PullRequests. Also the different requirements on signing and encryption may further complicate the correct determination of the profile to be used.
+    * Also some AS4 profiles mandate the usage of specific HTTP/TLS settings, which is easiest to configure per domain name
+    
+Implementation details: TODO
