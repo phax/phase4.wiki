@@ -1,5 +1,7 @@
 ## Releases
 
+* v2.8.2 - work in progress
+    * Added support for selecting AS4 profile on sending. See [#244](https://github.com/phax/phase4/issues/244)
 * v2.8.1 - 2024-08-13
     * Updated to peppol-commons 9.5.1
     * [Peppol] Improved support for determining availability status of Participants. See [#248](https://github.com/phax/phase4/issues/248) - thx @tonytram
