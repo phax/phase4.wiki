@@ -1,5 +1,9 @@
 This page contains everything necessary related to migrating phase4 versions
 
+## Upgrade from 2.x to 3.x
+
+* All deprecated methods marked for removal have been removed
+
 ## Upgrade from 1.x to 2.x
 
 The major change in v2.x is the new software baseline.
