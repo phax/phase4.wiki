@@ -7,6 +7,7 @@ This page contains everything necessary related to migrating phase4 versions
 * Here are the main coding related changes
     * Made method `IAS4CryptoFactory.getKeyPasswordPerAlias(String)` non-default 
     * Moved classes `IAS4IncomingSecurityConfiguration` and `AS4IncomingSecurityConfiguration` to package `com.helger.phase4.incoming.crypto`
+    * Renamed method `IPModeResolver.getPModeOfID` to `findPMode`
 
 ## Upgrade from 1.x to 2.x
 
