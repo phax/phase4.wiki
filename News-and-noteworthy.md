@@ -3,6 +3,7 @@
 * v3.0.0 - work in progress
     * Removed the profile `phase4-profile-bpc` in favour of `phase4-profile-dbnalliance` 
     * Removed all deprecated methods marked for removal
+    * Moved classes to different packages without changing the internals. See [[Migrations]] for details
 * v2.8.2 - 2024-08-23
     * Added support for selecting AS4 profile on sending. See [#244](https://github.com/phax/phase4/issues/244)
     * Improved the overall AS4 `Content-Type` header. See [#263](https://github.com/phax/phase4/issues/263)

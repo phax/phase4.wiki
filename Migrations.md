@@ -4,6 +4,9 @@ This page contains everything necessary related to migrating phase4 versions
 
 * The `phase4-profile-bpc` was removed in favour of `phase4-profile-dbnalliance`
 * All deprecated methods marked for removal have been removed
+* Here are the main coding related changes
+    * Made method `IAS4CryptoFactory.getKeyPasswordPerAlias(String)` non-default 
+    * Moved classes `IAS4IncomingSecurityConfiguration` and `AS4IncomingSecurityConfiguration` to package `com.helger.phase4.incoming.crypto`
 
 ## Upgrade from 1.x to 2.x
 
