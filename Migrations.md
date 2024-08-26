@@ -21,7 +21,9 @@ This page contains everything necessary related to migrating phase4 versions
     * Renamed SPI class `IAS4ServletPullRequestProcessorSPI` to `IAS4IncomingPullRequestProcessorSPI`
         * Was also moved to a different package - see above
     * Renamed class `Phase4PeppolServletConfiguration` to `Phase4PeppolDefaultReceiverConfiguration`
-    * Renamed class `Phase4PeppolReceiverCheckData` to `Phase4PeppolReceiverConfiguration`     
+    * Renamed class `Phase4PeppolReceiverCheckData` to `Phase4PeppolReceiverConfiguration`
+    * Renamed class `IAS4MessageState` to `IAS4IncomingMessageState`
+    * Renamed class `AS4MessageState` to `AS4IncomingMessageState`
     * Added template parameter to class `AbstractAS4IncomingDumperWithHeaders`
     * Added template parameter to class `AbstractAS4OutgoingDumperWithHeaders`
     * Renamed method `IPModeResolver.getPModeOfID` to `findPMode`
@@ -31,6 +33,8 @@ This page contains everything necessary related to migrating phase4 versions
     * Made method `IAS4OutgoingDumper.onEndRequest` non-default and added optional "caughtException" parameter
     * Extended method `IAS4ProfileValidator.validatePMode` with an additional parameter to differentiate UserMessage and SignalMessage
     * Moved all setters from `AS4XServletHandler` to `AS4RequestHandler`
+    * Moved method `IAS4ResponseAbstraction.wrap` to `AS4XServletHandler.createResponseAbstraction`
+    * Removed class `Phase4PeppolClientException`
 
 ## Upgrade from 1.x to 2.x
 
