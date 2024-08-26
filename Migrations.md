@@ -35,7 +35,12 @@ This page contains everything necessary related to migrating phase4 versions
         * Renamed class `AS4MessagingHelper` to `AS4IncomingHelper`
             * And moved to `com.helger.phase4.incoming`
         * Renamed class `MimeMessageCreator` to `AS4MimeMessageHelper`
-        * Renamed class `SoapMimeMultipart` to `AS4SoapMimeMultipart`  
+        * Renamed class `SoapMimeMultipart` to `AS4SoapMimeMultipart`
+        * Renamed class `AS4SingleSOAPHeader` to `AS4SingleSoapHeader` (casing only)
+        * Renamed class `ISOAPHeaderElementProcessor` to `ISoapHeaderElementProcessor` (casing only)
+        * Renamed class `SOAPHeaderElementProcessorExtractEbms3Messaging` to `SoapHeaderElementProcessorExtractEbms3Messaging` (casing only)
+        * Renamed class `SOAPHeaderElementProcessorRegistry` to `SoapHeaderElementProcessorRegistry` (casing only)
+        * Renamed class `SOAPHeaderElementProcessorWSS4J` to `SoapHeaderElementProcessorWSS4J` (casing only)
     * Removed classes
         * Removed class `Phase4PeppolClientException`
     * Altered classes
@@ -45,9 +50,11 @@ This page contains everything necessary related to migrating phase4 versions
         * Moved all setters from `AS4XServletHandler` to `AS4RequestHandler`
         * Moved method `IAS4ResponseAbstraction.wrap` to `AS4XServletHandler.createResponseAbstraction`
         * Moved methods `MessageHelperMethods.forEachHeaderAndRemoveAfterwards` and `MessageHelperMethods.getAndRemoveAllHeaders` to class `AS4MimeMessageHelper`
+        * Moved methods `AS4ReceiptMessage.getAllDSigReferenceNodes` and `AS4ReceiptMessage.getAllDSigReferences` to class `MessageHelperMethods`
     * Renamed methods
         * Renamed method `IPModeResolver.getPModeOfID` to `findPMode`
         * Renamed methods `AS4XServletHandler.(get|set)HandlerCustomizer` to `(get|set)RequestHandlerCustomizer`
+        * Renamed methods `AS4ClientBuiltMessage.getCustomHeaders` to `getAllCustomHttpHeaders`
     * Altered methods
         * Made method `IAS4CryptoFactory.getKeyPasswordPerAlias(String)` non-default 
         * Made method `IAS4IncomingDumper.onEndRequest` non-default and added optional "caughtException" parameter
