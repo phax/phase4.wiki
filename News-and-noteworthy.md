@@ -1,12 +1,16 @@
 ## Releases
 
 * v3.0.0 - work in progress
-    * Removed the profile `phase4-profile-bpc` in favour of `phase4-profile-dbnalliance` 
+    * [BPC] Removed the profile `phase4-profile-bpc` in favour of `phase4-profile-dbnalliance` 
     * Removed all deprecated methods marked for removal
     * Moved classes to different packages without changing the internals. See [[Migrations]] for details
     * Added possibility to Dynamically set responder address. See [#233](https://github.com/phax/phase4/issues/233) - thx @koes-soptim
     * Added new classes `IAS4IncomingReceiverConfiguration` and `AS4IncomingReceiverConfiguration` for receiver checks
-    * Added a "/peppol-status" status endpoint to the demo application. See [#215](https://github.com/phax/phase4/issues/215) - thx @RichardVanMaaren
+    * [Peppol] Added a "/peppol-status" status endpoint to the demo application. See [#215](https://github.com/phax/phase4/issues/215) - thx @RichardVanMaaren
+    * [EuCtp] Renamed class `EuCtpPullRequestBuilder` to `AbstractEuCtpPullRequestBuilder` and made abstract. Use `Phase4EuCtpSender.builderPullRequest ()` instead
+    * [EuCtp] Renamed method `Phase4EuCtpSender.builder` to `builderUserMessage`
+    * Added new method `IAS4IncomingMessageState.getEffectiveDecryptedSoapDocument`
+    * Added getters for nearly all sender builder properties
 * v2.8.2 - 2024-08-23
     * Added support for selecting AS4 profile on sending. See [#244](https://github.com/phax/phase4/issues/244)
     * Improved the overall AS4 `Content-Type` header. See [#263](https://github.com/phax/phase4/issues/263)

@@ -16,7 +16,11 @@ This page contains everything necessary related to migrating phase4 versions
         * Moved classes from `com.helger.phase4.servlet.soap` to `com.helger.phase4.incoming.soap`
         * Moved classes from `com.helger.phase4.servlet.spi` to `com.helger.phase4.incoming.spi`
         * Moved class `IAS4IncomingMessageMetadata` to `com.helger.phase4.incoming`
-        * Moved class `ESoapVersion` to com.helger.phase4.model` 
+        * Moved class `ESoapVersion` to com.helger.phase4.model`
+        * Moved class `IAS4SignalMessageConsumer` to `com.helger.phase4.incoming`
+        * Moved class `IAS4UserMessageConsumer` to `com.helger.phase4.incoming`
+        * Moved class `IAS4RawResponseConsumer` to `com.helger.phase4.sender`
+        * Moved class `AbstractAS4RawResponseConsumer` to `com.helger.phase4.sender`
     * Renamed classes
         * Renamed class `AS4ServletMessageProcessorManager` to `AS4IncomingMessageProcessorManager`
         * Renamed class `AS4ServletPullRequestProcessorManager` to `AS4IncomingPullRequestProcessorManager`
@@ -55,6 +59,9 @@ This page contains everything necessary related to migrating phase4 versions
         * Renamed method `IPModeResolver.getPModeOfID` to `findPMode`
         * Renamed methods `AS4XServletHandler.(get|set)HandlerCustomizer` to `(get|set)RequestHandlerCustomizer`
         * Renamed methods `AS4ClientBuiltMessage.getCustomHeaders` to `getAllCustomHttpHeaders`
+        * Renamed method `AS4ClientErrorMessage.isReceiptShouldBeSigned` to `isErrorShouldBeSigned`
+        * Renamed method `AS4ClientSentMessage.getResponse` to `getResponseContent`
+        * Renamed method `AS4ClientSentMessage.hasResponse` to `hasResponseContent`
     * Altered methods
         * Made method `IAS4CryptoFactory.getKeyPasswordPerAlias(String)` non-default 
         * Made method `IAS4IncomingDumper.onEndRequest` non-default and added optional "caughtException" parameter
