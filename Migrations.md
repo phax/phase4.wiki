@@ -62,6 +62,7 @@ This page contains everything necessary related to migrating phase4 versions
         * Renamed method `AS4ClientErrorMessage.isReceiptShouldBeSigned` to `isErrorShouldBeSigned`
         * Renamed method `AS4ClientSentMessage.getResponse` to `getResponseContent`
         * Renamed method `AS4ClientSentMessage.hasResponse` to `hasResponseContent`
+        * Renamed methods `AbstractAS4Client.(get|set)AS4CryptoFactory*` to `(get|set)CryptoFactory...`
     * Altered methods
         * Made method `IAS4CryptoFactory.getKeyPasswordPerAlias(String)` non-default 
         * Made method `IAS4IncomingDumper.onEndRequest` non-default and added optional "caughtException" parameter
