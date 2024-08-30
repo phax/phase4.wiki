@@ -1,9 +1,9 @@
 ## Releases
 
 * v3.0.0 - work in progress
+    * Moved classes to different packages without changing the internals. See [[Migrations]] for details
     * [BPC] Removed the profile `phase4-profile-bpc` in favour of `phase4-profile-dbnalliance` 
     * Removed all deprecated methods marked for removal
-    * Moved classes to different packages without changing the internals. See [[Migrations]] for details
     * Added possibility to Dynamically set responder address. See [#233](https://github.com/phax/phase4/issues/233) - thx @koes-soptim
     * Added new classes `IAS4IncomingReceiverConfiguration` and `AS4IncomingReceiverConfiguration` for receiver checks
     * [Peppol] Added a "/peppol-status" status endpoint to the demo application. See [#215](https://github.com/phax/phase4/issues/215) - thx @RichardVanMaaren
