@@ -11,6 +11,7 @@
     * [EuCtp] Renamed method `Phase4EuCtpSender.builder` to `builderUserMessage`
     * Added new method `IAS4IncomingMessageState.getEffectiveDecryptedSoapDocument`
     * Added getters for nearly all sender builder properties
+    * If an AS4 Receipt does not contain non-repudiation information, it is now returned empty instead of including the user message, to stay XSD compliant
 * v2.8.2 - 2024-08-23
     * Added support for selecting AS4 profile on sending. See [#244](https://github.com/phax/phase4/issues/244)
     * Improved the overall AS4 `Content-Type` header. See [#263](https://github.com/phax/phase4/issues/263)
