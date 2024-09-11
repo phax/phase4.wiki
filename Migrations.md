@@ -45,6 +45,8 @@ This page contains everything necessary related to migrating phase4 versions
         * Renamed class `SOAPHeaderElementProcessorExtractEbms3Messaging` to `SoapHeaderElementProcessorExtractEbms3Messaging` (casing only)
         * Renamed class `SOAPHeaderElementProcessorRegistry` to `SoapHeaderElementProcessorRegistry` (casing only)
         * Renamed class `SOAPHeaderElementProcessorWSS4J` to `SoapHeaderElementProcessorWSS4J` (casing only)
+        * Renamed class `Phase4PeppolSender.Builder` to `Phase4PeppolSender.PeppolUserMessageBuilder`
+        * Renamed class `Phase4PeppolSender.SBDHBuilder` to `Phase4PeppolSender.PeppolUserMessageSBDHBuilder`
     * Removed classes
         * Removed class `Phase4PeppolClientException`
     * Altered classes

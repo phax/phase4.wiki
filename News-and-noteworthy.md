@@ -15,6 +15,8 @@
     * The class `AS4ClientReceipt` can now also take an outside RefToMessageId. See [#267](https://github.com/phax/phase4/pull/267) - thx @sywong2000
     * The AS4 Timestamp manager is now limiting the precision to milliseconds to ensure safe XML serializability.
     * Added new class `Ebms3UserMessageMarshaller` to solely serialize the `UserMessage` object
+* v2.8.4 - 2024-09-12
+    * Using BouncyCastle `bcjmail` artefact instead of `bcmail` to use the Jakarta namespace correctly. See [#271](https://github.com/phax/phase4/issues/271) - thx @problemzebra2
 * v2.8.3 - 2024-09-10
     * Updated to ph-commons 11.1.8 making sure the `Content-Type` HTTP header only uses a single space as separator between parameters
 * v2.8.2 - 2024-08-23
