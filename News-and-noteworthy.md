@@ -2,6 +2,8 @@
 
 * v3.0.0 - work in progress
     * Moved classes to different packages without changing the internals. See [[Migrations]] for details
+    * Added verification of AS4 Receipt XMLDSig "Reference" objects against the ones sent out in the User Message. See [#220](https://github.com/phax/phase4/issues/220) - thx @problemzebra2
+    * Added new interface `IAS4SignalMessageValidationResultHandler` to customize the result handling of DSig reference verification  
 * v3.0.0-beta1 - 2024-09-20
     * Moved classes to different packages without changing the internals. See [[Migrations]] for details
     * [BPC] Removed the profile `phase4-profile-bpc` in favour of `phase4-profile-dbnalliance` 
