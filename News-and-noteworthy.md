@@ -21,6 +21,7 @@
     * Added new class `Ebms3UserMessageMarshaller` to solely serialize the `UserMessage` object
 * v2.8.6 - 2024-10-03
     * [DBNAlliance] Fixed an exception in the sender builder, if the XHE payload was created on the outside.
+    * Class `AS4OutgoingAttachment` and the builder can now deal with custom properties. See [#276](https://github.com/phax/phase4/discussions/276) - thx @piotr-dajlido 
 * v2.8.5 - 2024-09-17
     * [Peppol] Updated to phive 10.x and phive-rules 3.2.x
 * v2.8.4 - 2024-09-12
