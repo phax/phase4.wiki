@@ -47,6 +47,9 @@ This page contains everything necessary related to migrating phase4 versions
         * Renamed class `SOAPHeaderElementProcessorWSS4J` to `SoapHeaderElementProcessorWSS4J` (casing only)
         * Renamed class `Phase4PeppolSender.Builder` to `Phase4PeppolSender.PeppolUserMessageBuilder`
         * Renamed class `Phase4PeppolSender.SBDHBuilder` to `Phase4PeppolSender.PeppolUserMessageSBDHBuilder`
+        * Renamed class `AS4DuplicateManager` to `AS4DuplicateManagerXML`
+        * Renamed class `PModeManager` to `PModeManagerXML`
+        * Renamed class `MPCManager` to `MPCManagerXML`
     * Removed classes
         * Removed class `Phase4PeppolClientException`
     * Altered classes
