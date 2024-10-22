@@ -71,10 +71,10 @@ Assume the following scenario where multiple profiles would share a single trust
 
 In this scenario each AS4 profile is required to have it's own public URL but is handled by the same servlet.
 
+#### Solution in v2.x
+
 Note: the description in this section refers to the Servlet based implementation as used when run as a Spring Boot application or inside a common Java Application server.
   This section does not apply to other deployment scenarios like AWS Lambdas. 
-
-#### Solution in v2.x
 
 The expected way to handle this scenario, is to provide an implementation of class `AS4XServletHandler.IHandlerCustomizer` and pass it via
   `setHandlerCustomizer` into the instance of `AS4XServletHandler` that's running the AS4 Servlet.
@@ -85,6 +85,8 @@ However to customize the CryptoFactory based on the request URL you need to over
 #### Solution in v3.x (work in progress)
 
 Version 3 of phase4 tried to simply the process of supporting multiple profiles in one application.
+Additionally, the same customization options are available for all users of `AS4RequestHandler`.
+
 Major steps taken were:
 * Remove all the customizations from `AS4XServletHandler` and do it all in `AS4RequestHandler`
     * The goal is to have the customizations work with all technologies and not just Servlets
