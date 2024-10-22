@@ -40,6 +40,12 @@ There are some general decisions to be made to handle multiple profiles on recep
     * This is **not recommended** because it becomes more difficult, especially if not just UserMessages are exchanged but also PullRequests. Also the different requirements on signing and encryption may further complicate the correct determination of the profile to be used.
     * Also some AS4 profiles mandate the usage of specific HTTP/TLS settings, which is easiest to configure per domain name
     * This option is not described further
+    
+**Security considerations**
+
+TODO keystore considerations
+
+TODO truststore considerations
 
 ### Different URL and Same Servlet
 
@@ -48,7 +54,7 @@ In this scenario each AS4 profile is required to have it's own public URL but is
 Note: the description in this section refers to the Servlet based implementation as used when run as a Spring Boot application or inside a common Java Application server.
   This section does not apply to other deployment scenarios like AWS Lambdas. 
 
-Solution in v2:
+#### Solution in v2.x
 
 The expected way to handle this scenario, is to provide an implementation of class `AS4XServletHandler.IHandlerCustomizer` and pass it via
   `setHandlerCustomizer` into the instance of `AS4XServletHandler` that's running the AS4 Servlet.
@@ -56,4 +62,23 @@ This allows you to call the setters in the `AS4RequestHandler`.
 However to customize the CryptoFactory based on the request URL you need to overwrite `AS4XServletHandler.handleRequest(IRequestWebScopeWithoutResponse, UnifiedResponse)` and 
   make the call to the other `handleRequest` method manually.
   
-This process will be simplified in the upcoming v3 implementation.
+#### Solution in v3.x (work in progress)
+
+Version 3 of phase4 tried to simply the process of supporting multiple profiles in one application.
+Major steps taken were:
+* Remove all the customizations from `AS4XServletHandler` and do it all in `AS4RequestHandler`
+    * The goal is to have the customizations work with all technologies and not just Servlets
+    * Customizing the `AS4RequestHandler` from within the `AS4XServletHandler` can be done via an instance of `IAS4ServletRequestHandlerCustomizer`
+    * Less needs for `Supplier` objects and instead use direct objects - leads to simpler coder
+* Class `AS4RequestHandler` has the possibility to customize the following things:
+    * `setCryptoFactorySign(...)`, `setCryptoFactoryCrypt(...)` and `setCryptoFactory(...)` to customize the AS4CryptoFactory per request
+    * `setPModeResolver(...)` for the PMode resolver to be used per request
+    * `setIncomingSecurityConfiguration(...)` to define the `AS4SigningParams`, `AS4CryptParams` and `IAS4DecryptParameterModifier` per request
+    * `setIncomingReceiverConfiguration(...)` to define the receiver endpoint address per request
+    * `setIncomingProfileSelector(...)` to define the AS4 profile per request
+    * `setLocale(...)` to define the local of messages (if supported) per request
+    * `setIncomingDumper(...)` to define a specific incoming dumper per request - if none is used, the globally configured one is used
+    * `setOutgoingDumper(...)` to define a specific outgoing dumper per request - if none is used, the globally configured one is used
+    * `setRetryCallback(...)` to define a special callback that is invoked, when sending an asynchronous response requires a retry
+    * `setProcessorSupplier(...)` to define a list of SPI implementations to be invoked for each valid received message
+    * `setErrorConsumer(...)` to define a specific consumer for an `AS4ErrorMessage` in case the processing failed
