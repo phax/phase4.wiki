@@ -41,11 +41,31 @@ There are some general decisions to be made to handle multiple profiles on recep
     * Also some AS4 profiles mandate the usage of specific HTTP/TLS settings, which is easiest to configure per domain name
     * This option is not described further
     
-**Security considerations**
+### Security Considerations
 
-TODO keystore considerations
+#### Keystore Considerations
 
-TODO truststore considerations
+The keystore contains the private key.
+The keystore or its contents must never be shared with anyone.
+In a multi-profile scenario, a separate private key may be needed for each profile.
+
+The private key from the keystore is needed to sign outgoing messages and to decrypt incoming messages, so it is needed for sending and receiving messages.
+Therefore it is critical, that the correct keystore configuration is provided via the selected `IAS4CryptoFactory` - for sending and receiving.
+
+Multiple private keys for multiple scenarios may be managed in a single keystore, but the "alias" (the key into the keystore) may be different for each supported profile.
+If you like, you can also provide different keystores - one for each supported AS4 profile.
+
+#### Truststore Considerations
+
+The truststore contains all the needed public keys that are considered trustworthy.
+A truststore is technically also a "key store" but its contents are different.
+Because the truststore contains only public keys, it might be shared and copied, as long as the integrity of the truststore is guaranteed.
+
+It is recommended to setup a **different truststore for each AS4 profile** and configure it via the selected `IAS4CryptoFactory`.
+Assume that multiple profiles would share a single truststore
+  and a message for AS4 profile A was accidentally signed with a certificate suitable for AS4 profile B.
+If both public keys would be in the same truststore, the incoming message might get accidentally accepted
+  (assuming no further checks on application side are performed).
 
 ### Different URL and Same Servlet
 
