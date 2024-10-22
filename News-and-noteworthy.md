@@ -3,7 +3,13 @@
 * v3.0.0 - work in progress
     * Moved classes to different packages without changing the internals. See [[Migrations]] for details
     * Added verification of AS4 Receipt XMLDSig "Reference" objects against the ones sent out in the User Message. See [#220](https://github.com/phax/phase4/issues/220) - thx @problemzebra2
-    * Added new interface `IAS4SignalMessageValidationResultHandler` to customize the result handling of DSig reference verification  
+    * Added new interface `IAS4SignalMessageValidationResultHandler` to customize the result handling of DSig reference verification
+    * The internal configuration object now needs to implement `IConfigWithFallback` instead of just `IConfig`
+    * Implementations of `IAS4CryptoFactory` now need to implement ´getKeyPasswordPerAliasCharArray` instead of `getKeyPasswordPerAlias`
+    * Created new class `AS4CryptoFactoryConfiguration` to replace `AS4CryptoFactoryProperties` as the default AS4 crypt factory
+    * Deprecated classes `AS4CryptoFactoryProperties` and `AS4CryptoProperties` in favour of `AS4CryptoFactoryConfiguration`
+    * Added new class `AS4KeyStoreDescriptor` to describe the parameters of a key store
+    * Added new class `AS4TrustStoreDescriptor` to describe the parameters of a trust store
 * v3.0.0-beta1 - 2024-09-20
     * Moved classes to different packages without changing the internals. See [[Migrations]] for details
     * [BPC] Removed the profile `phase4-profile-bpc` in favour of `phase4-profile-dbnalliance` 
