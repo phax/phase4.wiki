@@ -21,6 +21,8 @@ This page contains everything necessary related to migrating phase4 versions
         * Moved class `IAS4UserMessageConsumer` to `com.helger.phase4.incoming`
         * Moved class `IAS4RawResponseConsumer` to `com.helger.phase4.sender`
         * Moved class `AbstractAS4RawResponseConsumer` to `com.helger.phase4.sender`
+        * Moved class `AS4IncomingDumperFileBased.IFileProvider` to `IAS4IncomingDumperFileProvider`
+        * Moved class `AS4OutgoingDumperFileBased.IFileProvider` to `IAS4OutgoingDumperFileProvider`
     * Renamed classes
         * Renamed class `AS4ServletMessageProcessorManager` to `AS4IncomingMessageProcessorManager`
         * Renamed class `AS4ServletPullRequestProcessorManager` to `AS4IncomingPullRequestProcessorManager`
@@ -68,6 +70,8 @@ This page contains everything necessary related to migrating phase4 versions
         * Renamed method `AS4ClientSentMessage.getResponse` to `getResponseContent`
         * Renamed method `AS4ClientSentMessage.hasResponse` to `hasResponseContent`
         * Renamed methods `AbstractAS4Client.(get|set)AS4CryptoFactory*` to `(get|set)CryptoFactory...`
+        * Renamed method `IAS4IncomingDumperFileProvider.getFilename` to `getDefaultDirectoryAndFilename`
+        * Renamed method `IAS4OutgoingDumperFileProvider.getFilename` to `getDefaultDirectoryAndFilename`
     * Altered methods
         * Made method `IAS4CryptoFactory.getKeyPasswordPerAlias(String)` non-default 
         * Made method `IAS4IncomingDumper.onEndRequest` non-default and added optional "caughtException" parameter
