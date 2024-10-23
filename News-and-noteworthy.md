@@ -2,6 +2,7 @@
 
 * v3.0.0 - work in progress
     * Moved classes to different packages without changing the internals. See [[Migrations]] for details
+    * The configuration files `private-crypto.properties` and `crypto.properties` are also deprecated. Please move the properties to `application.properties`, environment variables or Java system properties instead.
     * Added verification of AS4 Receipt XMLDSig "Reference" objects against the ones sent out in the User Message. See [#220](https://github.com/phax/phase4/issues/220) - thx @problemzebra2
     * Added new interface `IAS4SignalMessageValidationResultHandler` to customize the result handling of DSig reference verification
     * The internal configuration object now needs to implement `IConfigWithFallback` instead of just `IConfig`
