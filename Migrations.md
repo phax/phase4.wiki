@@ -4,6 +4,7 @@ This page contains everything necessary related to migrating phase4 versions
 
 * The `phase4-profile-bpc` was removed in favour of `phase4-profile-dbnalliance`
 * All deprecated methods marked for removal have been removed
+* The configuration files `private-crypto.properties` and `crypto.properties` are deprecated. Please move the properties to `application.properties`, environment variables or Java system properties instead.
 * Here are the main coding related changes
     * Renamed packages
         * Renamed package `com.helger.phase4.error` to `com.helger.phase4.model.error`
@@ -23,6 +24,7 @@ This page contains everything necessary related to migrating phase4 versions
         * Moved class `AbstractAS4RawResponseConsumer` to `com.helger.phase4.sender`
         * Moved class `AS4IncomingDumperFileBased.IFileProvider` to `IAS4IncomingDumperFileProvider`
         * Moved class `AS4OutgoingDumperFileBased.IFileProvider` to `IAS4OutgoingDumperFileProvider`
+        * Moved class `AS4RequestHandler.ISoapProcessingFinalizedCallback` to `IAS4SoapProcessingFinalizedCallback`
     * Renamed classes
         * Renamed class `AS4ServletMessageProcessorManager` to `AS4IncomingMessageProcessorManager`
         * Renamed class `AS4ServletPullRequestProcessorManager` to `AS4IncomingPullRequestProcessorManager`
@@ -72,6 +74,7 @@ This page contains everything necessary related to migrating phase4 versions
         * Renamed methods `AbstractAS4Client.(get|set)AS4CryptoFactory*` to `(get|set)CryptoFactory...`
         * Renamed method `IAS4IncomingDumperFileProvider.getFilename` to `getDefaultDirectoryAndFilename`
         * Renamed method `IAS4OutgoingDumperFileProvider.getFilename` to `getDefaultDirectoryAndFilename`
+        * Renamed method `AS4Configuration.getAS4ProfileID`to `getDefaultAS4ProfileID`
     * Altered methods
         * Made method `IAS4CryptoFactory.getKeyPasswordPerAlias(String)` non-default 
         * Made method `IAS4IncomingDumper.onEndRequest` non-default and added optional "caughtException" parameter
