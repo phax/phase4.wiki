@@ -15,6 +15,7 @@ Some known users of phase4 are (in alphabetical order):
 * Melasoft GmbH (DE) - https://www.melasoft.com/
 * menten GmbH (DE) - https://www.menten.com/
 * NTT DATA Business Solutions AG (DE) - https://www.nttdata-solutions.com 
+* Nymus NV (BE) - https://www.nymus.be
 * OpenPeppol AISBL (BE) - https://peppol.org/
 * Pagero Group (SE) - https://www.pagero.com/
 * Qvalia Group AB (SE) - https://qvalia.com/
