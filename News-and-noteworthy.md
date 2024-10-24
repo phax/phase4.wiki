@@ -19,6 +19,8 @@
     * Class `AbstractAS4PullRequestBuilder` can now also handle a specific PMode ID
     * Added class `AS4IncomingProfileSelectorConstant`
     * Improved default handling of inbound AS4 Profile selection to automatically use the sending Profile
+    * Added new EdDSA algorithms to `ECryptoAlgorithmSign`
+    * Added new key encrypt algorithms in `ECryptoKeyEncryptionAlgorithm`
 * v3.0.0-beta1 - 2024-09-20
     * Moved classes to different packages without changing the internals. See [[Migrations]] for details
     * [BPC] Removed the profile `phase4-profile-bpc` in favour of `phase4-profile-dbnalliance` 
