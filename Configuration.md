@@ -9,20 +9,40 @@ Note: programmatic access to the configuration is solely achieved via class `com
 
 Note: the descriptions and the default values are taken from [WSS4J](https://ws.apache.org/wss4j/config.html).
 
-* **`org.apache.wss4j.crypto.provider`**: WSS4J specific provider used to create Crypto instances. Defaults to `org.apache.wss4j.common.crypto.Merlin`.
+* **`org.apache.wss4j.crypto.provider`** (unused since v3.0.0): WSS4J specific provider used to create Crypto instances. Defaults to `org.apache.wss4j.common.crypto.Merlin`.
 * **`org.apache.wss4j.crypto.merlin.keystore.type`**: the keystore type. Usually one of `JKS` or `PKCS12`. Defaults to `java.security.KeyStore.getDefaultType()`.
 * **`org.apache.wss4j.crypto.merlin.keystore.file`**: the path to the keystore. Can be an entry in the class path, a URL or an absolute file path.
 * **`org.apache.wss4j.crypto.merlin.keystore.password`**: the password to the whole keystore.
 * **`org.apache.wss4j.crypto.merlin.keystore.alias`**: the alias of the key to be used inside the keystore. **Hint** case sensitivity may be important here.
 * **`org.apache.wss4j.crypto.merlin.keystore.private.password`**: the password to access the key only. May be different from the keystore password.
 
-* **`org.apache.wss4j.crypto.merlin.load.cacerts`**: Whether or not to load the CA certificates in `${java.home}/lib/security/cacerts` (default is `false`).
-* **`org.apache.wss4j.crypto.merlin.truststore.provider`**: The provider used to load truststores. By default it’s the same as the keystore provider. Set to an empty value to force use of the JRE’s default provider.
+* **`org.apache.wss4j.crypto.merlin.load.cacerts`** (unused since v3.0.0): Whether or not to load the CA certificates in `${java.home}/lib/security/cacerts` (default is `false`).
+* **`org.apache.wss4j.crypto.merlin.truststore.provider`** (unused since v3.0.0): The provider used to load truststores. By default it’s the same as the keystore provider. Set to an empty value to force use of the JRE’s default provider.
 * **`org.apache.wss4j.crypto.merlin.truststore.type`**: The truststore type. Usually one of `JKS` or `PKCS12`. Defaults to `java.security.KeyStore.getDefaultType()`.
 * **`org.apache.wss4j.crypto.merlin.truststore.file`**: The location of the truststore. Can be an entry in the class path, a URL or an absolute file path.
 * **`org.apache.wss4j.crypto.merlin.truststore.password`**: The truststore password. Defaults to `changeit`.
 
 Note: for Peppol users the key store must contain the AccessPoint private key and the truststore must contain the Peppol truststore.
+
+### Multi profile key store and trust store configuration
+
+This works with version 3.0.0-beta2 and onwards only.
+
+Multiple key stores may be configured below a selectable configuration prefix (the below example uses 'dummy'), followed by constant sub-properties:
+* **`dummy.keystore.type`**: the keystore type. Usually one of `JKS` or `PKCS12`.
+* **`dummy.keystore.file`**: the path to the keystore. Can be an entry in the class path, a URL or an absolute file path.
+* **`dummy.keystore.password`**: the password to the whole keystore.
+* **`dummy.keystore.alias`**: the alias of the key to be used inside the keystore. **Hint** case sensitivity may be important here.
+* **`dummy.keystore.private.password`**: the password to access the key only. May be different from the keystore password.
+
+Multiple trust stores may be configured below a selectable configuration prefix (the below example uses 'dummy'), followed by constant sub-properties:
+* **`dummy.truststore.type`**: The truststore type. Usually one of `JKS` or `PKCS12`.
+* **`dummy.truststore.file`**: The location of the truststore. Can be an entry in the class path, a URL or an absolute file path.
+* **`dummy.truststore.password`**: The truststore password.
+
+Note: For the default key store and trust store, the configuration prefix is automatically `org.apache.wss4j.crypto.merlin`
+
+Note: To use multiple key stores and trust stores, you need to provide the respective configuration prefix to the constructor of `AS4CryptoFactoryConfiguration`
 
 ## phase4 properties
 
@@ -34,7 +54,7 @@ The properties have the following meaning
 
 * **`phase4.manager.inmemory`**: if this property is set to `true` than phase4 will not create persistent data for PModes ands other domain objects. The default value is `true`.
 * **`phase4.wss4j.syncsecurity`**: if this property is set to `true` all signing, encryption, signature verification and decryption is linearized in an artificial lock. This should help working around the https://issues.apache.org/jira/browse/WSS-660 bug if one Java runtime needs to contain multiple instances of phase4. Note: this flag is still experimental. Note: this is only a work-around if only phase4 based applications run in the same Java runtime - if other WSS4J applications (like e.g. Oxalis) are also run, this switch does not solve the issue. Defaults to `false`.
-* **`phase4.profile`**: a specific AS4 profile ID that can be used to validate incoming messages. Only needed in specific circumstances. Not present by default.
+* **`phase4.default.profile`** (before 3.0.0-beta2: **`phase4.profile`**): a specific AS4 profile ID to be used, if none was configured. This property should not be set in a multi-profile environment to avoid unwanted side effects.
 * **`phase4.incoming.duplicatedisposal.minutes`**: the number of minutes a message is kept for duplication check. After that time, the same message can be retrieved again. Valid values are integer numbers &ge; 0. The default value is `10`.
 * **`phase4.dump.path`**: the base path where dumps of incoming and outgoing files should be created, if the respective dumpers are activated. The default value is `phase4-dumps` relative to the current working directory.
 * **`phase4.endpoint.address`**: the public URL of this AS4 server to send responses to. This value is optional. This value is checked by the underlying profile.

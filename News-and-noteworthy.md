@@ -11,6 +11,14 @@
     * Deprecated classes `AS4CryptoFactoryProperties` and `AS4CryptoProperties` in favour of `AS4CryptoFactoryConfiguration`
     * Added new class `AS4KeyStoreDescriptor` to describe the parameters of a key store
     * Added new class `AS4TrustStoreDescriptor` to describe the parameters of a trust store
+    * The internal AS4 configuration is now based on the `IConfigWithFallback` interface
+    * Support for a default AS4 profile inside the AS4 Profile Manager was removed in the favour of the configuration property `phase4.default.profile` (previously called `phase4.profile`)
+    * The "as4ProfileID" field is now mandatory when using the AS4 sender builder
+    * The AS4 sender builder no longer overwrites the PMode Resolver if an AS4 profile is set, but makes sure a PMode resolver is present
+    * The `AS4DefaultPModeResolver` no longer creates a default PMode if no AS4 profile is present
+    * Class `AbstractAS4PullRequestBuilder` can now also handle a specific PMode ID
+    * Added class `AS4IncomingProfileSelectorConstant`
+    * Improved default handling of inbound AS4 Profile selection to automatically use the sending Profile
 * v3.0.0-beta1 - 2024-09-20
     * Moved classes to different packages without changing the internals. See [[Migrations]] for details
     * [BPC] Removed the profile `phase4-profile-bpc` in favour of `phase4-profile-dbnalliance` 
