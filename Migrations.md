@@ -89,7 +89,6 @@ This page contains everything necessary related to migrating phase4 versions
         * Made method `IAS4OutgoingDumper.onEndRequest` non-default and added optional "caughtException" parameter
         * Extended method `IAS4ProfileValidator.validatePMode` with an additional parameter to differentiate UserMessage and SignalMessage
     * Removed methods
-TODO        * Removed method `IAS4IncomingProfileSelector.getAS4ProfileID`
         * Removed method `IAS4ProfileManager.hasDefaultProfile`
         * Removed method `IAS4ProfileManager.getDefaultProfileOrNull`
         * Removed method `IAS4ProfileManager.getDefaultProfile`
