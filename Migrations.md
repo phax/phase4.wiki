@@ -95,6 +95,40 @@ This page contains everything necessary related to migrating phase4 versions
         * Removed method `IAS4ProfileManager.setDefaultProfileID`
         * Removed method `IAS4ProfileRegistrar.setDefaultProfile`
 
+* The most common form of CryptoFactory creation got reworked.
+
+Instead of
+
+```java
+final AS4CryptoProperties aCP = new AS4CryptoProperties ().setKeyStoreType (EKeyStoreType.PKCS12)
+                                                          .setKeyStorePath ("path.p12")
+                                                          .setKeyStorePassword ("pw")
+                                                          .setKeyAlias ("cert")
+                                                          .setKeyPassword ("pw")
+                                                          .setTrustStoreType (EKeyStoreType.JKS)
+                                                          .setTrustStorePath ("truststore/complete-truststore.jks")
+                                                          .setTrustStorePassword ("peppol");
+new AS4CryptoFactoryProperties (aCP);
+```
+
+use this code now:
+
+```java
+new AS4CryptoFactoryInMemoryKeyStore (AS4KeyStoreDescriptor.builder ()
+                                                           .type (EKeyStoreType.PKCS12)
+                                                           .path ("path.p12")
+                                                           .password ("pw")
+                                                           .keyAlias ("cert")
+                                                           .keyPassword ("pw")
+                                                           .build (),
+                                      AS4TrustStoreDescriptor.builder ()
+                                                             .type (EKeyStoreType.JKS)
+                                                             .path ("truststore/complete-truststore.jks")
+                                                             .password ("peppol")
+                                                             .build ());
+```
+
+
 ## Upgrade from 1.x to 2.x
 
 The major change in v2.x is the new software baseline.
