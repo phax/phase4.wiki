@@ -1,6 +1,7 @@
 ## Releases
 
 * v3.0.0 - work in progress
+    * Fixed an exception when using `AS4Configuration` and the default configuration properties were missing.
 * v3.0.0-beta2 - 2024-10-25
     * Moved classes to different packages without changing the internals. See [[Migrations]] for details
     * The configuration files `private-crypto.properties` and `crypto.properties` are also deprecated. Please move the properties to `application.properties`, environment variables or Java system properties instead.
