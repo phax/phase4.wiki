@@ -1,6 +1,7 @@
 ## Releases
 
 * v3.0.0 - work in progress
+* v3.0.0-beta3 - 2024-10-30
     * Fixed an exception when using `AS4Configuration` and the default configuration properties were missing.
 * v3.0.0-beta2 - 2024-10-25
     * Moved classes to different packages without changing the internals. See [[Migrations]] for details
