@@ -2,7 +2,7 @@
 
 * v3.0.0 - work in progress
 * v3.0.0-beta4 - 2024-10-31
-    * Redeployment of beta3 because of issues with the transfer to Maven Central 
+    * Redeployment of beta3 because of issues with the transfer to Maven Central
 * v3.0.0-beta3 - 2024-10-30
     * Updated to BouncyCastle 1.79.0
     * Fixed an exception when using `AS4Configuration` and the default configuration properties were missing.
