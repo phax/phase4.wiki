@@ -1,6 +1,7 @@
 ## Releases
 
 * v3.0.0 - work in progress
+    * Added new overload of `Phase4PeppolDefaultReceiverConfiguration.getAsReceiverCheckData(X509Certificate)`
 * v3.0.0-beta5 - 2024-11-04
     * Updated to BouncyCastle 1.79.0
     * Fixed an exception when using `AS4Configuration` and the default configuration properties were missing.
