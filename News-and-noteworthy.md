@@ -1,6 +1,7 @@
 ## Releases
 
 * v3.0.0 - work in progress
+* v3.0.0-beta6 - 2024-11-04
     * Added new overload of `Phase4PeppolDefaultReceiverConfiguration.getAsReceiverCheckData(X509Certificate)`
     * Added new methods `IAS4IncomingMessageState.getCryptoFactorySign()` and `getCryptoFactoryCrypt()`
 * v3.0.0-beta5 - 2024-11-04
