@@ -1,6 +1,7 @@
 ## Releases
 
 * v3.0.0 - work in progress
+    * Removed the `phase4-spring-boot-demo` submodule in favour of https://github.com/phax/phase4-peppol-standalone
 * v3.0.0-beta6 - 2024-11-04
     * Added new overload of `Phase4PeppolDefaultReceiverConfiguration.getAsReceiverCheckData(X509Certificate)`
     * Added new methods `IAS4IncomingMessageState.getCryptoFactorySign()` and `getCryptoFactoryCrypt()`

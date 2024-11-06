@@ -12,7 +12,6 @@ phase4 currently consists of the following submodules:
 * **phase4-...-client** - a specific client to send messages using the `...` profile
 * **phase4-peppol-servlet** - a specific servlet that can be used to receive messages from Peppol
 * **phase4-peppol-server-webapp** - a simple standalone Peppol AS4 server for **demo** purposes
-* **phase4-spring-boot-demo** - an example how to integrate phase4 with Spring Boot
 
 ## Usage with Maven
 
