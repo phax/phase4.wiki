@@ -1,6 +1,8 @@
 ## Releases
 
 * v3.0.0 - work in progress
+    * Updated to xmlsec 3.0.5
+    * Updated to ph-commons 11.1.10
     * Removed the `phase4-spring-boot-demo` submodule in favour of https://github.com/phax/phase4-peppol-standalone
     * Added new class `Phase4PeppolReceiverConfigurationBuilder` to build `Phase4PeppolReceiverConfiguration` objects
     * Removed the overload `Phase4PeppolDefaultReceiverConfiguration.getAsReceiverCheckData(X509Certificate)` created in beta6 in favour of the builder
