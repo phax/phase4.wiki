@@ -114,18 +114,18 @@ new AS4CryptoFactoryProperties (aCP);
 use this code now:
 
 ```java
-new AS4CryptoFactoryInMemoryKeyStore (AS4KeyStoreDescriptor.builder ()
-                                                           .type (EKeyStoreType.PKCS12)
-                                                           .path ("path.p12")
-                                                           .password ("pw")
-                                                           .keyAlias ("cert")
-                                                           .keyPassword ("pw")
-                                                           .build (),
-                                      AS4TrustStoreDescriptor.builder ()
-                                                             .type (EKeyStoreType.JKS)
-                                                             .path ("truststore/complete-truststore.jks")
-                                                             .password ("peppol")
-                                                             .build ());
+new AS4CryptoFactoryInMemoryKeyStore (KeyStoreAndKeyDescriptor.builder ()
+                                                              .type (EKeyStoreType.PKCS12)
+                                                              .path ("path.p12")
+                                                              .password ("pw")
+                                                              .keyAlias ("cert")
+                                                              .keyPassword ("pw")
+                                                              .build (),
+                                      TrustStoreDescriptor.builder ()
+                                                          .type (EKeyStoreType.JKS)
+                                                          .path ("truststore/complete-truststore.jks")
+                                                          .password ("peppol")
+                                                          .build ());
 ```
 
 
