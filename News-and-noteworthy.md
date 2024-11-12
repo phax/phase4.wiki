@@ -1,6 +1,7 @@
 ## Releases
 
 * v3.0.0 - work in progress
+    * Included received HTTP headers in `IAS4IncomingMessageMetadata` JSON representation
 * v3.0.0-rc1 - 2024-11-10
     * Updated to xmlsec 3.0.5
     * Updated to ph-commons 11.1.10
