@@ -2,7 +2,8 @@ This page contains everything necessary related to migrating phase4 versions
 
 ## Upgrade from 2.x to 3.x
 
-* The `phase4-profile-bpc` was removed in favour of `phase4-profile-dbnalliance`
+* The `phase4-profile-bpc` submodule was removed in favour of `phase4-profile-dbnalliance`
+* The `phase4-spring-boot-demo` submodule was removed in favour of https://github.com/phax/phase4-peppol-standalone
 * All deprecated methods marked for removal have been removed
 * Configuration related changes
     * The configuration files `private-crypto.properties` and `crypto.properties` are deprecated. Please move the properties to `application.properties`, environment variables or Java system properties instead.
