@@ -4,6 +4,7 @@
 * [[News and noteworthy]]
 * [[Migrations]]
 * [[Configuration]]
+* [[Runtime Considerations]]
 * [[Profiles]]
   * [[Profile BDEW]]
   * [[Profile BPC]]
