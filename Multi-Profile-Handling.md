@@ -82,7 +82,7 @@ This allows you to call the setters in the `AS4RequestHandler`.
 However to customize the CryptoFactory based on the request URL you need to overwrite `AS4XServletHandler.handleRequest(IRequestWebScopeWithoutResponse, UnifiedResponse)` and 
   make the call to the other `handleRequest` method manually.
   
-#### Solution in v3.x (work in progress)
+#### Solution in v3.x
 
 Version 3 of phase4 tried to simply the process of supporting multiple profiles in one application.
 Additionally, the same customization options are available for all users of `AS4RequestHandler`.
@@ -104,3 +104,4 @@ Major steps taken were:
     * `setRetryCallback(...)` to define a special callback that is invoked, when sending an asynchronous response requires a retry
     * `setProcessorSupplier(...)` to define a list of SPI implementations to be invoked for each valid received message
     * `setErrorConsumer(...)` to define a specific consumer for an `AS4ErrorMessage` in case the processing failed
+  

@@ -1,6 +1,6 @@
 ## Releases
 
-* v3.0.0 - work in progress
+* v3.0.0 - 2024-11-17
     * Updated to WSS4J 3.0.4
     * Included received HTTP headers in `IAS4IncomingMessageMetadata` JSON representation
 * v3.0.0-rc1 - 2024-11-10
