@@ -55,6 +55,9 @@
     * The class `AS4ClientReceipt` can now also take an outside RefToMessageId. See [#267](https://github.com/phax/phase4/pull/267) - thx @sywong2000
     * The AS4 Timestamp manager is now limiting the precision to milliseconds to ensure safe XML serializability.
     * Added new class `Ebms3UserMessageMarshaller` to solely serialize the `UserMessage` object
+* v2.8.7 - work in progress
+    * Removed the special change V3 annotation, as V3 is out now
+    * Added new methods `IAS4IncomingMessageState.getCryptoFactorySign()` and `getCryptoFactoryCrypt()`
 * v2.8.6 - 2024-10-03
     * [DBNAlliance] Fixed an exception in the sender builder, if the XHE payload was created on the outside.
     * Class `AS4OutgoingAttachment` and the builder can now deal with custom properties. See [#276](https://github.com/phax/phase4/discussions/276) - thx @piotr-dajlido 
