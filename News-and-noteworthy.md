@@ -57,7 +57,12 @@
     * The class `AS4ClientReceipt` can now also take an outside RefToMessageId. See [#267](https://github.com/phax/phase4/pull/267) - thx @sywong2000
     * The AS4 Timestamp manager is now limiting the precision to milliseconds to ensure safe XML serializability.
     * Added new class `Ebms3UserMessageMarshaller` to solely serialize the `UserMessage` object
-* v2.8.7 - work in progress
+* v2.9.0 - work in progress
+    * Updated to BouncyCastle 1.79.0
+    * Updated to WSS4J 3.0.4
+    * Updated to xmlsec 3.0.5
+    * Updated to ph-commons 11.1.10
+    * [Peppol] Updated to peppol-commons 9.6.0
     * Removed the special change V3 annotation, as V3 is out now
     * Added new methods `IAS4IncomingMessageState.getCryptoFactorySign()` and `getCryptoFactoryCrypt()`
 * v2.8.6 - 2024-10-03
