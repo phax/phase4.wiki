@@ -1,5 +1,7 @@
 ## Releases
 
+* v3.0.1 - work in progress
+    * Added getter and setter for `IAS4SignalMessageValidationResultHandler` to `AbstractAS4PullRequestBuilder` and `AbstractAS4UserMessageBuilder`. See [#220](https://github.com/phax/phase4/issues/220) - thx @problemzebra2
 * v3.0.0 - 2024-11-17
     * Updated to WSS4J 3.0.4
     * Included received HTTP headers in `IAS4IncomingMessageMetadata` JSON representation
