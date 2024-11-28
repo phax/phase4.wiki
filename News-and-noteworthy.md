@@ -2,6 +2,7 @@
 
 * v3.0.1 - work in progress
     * Added getter and setter for `IAS4SignalMessageValidationResultHandler` to `AbstractAS4PullRequestBuilder` and `AbstractAS4UserMessageBuilder`. See [#220](https://github.com/phax/phase4/issues/220) - thx @problemzebra2
+    * Added a check on message decryption that the algorithm from the PMode is actually used
 * v3.0.0 - 2024-11-17
     * Updated to WSS4J 3.0.4
     * Included received HTTP headers in `IAS4IncomingMessageMetadata` JSON representation
@@ -57,7 +58,7 @@
     * The class `AS4ClientReceipt` can now also take an outside RefToMessageId. See [#267](https://github.com/phax/phase4/pull/267) - thx @sywong2000
     * The AS4 Timestamp manager is now limiting the precision to milliseconds to ensure safe XML serializability.
     * Added new class `Ebms3UserMessageMarshaller` to solely serialize the `UserMessage` object
-* v2.9.0 - work in progress
+* v2.9.0 - 2024-11-28
     * Updated to BouncyCastle 1.79.0
     * Updated to WSS4J 3.0.4
     * Updated to xmlsec 3.0.5
