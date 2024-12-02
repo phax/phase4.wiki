@@ -4,6 +4,9 @@
     * Added getter and setter for `IAS4SignalMessageValidationResultHandler` to `AbstractAS4PullRequestBuilder` and `AbstractAS4UserMessageBuilder`. See [#220](https://github.com/phax/phase4/issues/220) - thx @problemzebra2
     * Added a check on message reception that the encryption and signature algorithms from the PMode are actually used
     * Added new default `ICryptoSessionKeyProvider` instances for AES-128-GCM and AES-256-GCM
+    * Added class `Phase4RuntimeException`
+    * Return values of `AS4KeyStoreDescriptor.createFromConfig` may now be nullable
+    * The constructors of class `AS4CryptoFactoryConfiguration` now throw a `Phase4RuntimeException` if there is a keystore misconfiguration
 * v3.0.0 - 2024-11-17
     * Updated to WSS4J 3.0.4
     * Included received HTTP headers in `IAS4IncomingMessageMetadata` JSON representation
