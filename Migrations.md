@@ -129,6 +129,14 @@ new AS4CryptoFactoryInMemoryKeyStore (KeyStoreAndKeyDescriptor.builder ()
                                                           .build ());
 ```
 
+In case of problems of PMode resolution, most likely you are missing a default AS4 profiles.
+  Use the following code snippet in your global initialization to pick the correct AS4 profile.
+
+```java
+// Example on how to globally use the AS4 Peppol profile
+AS4ProfileSelector.setCustomDefaultAS4ProfileID (AS4PeppolProfileRegistarSPI.AS4_PROFILE_ID);
+```
+
 
 ## Upgrade from 1.x to 2.x
 
