@@ -9,7 +9,8 @@
     * Added class `Phase4RuntimeException`
     * Return values of `AS4KeyStoreDescriptor.createFromConfig` may now be nullable
     * The constructors of class `AS4CryptoFactoryConfiguration` now throw a `Phase4RuntimeException` if there is a keystore misconfiguration
-    * [Peppol] Added possibility to customize the Identifier Factory to be used for SBDH parsing via `Phase4PeppolDefaultReceiverConfiguration.setSBDHIdentifierFactory` and `Phase4PeppolReceiverConfigurationBuilder.sbdhIdentifierFactory`. The default is `SimpleIdentifierFactory` for backwards compatibility. 
+    * [Peppol] Added possibility to customize the Identifier Factory to be used for SBDH parsing via `Phase4PeppolDefaultReceiverConfiguration.setSBDHIdentifierFactory` and `Phase4PeppolReceiverConfigurationBuilder.sbdhIdentifierFactory`. The default is `SimpleIdentifierFactory` for backwards compatibility.
+    * [BDEW] Added possibility to define `BDEWApplicationReference`. see [#292](https://github.com/phax/phase4/pull/292) - thx @beth-soptim  
 * v3.0.0 - 2024-11-17
     * Updated to WSS4J 3.0.4
     * Included received HTTP headers in `IAS4IncomingMessageMetadata` JSON representation
