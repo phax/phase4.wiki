@@ -1,6 +1,6 @@
 ## Releases
 
-* v3.0.1 - work in progress
+* v3.0.1 - 2024-12-06
     * Updated to ph-commons 11.1.11
     * Configuration properties can now use default values. See [#291](https://github.com/phax/phase4/discussions/291) - thx @piotr-dajlido
     * Added getter and setter for `IAS4SignalMessageValidationResultHandler` to `AbstractAS4PullRequestBuilder` and `AbstractAS4UserMessageBuilder`. See [#220](https://github.com/phax/phase4/issues/220) - thx @problemzebra2
