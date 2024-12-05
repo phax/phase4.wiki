@@ -8,6 +8,9 @@ This page contains everything necessary related to migrating phase4 versions
 * Configuration related changes
     * The configuration files `private-crypto.properties` and `crypto.properties` are deprecated. Please move the properties to `application.properties`, environment variables or Java system properties instead.
     * The configuration property `phase4.profile` was renamed to `phase4.default.profile` - the old property is still evaluated as a secondary option
+    * In case you are using `AS4CryptoFactoryProperties` and 
+        1. read the configuration from a file: use `AS4CryptoFactoryConfiguration` instead (as a drop-in replacement)
+        1. provide the properties manually: use `AS4CryptoFactoryInMemoryKeyStore` instead (and see below)
 * Here are the main coding related changes
     * Renamed packages
         * Renamed package `com.helger.phase4.error` to `com.helger.phase4.model.error`
