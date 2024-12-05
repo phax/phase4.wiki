@@ -1,12 +1,15 @@
 ## Releases
 
 * v3.0.1 - work in progress
+    * Updated to ph-commons 11.1.11
+    * Configuration properties can now use default values. See [#291](https://github.com/phax/phase4/discussions/291) - thx @piotr-dajlido
     * Added getter and setter for `IAS4SignalMessageValidationResultHandler` to `AbstractAS4PullRequestBuilder` and `AbstractAS4UserMessageBuilder`. See [#220](https://github.com/phax/phase4/issues/220) - thx @problemzebra2
     * Added a check on message reception that the encryption and signature algorithms from the PMode are actually used
-    * Added new default `ICryptoSessionKeyProvider` instances for AES-128-GCM and AES-256-GCM
+    * Added new default `ICryptoSessionKeyProvider` instances for AES-128-GCM and AES-256-GCM. See [#289](https://github.com/phax/phase4/discussions/289) - thx @piotr-dajlido
     * Added class `Phase4RuntimeException`
     * Return values of `AS4KeyStoreDescriptor.createFromConfig` may now be nullable
     * The constructors of class `AS4CryptoFactoryConfiguration` now throw a `Phase4RuntimeException` if there is a keystore misconfiguration
+    * [Peppol] Added possibility to customize the Identifier Factory to be used for SBDH parsing via `Phase4PeppolDefaultReceiverConfiguration.setSBDHIdentifierFactory` and `Phase4PeppolReceiverConfigurationBuilder.sbdhIdentifierFactory`. The default is `SimpleIdentifierFactory` for backwards compatibility. 
 * v3.0.0 - 2024-11-17
     * Updated to WSS4J 3.0.4
     * Included received HTTP headers in `IAS4IncomingMessageMetadata` JSON representation
