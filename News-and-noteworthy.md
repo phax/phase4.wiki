@@ -1,5 +1,7 @@
 ## Releases
 
+* v3.0.2 - work in progress
+    * The default value for the configuration property `phase4.errormsg.include.stacktraces` was changed to `false` for security reasons 
 * v3.0.1 - 2024-12-06
     * Updated to ph-commons 11.1.11
     * Configuration properties can now use default values. See [#291](https://github.com/phax/phase4/discussions/291) - thx @piotr-dajlido

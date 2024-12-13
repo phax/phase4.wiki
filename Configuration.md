@@ -60,4 +60,4 @@ The properties have the following meaning
 * **`phase4.endpoint.address`**: the public URL of this AS4 server to send responses to. This value is optional. This value is checked by the underlying profile.
     * In the case of Peppol and CEF, this value needs to have the `https` protocol (except the global debug mode is enabled in which case the `http` protocol is also allowed)
     * In the case of ENTSOG this value needs to be `http` or `https`
-* **`phase4.errormsg.include.stacktraces`** (since v2.7.5): by setting this value to `false` stack traces will not be included in AS4 Error Messages. The default is `true` for backwards compatibility reason 
+* **`phase4.errormsg.include.stacktraces`** (since v2.7.5): by setting this value to `true` stack traces will be included in AS4 Error Messages. The default is `false` (since v3.0.2). 
