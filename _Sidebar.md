@@ -5,6 +5,7 @@
 * [[Migrations]]
 * [[Configuration]]
 * [[Runtime Considerations]]
+* [[AS4 Key Concepts]]
 * [[Profiles]]
   * [[Profile BDEW]]
   * [[Profile BPC]]
