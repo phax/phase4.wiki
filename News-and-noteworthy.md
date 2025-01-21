@@ -1,6 +1,6 @@
 ## Releases
 
-* v3.0.2 - work in progress
+* v3.0.2 - 2025-01-21
     * Updated to BouncyCastle 1.80
     * Updated to Apache HttpClient 5.4
     * The default value for the configuration property `phase4.errormsg.include.stacktraces` was changed to `false` for security reasons
