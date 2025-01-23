@@ -1,6 +1,6 @@
 ## Releases
 
-* v3.0.3 - work in progress
+* v3.0.3 - 2025-01-23
     * [Peppol] Extended `Phase4PeppolReceiverConfiguration` and `Phase4PeppolDefaultReceiverConfiguration` with a Peppol AP CA Checker 
 * v3.0.2 - 2025-01-21
     * Updated to BouncyCastle 1.80
