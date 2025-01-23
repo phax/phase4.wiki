@@ -1,10 +1,11 @@
 ## Releases
 
 * v3.0.3 - work in progress
-    * Extended `Phase4PeppolReceiverConfiguration` and `Phase4PeppolDefaultReceiverConfiguration` with a Peppol AP CA Checker 
+    * [Peppol] Extended `Phase4PeppolReceiverConfiguration` and `Phase4PeppolDefaultReceiverConfiguration` with a Peppol AP CA Checker 
 * v3.0.2 - 2025-01-21
     * Updated to BouncyCastle 1.80
-    * Updated to Apache HttpClient 5.4
+    * Updated to Apache HttpClient 5.4.x
+    * [Peppol] Updated to peppol-commons 9.7.x
     * The default value for the configuration property `phase4.errormsg.include.stacktraces` was changed to `false` for security reasons
     * Enumeration `EEbmsErrorSeverity` now implements `IHasID<String>`
     * Deprecated `ICryptoSessionKeyProvider.INSTANCE_RANDOM_AES_128_GCM` and `INSTANCE_RANDOM_AES_256_GCM` in favour of the versions without `GCM` - see[#294](https://github.com/phax/phase4/pull/294) - thx @beth-soptim
