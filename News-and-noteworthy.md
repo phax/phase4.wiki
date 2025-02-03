@@ -1,6 +1,6 @@
 ## Releases
 
-* v3.0.4 - work in progress
+* v3.0.4 - 2025-02-03
     * Updated to ph-commons 11.2.0
     * [Peppol] Updated to peppol-commons 10.0.0
     * Avoid unnecessary warning log entry, if a custom crypto factory is used. See [#295](https://github.com/phax/phase4/issues/295) - thx @koes-soptim
