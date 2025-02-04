@@ -1,6 +1,7 @@
 ## Releases
 
 * v3.0.5 - work in progress
+    * Deprecated the profile "EESPA", as they decided to use the Peppol Network
     * [Peppol] Added class `Phase4PeppolSendingReport` to resemble a complete sending report for Peppol messages
 * v3.0.4 - 2025-02-03
     * Updated to ph-commons 11.2.0

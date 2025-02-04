@@ -1,6 +1,7 @@
 The GENA (previously EESPA) AS4 profile is independent from CEF and Peppol.
 
 Underlying specification can be obtained from GENA.
+The code is officially deprecated since v3.0.5 in favour of the Peppol profile
 
 ## Profiles
 
