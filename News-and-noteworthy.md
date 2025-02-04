@@ -1,5 +1,7 @@
 ## Releases
 
+* v3.0.5 - work in progress
+    * [Peppol] Added class `Phase4PeppolSendingReport` to resemble a complete sending report for Peppol messages
 * v3.0.4 - 2025-02-03
     * Updated to ph-commons 11.2.0
     * [Peppol] Updated to peppol-commons 10.0.0
