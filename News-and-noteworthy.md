@@ -1,6 +1,6 @@
 ## Releases
 
-* v3.0.5 - work in progress
+* v3.0.5 - 2025-02-06
     * Deprecated the profile "EESPA", as they decided to use the Peppol Network
     * [Peppol] Added class `Phase4PeppolSendingReport` to resemble a complete sending report for Peppol messages
     * Added `IAS4IncomingMessageState.(get|has)(Signing|Decrypting)Certificate` methods to explicitly access the signing and decryption certificates for incoming messages
