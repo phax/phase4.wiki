@@ -282,6 +282,13 @@
     * Added new enum entry `ECryptoKeyIdentifierType.ISSUER_SERIAL_QUOTE_FORMAT`
     * Added support for new signing algorithms (`ECDSA with SHA (256|384|512)`, `RSA with SHA (256|384|512) and MGF1` and `RSA with SHA3 (256|384|512) and MGF1`)
     * Enabled the variable replacement in the default configuration properties
+* v1.4.6 - 2025-02-10 [backport]
+    * Updated to wss4j to 2.4.3
+    * Updated to xmlsec to 2.3.5
+    * Deprecated the profile "EESPA", as they decided to use the Peppol Network
+    * Added `IAS4IncomingMessageState.(get|has)(Signing|Decrypting)Certificate` methods to explicitly access the signing and decryption certificates for incoming messages
+    * Deprecated `IAS4IncomingMessageState.(get|has)UsedCertificate` for removal in favour of the new methods
+    * If no Java SPI handlers are registered for handling an incoming message, and the production mode is enabled (`global.production` = `true`) than incoming messages are effectively rejected and not just logged and ignored 
 * v1.4.5 - 2024-01-17 [backport]
     * Updated to Spring Boot 2.7.18
     * Updated to xmlsec to 2.3.4
