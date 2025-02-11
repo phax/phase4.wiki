@@ -3,7 +3,7 @@
 * v3.0.6 - work in progress
     * If no Java SPI handlers are registered for handling an incoming message, and the production mode is enabled (`global.production` = `true`) than incoming messages are effectively rejected and not just logged and ignored 
 * v3.0.5 - 2025-02-06
-    * Deprecated the profile "EESPA", as they decided to use the Peppol Network
+    * [EESPA] Deprecated the profile "EESPA", as they decided to use the Peppol Network
     * [Peppol] Added class `Phase4PeppolSendingReport` to resemble a complete sending report for Peppol messages
     * Added `IAS4IncomingMessageState.(get|has)(Signing|Decrypting)Certificate` methods to explicitly access the signing and decryption certificates for incoming messages
     * Deprecated `IAS4IncomingMessageState.(get|has)UsedCertificate` for removal in favour of the new methods
@@ -86,6 +86,15 @@
     * The class `AS4ClientReceipt` can now also take an outside RefToMessageId. See [#267](https://github.com/phax/phase4/pull/267) - thx @sywong2000
     * The AS4 Timestamp manager is now limiting the precision to milliseconds to ensure safe XML serializability.
     * Added new class `Ebms3UserMessageMarshaller` to solely serialize the `UserMessage` object
+* v2.9.1 - 2025-02-11 [backport]
+    * Updated to BouncyCastle 1.80
+    * Updated to Apache HttpClient 5.4.x
+    * Updated to ph-commons 11.2.x
+    * Updated to Peppol Commons 10.0.x
+    * [EESPA] Deprecated the profile "EESPA", as they decided to use the Peppol Network
+    * Added `IAS4IncomingMessageState.(get|has)(Signing|Decrypting)Certificate` methods to explicitly access the signing and decryption certificates for incoming messages
+    * Deprecated `IAS4IncomingMessageState.(get|has)UsedCertificate` for removal in favour of the new methods
+    * If no Java SPI handlers are registered for handling an incoming message, and the production mode is enabled (`global.production` = `true`) than incoming messages are effectively rejected and not just logged and ignored 
 * v2.9.0 - 2024-11-28
     * Updated to BouncyCastle 1.79.0
     * Updated to WSS4J 3.0.4
@@ -125,7 +134,7 @@
     * [DBNAlliance] Added new submodule `phase4-dbnalliance-client`. 
     * Renamed the AS4 profile names for the EESPA module to "GENA". The AS4 profile IDs are unchanged.
     * Added new `ICryptoSessionKeyProvider.INSTANCE_RANDOM_AES_256` constant
-    * Deprecated the BPC PMode classes
+    * [BPC] Deprecated the BPC PMode classes
 * v2.7.6 - 2024-05-07
     * Updated to BouncyCastle 1.78
     * [BDEW] Increased the compliance of the validator to check for EMT/MAKO certificates. See [#235](https://github.com/phax/phase4/pull/235) - thx @problemzebra2
@@ -285,7 +294,7 @@
 * v1.4.6 - 2025-02-10 [backport]
     * Updated to wss4j to 2.4.3
     * Updated to xmlsec to 2.3.5
-    * Deprecated the profile "EESPA", as they decided to use the Peppol Network
+    * [EESPA] Deprecated the profile "EESPA", as they decided to use the Peppol Network
     * Added `IAS4IncomingMessageState.(get|has)(Signing|Decrypting)Certificate` methods to explicitly access the signing and decryption certificates for incoming messages
     * Deprecated `IAS4IncomingMessageState.(get|has)UsedCertificate` for removal in favour of the new methods
     * If no Java SPI handlers are registered for handling an incoming message, and the production mode is enabled (`global.production` = `true`) than incoming messages are effectively rejected and not just logged and ignored 
