@@ -30,7 +30,7 @@
     * Return values of `AS4KeyStoreDescriptor.createFromConfig` may now be nullable
     * The constructors of class `AS4CryptoFactoryConfiguration` now throw a `Phase4RuntimeException` if there is a keystore misconfiguration
     * [Peppol] Added possibility to customize the Identifier Factory to be used for SBDH parsing via `Phase4PeppolDefaultReceiverConfiguration.setSBDHIdentifierFactory` and `Phase4PeppolReceiverConfigurationBuilder.sbdhIdentifierFactory`. The default is `SimpleIdentifierFactory` for backwards compatibility.
-    * [BDEW] Added possibility to define `BDEWApplicationReference`. see [#292](https://github.com/phax/phase4/pull/292) - thx @beth-soptim  
+    * [BDEW] Added possibility to define `BDEWApplicationReference`. See [#292](https://github.com/phax/phase4/pull/292) - thx @beth-soptim  
 * v3.0.0 - 2024-11-17
     * Updated to WSS4J 3.0.4
     * Included received HTTP headers in `IAS4IncomingMessageMetadata` JSON representation
@@ -86,6 +86,8 @@
     * The class `AS4ClientReceipt` can now also take an outside RefToMessageId. See [#267](https://github.com/phax/phase4/pull/267) - thx @sywong2000
     * The AS4 Timestamp manager is now limiting the precision to milliseconds to ensure safe XML serializability.
     * Added new class `Ebms3UserMessageMarshaller` to solely serialize the `UserMessage` object
+* v2.9.2 - 2025-02-13 [backport]
+    * [BDEW] Added possibility to define `BDEWApplicationReference`. See [#292](https://github.com/phax/phase4/pull/292) and [#29[(https://github.com/phax/phase4/issues/298) - thx @beth-soptim and @koreiffer
 * v2.9.1 - 2025-02-11 [backport]
     * Updated to BouncyCastle 1.80
     * Updated to Apache HttpClient 5.4.x
