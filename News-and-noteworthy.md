@@ -1,7 +1,8 @@
 ## Releases
 
 * v3.0.6 - work in progress
-    * If no Java SPI handlers are registered for handling an incoming message, and the production mode is enabled (`global.production` = `true`) than incoming messages are effectively rejected and not just logged and ignored 
+    * If no Java SPI handlers are registered for handling an incoming message, and the production mode is enabled (`global.production` = `true`) than incoming messages are effectively rejected and not just logged and ignored
+    * A potentially wrong `Content-Type` response header in MIME encoded responses was fixed  
 * v3.0.5 - 2025-02-06
     * [EESPA] Deprecated the profile "EESPA", as they decided to use the Peppol Network
     * [Peppol] Added class `Phase4PeppolSendingReport` to resemble a complete sending report for Peppol messages
