@@ -1,6 +1,8 @@
 ## Releases
 
 * v3.0.6 - work in progress
+    * Updated to ph-web 10.4.0
+    * Updated to ph-oton 9.3.0
     * If no Java SPI handlers are registered for handling an incoming message, and the production mode is enabled (`global.production` = `true`) than incoming messages are effectively rejected and not just logged and ignored
     * A potentially wrong `Content-Type` response header in MIME encoded responses was fixed  
 * v3.0.5 - 2025-02-06
