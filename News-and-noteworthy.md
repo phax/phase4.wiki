@@ -3,6 +3,7 @@
 * v3.0.7 - work in progress
     * Allowing to set certificate issuer constraints when verifying certificates. See [#307](https://github.com/phax/phase4/issues/307) - thx @beth-soptim
     * PMode validation errors now lead to a correct AS4 Error Message instead of an HTTP 400. See [#313](https://github.com/phax/phase4/issues/313) - thx @taalexlistex
+    * [Peppol] Made sure that EN16931 validation artefacts are available before the Peppol rules (required for phive-rules 3.2.8 and later)
 * v3.0.6 - 2025-03-06
     * Updated to ph-web 10.4.x
     * Updated to ph-oton 9.3.x
