@@ -5,6 +5,7 @@
     * PMode validation errors now lead to a correct AS4 Error Message instead of an HTTP 400. See [#313](https://github.com/phax/phase4/issues/313) - thx @taalexlistex
     * [Peppol] Made sure that EN16931 validation artefacts are available before the Peppol rules (required for phive-rules 3.2.8 and later)
     * Improved honouring `phase4.errormsg.include.stacktraces` configuration, in case SPI handler was throwing an exception
+    * [Peppol] Class `AS4EndpointDetailProviderPeppol` now has support to use an SMP lookup based on Policy for use of Identifiers 4.3.0 (the default is still 4.2.0)
 * v3.0.6 - 2025-03-06
     * Updated to ph-web 10.4.x
     * Updated to ph-oton 9.3.x
