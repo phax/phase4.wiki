@@ -7,6 +7,7 @@
     * Improved honouring `phase4.errormsg.include.stacktraces` configuration, in case SPI handler was throwing an exception
     * Converting all SPI handler exceptions into AS4 error messages
     * [Peppol] Class `AS4EndpointDetailProviderPeppol` now has support to use an SMP lookup based on Policy for use of Identifiers 4.3.0 (the default is still 4.2.0)
+    * The verification of received signature references was improved, so it does not expected the exactly equal object, but only an object with the same data.
 * v3.0.6 - 2025-03-06
     * Updated to ph-web 10.4.x
     * Updated to ph-oton 9.3.x
