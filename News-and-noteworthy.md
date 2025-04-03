@@ -99,6 +99,9 @@
     * The class `AS4ClientReceipt` can now also take an outside RefToMessageId. See [#267](https://github.com/phax/phase4/pull/267) - thx @sywong2000
     * The AS4 Timestamp manager is now limiting the precision to milliseconds to ensure safe XML serializability.
     * Added new class `Ebms3UserMessageMarshaller` to solely serialize the `UserMessage` object
+* v2.9.3 - 2025-04-03 [backport]
+    * Improved honouring `phase4.errormsg.include.stacktraces` configuration, in case SPI handler was throwing an exception
+    * Converting all SPI handler exceptions into AS4 error messages
 * v2.9.2 - 2025-02-13 [backport]
     * [BDEW] Added possibility to define `BDEWApplicationReference`. See [#292](https://github.com/phax/phase4/pull/292) and [#29[(https://github.com/phax/phase4/issues/298) - thx @beth-soptim and @koreiffer
 * v2.9.1 - 2025-02-11 [backport]
