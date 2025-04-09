@@ -123,6 +123,11 @@ For IntelliJ users: make sure the folder `phase4-peppol-server-webapp` is the st
 Since phase4 v2.2.2 it supports creation of Peppol Reporting items. It uses the [peppol-reporting](https://github.com/phax/peppol-reporting) (OSS, Apache 2.0 license)
   library to create `PeppolReportingItem` objects. Please the website of the other module for the details of the process.
   
+The basic steps to use `peppol-reporting` are:
+1. Choose a Reporting backend from the project and add the respective module to your `pom.xml`. It will automatically be loaded via the Java SPI technology.
+2. Add the nessecary configuration items for your backend to your `application.properties` (or configuration in general) 
+3. Enable the creation of reporting items in the sending and the receiving code
+  
 **Creating records on sending**
 
 When sending messages via the builder classes `Phase4PeppolSender.Builder` or `Phase4PeppolSender.SBDHBuilder` two new methods are provided
