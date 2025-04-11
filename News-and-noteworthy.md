@@ -1,5 +1,11 @@
 ## Releases
 
+* v3.0.8 - work in progress
+    * Requires ph-web 10.4.1
+    * Requires peppol-commons 10.1.1
+    * Moved class `HttpClientUrlDownloader` to ph-web/ph-httpclient
+    * [DBNAlliance] Moved class `Phase4DBNAllianceHttpClientSettings` to module `phase4-profile-dbnalliance` (backwards incompatible change)
+    * [DBNAlliance] Added new submodules `phase4-dbnalliance-servlet` and `phase4-dbnalliance-server-webapp` as easy-to-use server components
 * v3.0.7 - 2025-04-03
     * Allowing to set certificate issuer constraints when verifying certificates. See [#307](https://github.com/phax/phase4/issues/307) - thx @beth-soptim
     * PMode validation errors now lead to a correct AS4 Error Message instead of an HTTP 400. See [#313](https://github.com/phax/phase4/issues/313) - thx @taalexlistex

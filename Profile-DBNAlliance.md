@@ -26,3 +26,15 @@ phase4 client (since v2.7.7):
       <version>x.y.z</version>
     </dependency>
 ```
+
+phase4 servlet (since v3.0.8):
+```xml
+    <dependency>
+      <groupId>com.helger.phase4</groupId>
+      <artifactId>phase4-dbnalliance-servlet</artifactId>
+      <version>x.y.z</version>
+    </dependency>
+```
+
+Since v3.0.8 also an example Server component is available in submodule `phase4-dbnalliance-server-webapp`.
+It contains most of the boilerplate code that you need to run the respective server.
