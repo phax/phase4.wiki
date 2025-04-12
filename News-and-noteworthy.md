@@ -1,6 +1,6 @@
 ## Releases
 
-* v3.1.0 - work in progress
+* v3.1.0-beta1 - 2025-14-12
     * Requires at least ph-commons 11.2.1
     * Requires at least ph-web 10.4.1
     * Requires at least peppol-commons 10.2.0
