@@ -1,8 +1,9 @@
 ## Releases
 
-* v3.0.8 - work in progress
-    * Requires ph-web 10.4.1
-    * Requires peppol-commons 10.1.1
+* v3.1.0 - work in progress
+    * Requires at least ph-commons 11.2.1
+    * Requires at least ph-web 10.4.1
+    * Requires at least peppol-commons 10.2.0
     * Moved class `HttpClientUrlDownloader` to ph-web/ph-httpclient
     * [DBNAlliance] Moved class `Phase4DBNAllianceHttpClientSettings` to module `phase4-profile-dbnalliance` (backwards incompatible change)
     * [DBNAlliance] Added new submodules `phase4-dbnalliance-servlet` and `phase4-dbnalliance-server-webapp` as easy-to-use server components

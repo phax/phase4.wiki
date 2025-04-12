@@ -1,6 +1,13 @@
 This page contains everything necessary related to migrating phase4 versions
 
-## Upgrade from 2.x to 3.x
+## Upgrade from 3.0.x to 3.1.x
+
+* Make sure that all dependent libraries are updated to the required versions (see the release for details)
+* Class `PeppolCAChecker` was replaced with `TrustedCAChecker`
+* The predefined trusted CAs of Peppol were moved from `PeppolCertificateChecker` to `PeppolTrustedCA`
+* Enum `EPeppolCertificateCheckResult` was replaced with `ECertificateCheckResult`
+
+## Upgrade from 2.x to 3.0.x
 
 * The `phase4-profile-bpc` submodule was removed in favour of `phase4-profile-dbnalliance`
 * The `phase4-spring-boot-demo` submodule was removed in favour of https://github.com/phax/phase4-peppol-standalone
