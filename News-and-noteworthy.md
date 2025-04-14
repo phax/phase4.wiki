@@ -1,6 +1,9 @@
 ## Releases
 
-* v3.1.0-beta1 - 2025-14-12
+* v3.1.0-beta2 - 2025-04-14
+    * Requires at least peppol-commons 10.2.0
+    * [DBNAlliance] Client and server can successfully communicate with each other
+* v3.1.0-beta1 - 2025-04-12
     * Requires at least ph-commons 11.2.1
     * Requires at least ph-web 10.4.1
     * Requires at least peppol-commons 10.2.0
