@@ -3,6 +3,7 @@
 * v3.1.0-beta3 - work in progress
     * Implemented the possibility to provide common log prefix and suffixes for all loggers. See [#312](https://github.com/phax/phase4/issues/312) - thx @chamikaCN
     * The method `AbstractAS4MessageBuilder.finishFields` (and in all derived classes) now have an `AS4ResourceHelper` parameter
+    * [Peppol] Extended the `Phase4PeppolSendingReport` to contain the codelist status of Document Type and Process ID
 * v3.1.0-beta2 - 2025-04-14
     * Requires at least peppol-commons 10.2.0
     * [DBNAlliance] Client and server can successfully communicate with each other
