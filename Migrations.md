@@ -3,9 +3,11 @@ This page contains everything necessary related to migrating phase4 versions
 ## Upgrade from 3.0.x to 3.1.x
 
 * Make sure that all dependent libraries are updated to the required versions (see the release for details)
-* Class `PeppolCAChecker` was replaced with `TrustedCAChecker`
+* Class `PeppolCAChecker` was replaced with class `TrustedCAChecker`
 * The predefined trusted CAs of Peppol were moved from `PeppolCertificateChecker` to `PeppolTrustedCA`
 * Enum `EPeppolCertificateCheckResult` was replaced with `ECertificateCheckResult`
+* [DBNAlliance] Moved class `Phase4DBNAllianceHttpClientSettings` to module `phase4-profile-dbnalliance`
+* The method `AbstractAS4MessageBuilder.finishFields` (and in all derived classes) now have an `AS4ResourceHelper` parameter
 
 ## Upgrade from 2.x to 3.0.x
 
