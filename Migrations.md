@@ -9,6 +9,10 @@ This page contains everything necessary related to migrating phase4 versions
 * [DBNAlliance] Moved class `Phase4DBNAllianceHttpClientSettings` to module `phase4-profile-dbnalliance`
 * The method `AbstractAS4MessageBuilder.finishFields` (and in all derived classes) now have an `AS4ResourceHelper` parameter
 
+## Upgrade from 3.0.x to 3.0.4 or later
+
+* Due to a change to peppol-commons v10 some classes were moved. See https://github.com/phax/peppol-commons/releases/tag/peppol-commons-parent-pom-10.0.0 for details
+
 ## Upgrade from 2.x to 3.0.x
 
 * The `phase4-profile-bpc` submodule was removed in favour of `phase4-profile-dbnalliance`
