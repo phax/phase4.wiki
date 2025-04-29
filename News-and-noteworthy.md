@@ -1,10 +1,13 @@
 ## Releases
 
-* v3.1.0-beta3 - work in progress
+* v3.1.0-rc1 - work in progress
+    * Requires at least peppol-commons 10.3.2
     * Implemented the possibility to provide common log prefix and suffixes for all loggers. See [#312](https://github.com/phax/phase4/issues/312) - thx @chamikaCN
     * The method `AbstractAS4MessageBuilder.finishFields` (and in all derived classes) now have an `AS4ResourceHelper` parameter
     * [Peppol] Extended the `Phase4PeppolSendingReport` to contain the codelist status of Document Type and Process ID
     * [Peppol] Class `Phase4PeppolServletMessageProcessorSPI` received built-in support for Peppol Policy for use of Identifiers 4.3.0
+    * [Peppol] Using the NAPTR based SMP lookup by default (according to Peppol Policy for use of Identifiers 4.4.0)
+    * [Peppol] The Peppol sender callback `sbdBytesConsumer` is now deprecated, to allow for larger message sizes and less memory consumption
 * v3.1.0-beta2 - 2025-04-14
     * Requires at least peppol-commons 10.2.0
     * [DBNAlliance] Client and server can successfully communicate with each other
