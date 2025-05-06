@@ -3,6 +3,7 @@
 * v3.1.0  - work in progress
     * [Peppol] Added method `IPhase4PeppolIncomingSBDHandlerSPI.processAS4ResponseMessage` passing the AS4 response message from `IAS4IncomingMessageProcessorSPI`
     * [DBNAlliance] Added method `IPhase4DBNAllianceIncomingXHEHandlerSPI.processAS4ResponseMessage` passing the AS4 response message from `IAS4IncomingMessageProcessorSPI`
+    * [Peppol] Extended the `Phase4PeppolSendingReport` to contain the phase4 version in use
 * v3.1.0-rc1 - work in progress
     * Requires at least peppol-commons 10.3.2
     * Implemented the possibility to provide common log prefix and suffixes for all loggers. See [#312](https://github.com/phax/phase4/issues/312) - thx @chamikaCN
