@@ -1,6 +1,6 @@
 ## Releases
 
-* v3.1.0  - work in progress
+* v3.1.0  - 2025-05-11
     * Requires at least peppol-commons 10.4.1
     * [Peppol] Added method `IPhase4PeppolIncomingSBDHandlerSPI.processAS4ResponseMessage` passing the AS4 response message from `IAS4IncomingMessageProcessorSPI`
     * [DBNAlliance] Added method `IPhase4DBNAllianceIncomingXHEHandlerSPI.processAS4ResponseMessage` passing the AS4 response message from `IAS4IncomingMessageProcessorSPI`
