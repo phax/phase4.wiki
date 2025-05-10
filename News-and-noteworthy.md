@@ -1,10 +1,13 @@
 ## Releases
 
 * v3.1.0  - work in progress
+    * Requires at least peppol-commons 10.4.1
     * [Peppol] Added method `IPhase4PeppolIncomingSBDHandlerSPI.processAS4ResponseMessage` passing the AS4 response message from `IAS4IncomingMessageProcessorSPI`
     * [DBNAlliance] Added method `IPhase4DBNAllianceIncomingXHEHandlerSPI.processAS4ResponseMessage` passing the AS4 response message from `IAS4IncomingMessageProcessorSPI`
     * [Peppol] Extended the `Phase4PeppolSendingReport` to contain the phase4 version in use
     * [Peppol] Extended the `Phase4PeppolSendingReport` to contain the AS4 sending date time
+    * [Peppol] Extended the `PeppolUserMessageBuilder` with methods to explicitly set the SBDH `Standard` and `Type` elements as needed for non-XML payloads
+    * [Peppol] Disabled the strict SBDH checks when receiving non-XML payload inside the prdefined `TextContent` or `BinaryContent` elements
 * v3.1.0-rc1 - work in progress
     * Requires at least peppol-commons 10.3.2
     * Implemented the possibility to provide common log prefix and suffixes for all loggers. See [#312](https://github.com/phax/phase4/issues/312) - thx @chamikaCN
