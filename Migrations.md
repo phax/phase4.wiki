@@ -6,6 +6,7 @@ This page contains everything necessary related to migrating phase4 versions
 * Class `PeppolCAChecker` was replaced with class `TrustedCAChecker`
 * The predefined trusted CAs of Peppol were moved from `PeppolCertificateChecker` to `PeppolTrustedCA`
 * Enum `EPeppolCertificateCheckResult` was replaced with `ECertificateCheckResult`
+* Some methods were moved from class `PeppolCertificateHelper` to class `CertificateHelper`
 * [DBNAlliance] Moved class `Phase4DBNAllianceHttpClientSettings` to module `phase4-profile-dbnalliance`
 * The method `AbstractAS4MessageBuilder.finishFields` (and in all derived classes) now have an `AS4ResourceHelper` parameter
 
