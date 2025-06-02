@@ -1,5 +1,8 @@
 ## Releases
 
+* v3.2.0 - work in progress
+    * Requires at least peppol-commons 11.0.0
+    * [Peppol] All traces of the Peppol Policy for use of Identifiers 4.2.0 were removed
 * v3.1.1  - 2025-05-13
     * [Peppol] Extended the `PeppolUserMessageBuilder` with methods to explicitly set the SBDH `MLS_TO` and `MLS_TYPE` parameters as needed by the MLS specification
 * v3.1.0  - 2025-05-11
