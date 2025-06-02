@@ -1,5 +1,11 @@
 This page contains everything necessary related to migrating phase4 versions
 
+## Upgrade from 3.1.x to 3.2.x
+
+* Make sure that all dependent libraries are updated to the required versions (see the release for details)
+* All interfaces that declared their methods are throwing `Phase4PeppolException` are now throwing `Phase4Exception` instead
+* [Peppol] The support for Peppol Policy for use of Identifiers v4.2.0 was dropped
+
 ## Upgrade from 3.0.x to 3.1.x
 
 * Make sure that all dependent libraries are updated to the required versions (see the release for details)
