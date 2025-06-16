@@ -8,6 +8,7 @@
     * Added interface method `IAS4EndpointDetailProvider.getReceiverTechnicalContact()`
     * [Peppol] Extended `Phase4PeppolSendingReport` to include a field on "C3 technical contact"
     * [Peppol] Added `technicalContactConsumer` callback to `Phase4PeppolSender` to be able to add it to the sending report
+    * Ensuring that the `Timestamp` element is always provided in UTC (according to ebMS Core 3.0 spec)
 * v3.1.1  - 2025-05-13
     * [Peppol] Extended the `PeppolUserMessageBuilder` with methods to explicitly set the SBDH `MLS_TO` and `MLS_TYPE` parameters as needed by the MLS specification
 * v3.1.0  - 2025-05-11
