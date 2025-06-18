@@ -1,6 +1,6 @@
 ## Releases
 
-* v3.2.0 - work in progress
+* v3.2.0 - 2025-06-18
     * Requires at least peppol-commons 11.0.0
     * [Peppol] All traces of the Peppol Policy for use of Identifiers 4.2.0 were removed
     * The exception class `Phase4Exception` was extended with a field, to indicate if retry is feasible or not
@@ -9,6 +9,7 @@
     * [Peppol] Extended `Phase4PeppolSendingReport` to include a field on "C3 technical contact"
     * [Peppol] Added `technicalContactConsumer` callback to `Phase4PeppolSender` to be able to add it to the sending report
     * Ensuring that the `Timestamp` element is always provided in UTC (according to ebMS Core 3.0 spec)
+    * Improved the error propagation for XML error handling on synchronous responses. See [#324](https://github.com/phax/phase4/issues/324) - thx @chamikaCN
 * v3.1.1  - 2025-05-13
     * [Peppol] Extended the `PeppolUserMessageBuilder` with methods to explicitly set the SBDH `MLS_TO` and `MLS_TYPE` parameters as needed by the MLS specification
 * v3.1.0  - 2025-05-11
