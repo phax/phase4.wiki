@@ -29,5 +29,6 @@ Some known users of phase4 are (in alphabetical order):
 * Telema AS (EE) - https://telema.com/
 * TOOP4EU (EU project) - http://toop.eu/
 * unifiedpost group (BE) - https://www.unifiedpost.com/
+* Webware Internet Solutions GmbH (DE) - https://webware24.de/
 
 If you are a phase4 user and want to be listed here, write me an email to phase4[at]helger[dot]com
