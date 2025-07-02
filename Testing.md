@@ -56,7 +56,7 @@ Assuming you successfully ran the previous local test (without an SMP) it's just
 * Build the binary version of the `phase4-peppol-server-webapp` web application (or use a binary version from https://repo1.maven.org/maven2/com/helger/phase4/phase4-peppol-server-webapp/)
 * Deploy that on an existing application server
     * Make sure the configuration file can be found. See [[Configuration]] for details.
-    * If the configuration property `phase4.endpoint.address` is defined, change it to the new "remote URL" (as in https://yopurserver.example.com/as4).
+    * If the configuration property `phase4.endpoint.address` is defined, change it to the new "remote URL" (as in https://yourserver.example.com/as4).
 * If the start of the phase application was successful, go and try sending to it
     * Edit the `MainPhase4PeppolSenderLocalHost8080` application from the local testing and change the receiving URL from `http://localhost:8080/as4` to your servers domain
 
