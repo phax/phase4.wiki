@@ -7,6 +7,7 @@ Some known users of phase4 are (in alphabetical order):
 * Bundesrechenzentrum / Federal Computing Center (AT) - https://www.brz.gv.at/
 * codecare software GmbH (de) - https://codecare.de/
 * compacer GmbH (DE) - https://compacer.com/en/
+* COMPLAVIS GmbH (DE) - https://www.complavis.de/
 * Complyance.io (MY) - https://www.complyance.io/
 * DE4A (EU project) - http://www.de4a.eu/
 * ecosio GmbH (AT) - https://ecosio.com/
