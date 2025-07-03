@@ -23,6 +23,7 @@ Some known users of phase4 are (in alphabetical order):
 * OpenPeppol AISBL (BE) - https://peppol.org/
 * Pagero Group (SE) - https://www.pagero.com/
 * Qvalia Group AB (SE) - https://qvalia.com/
+* Spark it BV (BE) - https://www.sparkit.be/
 * Storecove (Global) - https://www.storecove.com/
 * Strands (ES) - https://strands.com/
 * stratEDI GmbH (DE) - https://www.stratedi.de/
