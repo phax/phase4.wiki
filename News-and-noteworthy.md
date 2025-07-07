@@ -2,6 +2,7 @@
 
 * v3.2.1 - work in progress
     * Ensuring that the `mustUnderstand` attribute of SOAP is present in each ebMS `Messaging` element. See [#328](https://github.com/phax/phase4/issues/328) - thx @EnjoyPrasad
+    * Fixed a `NullPointerException` if no mandatory Security header is present
 * v3.2.0 - 2025-06-18
     * Requires at least peppol-commons 11.0.0
     * [Peppol] All traces of the Peppol Policy for use of Identifiers 4.2.0 were removed
