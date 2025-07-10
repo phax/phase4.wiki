@@ -1,6 +1,6 @@
 ## Releases
 
-* v3.2.1 - work in progress
+* v3.2.1 - 2025-07.10
     * Ensuring that the `mustUnderstand` attribute of SOAP is present in each ebMS `Messaging` element. See [#328](https://github.com/phax/phase4/issues/328) - thx @EnjoyPrasad
     * Fixed a `NullPointerException` if no mandatory Security header is present
 * v3.2.0 - 2025-06-18
