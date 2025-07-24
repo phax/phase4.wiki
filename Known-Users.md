@@ -18,7 +18,8 @@ Some known users of phase4 are (in alphabetical order):
 * Melasoft GmbH (DE) - https://www.melasoft.com/
 * menten GmbH (DE) - https://www.menten.com/
 * Netfly (BE) - https://netfly.eu.com/
-* NTT DATA Business Solutions AG (DE) - https://www.nttdata-solutions.com 
+* NTT DATA Business Solutions AG (DE) - https://www.nttdata-solutions.com
+* NTX BV (BE) - https://www.ntx.be/
 * Nymus NV (BE) - https://www.nymus.be
 * OpenPeppol AISBL (BE) - https://peppol.org/
 * Pagero Group (SE) - https://www.pagero.com/
