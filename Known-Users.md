@@ -11,6 +11,7 @@ Some known users of phase4 are (in alphabetical order):
 * Complyance.io (MY) - https://www.complyance.io/
 * DE4A (EU project) - http://www.de4a.eu/
 * ecosio GmbH (AT) - https://ecosio.com/
+* epostbox epb GmbH (DE) - https://www.epostbox.de/
 * Fitek AS (EE) - https://fitek.com/
 * Formware GmbH (DE) - https://www.formware.de/
 * GHX LLC (UK) - https://www.ghx.com/
