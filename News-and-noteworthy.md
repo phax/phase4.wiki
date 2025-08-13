@@ -1,7 +1,10 @@
 ## Releases
 
 v3.2.2 - work in progress
+* Requires at least ph-web 10.5.0
 * [Peppol] Added support for the Peppol PKI G3 (2025)
+* [Peppol] The SMP client no longer tries a protocol upgrade to TLS automatically
+* Any proxy configuration for `HttpClientSettings` can now differentiate between "http" and "https" target hosts
 
 v3.2.1 - 2025-07-10
 * Ensuring that the `mustUnderstand` attribute of SOAP is present in each ebMS `Messaging` element. See [#328](https://github.com/phax/phase4/issues/328) - thx @EnjoyPrasad
