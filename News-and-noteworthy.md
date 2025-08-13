@@ -1,6 +1,6 @@
 ## Releases
 
-v3.2.2 - work in progress
+v3.2.2 - 2025-08-13
 * Requires at least ph-web 10.5.0
 * [Peppol] Added support for the Peppol PKI G3 (2025)
 * [Peppol] The SMP client no longer tries a protocol upgrade to TLS automatically
