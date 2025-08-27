@@ -1,5 +1,14 @@
 This page contains everything necessary related to migrating phase4 versions
 
+## Upgrade from 3.x to 4.0.x
+
+* It requires at least Java 17 for building and execution
+* It was updated to the JakartaEE 10 specifications
+    * Uses Servlet Specification 6.0.x
+* The minimum requirements for application servers are
+    * Tomcat 10.1.x
+    * Jetty 12.x
+
 ## Upgrade from 3.1.x to 3.2.x
 
 * Make sure that all dependent libraries are updated to the required versions (see the release for details)
