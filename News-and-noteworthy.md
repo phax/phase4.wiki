@@ -1,5 +1,12 @@
 ## Releases
 
+v4.0.0 - 2025-08-27
+* Requires Java 17 as the minimum version
+* Updated to ph-commons 12.0.0
+* Updated to WSS4J 4.0.0
+* Removed all deprecated methods marked for removal
+* [EESPA] Removed submodule `phase4-profile-eespa` as GENA/EESPA members are supposed to use the Peppol Network
+
 v3.2.2 - 2025-08-13
 * Requires at least ph-web 10.5.0
 * [Peppol] Added support for the Peppol PKI G3 (2025)
