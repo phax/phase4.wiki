@@ -1,5 +1,8 @@
 ## Releases
 
+v4.0.1 - work in progress
+* [BDEW] Changed the default key identifier type for crypting. See [#332](https://github.com/phax/phase4/pull/332) - thx @beth-soptim
+
 v4.0.0 - 2025-08-27
 * Requires Java 17 as the minimum version
 * Updated to ph-commons 12.0.0
