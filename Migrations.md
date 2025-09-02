@@ -1,6 +1,10 @@
 This page contains everything necessary related to migrating phase4 versions
 
-## Upgrade from 3.x to 4.0.x
+## Upgrade from 4.x to 5.x (in development)
+
+* The usage of the configuration file `phase4.properties` and `private-phase4.properties` was removed. Use `application.properties` or `private-application.properties`, environment variables or system properties instead.
+
+## Upgrade from 3.x to 4.0.x (current)
 
 * It requires at least Java 17 for building and execution
 * It was updated to the JakartaEE 10 specifications
