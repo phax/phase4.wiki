@@ -1,7 +1,19 @@
-The primary configuration file for phase4 is called `application.properties` but you can also use the legacy name `phase4.properties`. For historic reasons, settings in `phase4.properties` has higher precedence, but `application.properties` has smarter ways to resolve it and is therefore preferred.
+The primary configuration file for phase4 is called `application.properties` (the legacy name `phase4.properties` will be removed after phase4 v4).
+For historic reasons, settings in `phase4.properties` has higher precedence, but `application.properties` has smarter ways to resolve it and is therefore preferred.
+
 It contains both the phase4 specific configuration items as well as the WSS4J ones (see https://ws.apache.org/wss4j/config.html).
-The resolution of the configuration properties is not bound to the configuration file - system properties and environment variables can also be used. See https://github.com/phax/ph-commons/wiki/ph-config for details.
-Upon resolution of configuration values, Java system properties have the highest priority (400), before environment variables (300), the file `phase4.properties` (203), the file `private-application.json` (195), the file `private-application.properties` (190), the file `application.json` (185), the file `application.properties` (180) and finally the file `reference.properties` (1).
+The resolution of the configuration properties is not bound to the configuration file - system properties and environment variables can also be used.
+See https://github.com/phax/ph-commons/wiki/ph-config for details.
+Upon resolution of configuration values
+* Java system properties have the highest priority (400)
+* before environment variables (300)
+* the file `private-phase4.properties` (204) (**deprecated**)
+* the file `phase4.properties` (203) (**deprecated**)
+* the file `private-application.json` (195)
+* the file `private-application.properties` (190)*
+* the file `application.json` (185)
+* the file `application.properties` (180) 
+* and finally the file `reference.properties` (1).
 
 Note: programmatic access to the configuration is solely achieved via class `com.helger.phase4.config.AS4Configuration`.
 
@@ -61,3 +73,4 @@ The properties have the following meaning
     * In the case of Peppol and CEF, this value needs to have the `https` protocol (except the global debug mode is enabled in which case the `http` protocol is also allowed)
     * In the case of ENTSOG this value needs to be `http` or `https`
 * **`phase4.errormsg.include.stacktraces`** (since v2.7.5): by setting this value to `true` stack traces will be included in AS4 Error Messages. The default is `false` (since v3.0.2). 
+* **`phase4.compatibility.domibus`** (since v4.0.1): by setting this value to `true`, the compatibility to Domibus is increased. This specifically focuses on the formatting of fractional seconds in the `MessageInfo/Timestamp` element.
