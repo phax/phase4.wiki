@@ -12,6 +12,7 @@ Some known users of phase4 are (in alphabetical order):
 * DE4A (EU project) - http://www.de4a.eu/
 * Dokapi (BE) - https://www.dokapi.io/
 * ecosio GmbH (AT) - https://ecosio.com/
+* Effect BV (BE) - https://www.effect.be/
 * epostbox epb GmbH (DE) - https://www.epostbox.de/
 * Fitek AS (EE) - https://fitek.com/
 * Formware GmbH (DE) - https://www.formware.de/
