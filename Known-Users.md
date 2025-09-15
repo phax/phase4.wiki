@@ -15,6 +15,7 @@ Some known users of phase4 are (in alphabetical order):
 * Effect BV (BE) - https://www.effect.be/
 * epostbox epb GmbH (DE) - https://www.epostbox.de/
 * Fitek AS (EE) - https://fitek.com/
+* Flick Network (IN) - https://flick.network/
 * Formware GmbH (DE) - https://www.formware.de/
 * GHX LLC (UK) - https://www.ghx.com/
 * Horus Software (BE) - https://www.horussoftware.be/
