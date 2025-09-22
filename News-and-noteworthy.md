@@ -1,5 +1,8 @@
 ## Releases
 
+v4.0.2 - work in progress
+* Updated to BouncyCastle 1.82
+
 v4.0.1 - 2025-09-09
 * The usage of the configuration file `phase4.properties` and `private-phase4.properties` becomes deprecated. Use `application.properties` or `private-application.properties` instead. Support for these files will be removed in the next major release.
 * [BDEW] Changed the default key identifier type for crypting. See [#332](https://github.com/phax/phase4/pull/332) - thx @beth-soptim
