@@ -70,17 +70,6 @@ Assume the following scenario where multiple profiles would share a single trust
 ### Different URL and Same Servlet
 
 In this scenario each AS4 profile is required to have it's own public URL but is handled by the same servlet.
-
-#### Solution in v2.x
-
-Note: the description in this section refers to the Servlet based implementation as used when run as a Spring Boot application or inside a common Java Application server.
-  This section does not apply to other deployment scenarios like AWS Lambdas. 
-
-The expected way to handle this scenario, is to provide an implementation of class `AS4XServletHandler.IHandlerCustomizer` and pass it via
-  `setHandlerCustomizer` into the instance of `AS4XServletHandler` that's running the AS4 Servlet.
-This allows you to call the setters in the `AS4RequestHandler`.
-However to customize the CryptoFactory based on the request URL you need to overwrite `AS4XServletHandler.handleRequest(IRequestWebScopeWithoutResponse, UnifiedResponse)` and 
-  make the call to the other `handleRequest` method manually.
   
 #### Solution in v3.x
 
@@ -104,4 +93,15 @@ Major steps taken were:
     * `setRetryCallback(...)` to define a special callback that is invoked, when sending an asynchronous response requires a retry
     * `setProcessorSupplier(...)` to define a list of SPI implementations to be invoked for each valid received message
     * `setErrorConsumer(...)` to define a specific consumer for an `AS4ErrorMessage` in case the processing failed
+
+#### Solution in v2.x
+
+Note: the description in this section refers to the Servlet based implementation as used when run as a Spring Boot application or inside a common Java Application server.
+  This section does not apply to other deployment scenarios like AWS Lambdas. 
+
+The expected way to handle this scenario, is to provide an implementation of class `AS4XServletHandler.IHandlerCustomizer` and pass it via
+  `setHandlerCustomizer` into the instance of `AS4XServletHandler` that's running the AS4 Servlet.
+This allows you to call the setters in the `AS4RequestHandler`.
+However to customize the CryptoFactory based on the request URL you need to overwrite `AS4XServletHandler.handleRequest(IRequestWebScopeWithoutResponse, UnifiedResponse)` and 
+  make the call to the other `handleRequest` method manually.
   
