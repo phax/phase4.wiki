@@ -19,6 +19,7 @@ Some known users of phase4 are (in alphabetical order):
 * Flick Network (IN) - https://flick.network/
 * Formware GmbH (DE) - https://www.formware.de/
 * GHX LLC (UK) - https://www.ghx.com/
+* Global Digital Post (AT) - https://www.gdp-edi.com/
 * Horus Software (BE) - https://www.horussoftware.be/
 * Invopop (ES) - https://www.invopop.com/
 * ixor (BE) - https://www.ixor.be/
