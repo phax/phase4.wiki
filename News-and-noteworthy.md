@@ -2,6 +2,7 @@
 
 v4.0.2 - work in progress
 * Updated to BouncyCastle 1.82
+* Updated to peppol-commons 12.1.1
 * Fixed cloning `SubjectCertConstraints` in signing parameters - so the annoying warning message "No Subject DN Certificate Constraints were defined. This could be a security issue" for Peppol is finally gone
 * [HR] Added the new submodules `phase4-profile-hredelivery` and `phase4-hredelivery-client` to support the Croatian eDelivery variant 
 
