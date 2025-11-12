@@ -7,16 +7,14 @@ Currently the following profiles are provided out of the box, in alphabetic orde
 
 * BDEW in submodule `phase4-profile-bdew` (since v2.1.0)
   * See [[Profile BDEW]] for further details
-* BPC in submodule `phase4-profile-bpc` (since v1.3.6)
-  * See [[Profile BPC]] for further details
 * CEF in submodule `phase4-profile-cef`
   * See [[Profile CEF]] for further details
 * DBNAlliance in submodule `phase4-profile-dbnalliance` (since v2.7.0)
   * See [[Profile DBNAlliance]] for further details
-* EESPA in submodule `phase4-profile-eespa` (since v1.3.7)
-  * See [[Profile EESPA]] for further details
 * ENTSOG in submodule `phase4-profile-entsog` (since v0.14.0)
   * See [[Profile ENTSOG]] for further details
+* HR eDelivery in submodule `phase4-profile-hredelivery` (since v4.0.2)
+  * See [[Profile HR eDelivery]] for further details
 * Peppol in submodule `phase4-profile-peppol`
   * See [[Profile Peppol]] for further details
 
@@ -28,7 +26,7 @@ This is e.g. how it was done in the ENTSOG case: https://github.com/phax/phase4/
 If multiple AS4 profiles are available at runtime, and you need to choose a different default profile, use this code snippet:
 
 ```java
-MetaAS4Manager.getProfileMgr ().setDefaultProfileID (profileID);
+AS4ProfileSelector.setCustomDefaultAS4ProfileID (profileID);
 ```
 
 If you have developed an AS4 profile that you want to share with the community, feel free to ping me.

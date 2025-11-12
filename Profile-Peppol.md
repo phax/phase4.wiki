@@ -49,9 +49,11 @@ Peppol has a very limited use of AS4. Some highlights are:
 
 This subproject is your entry point for **sending** messages into the Peppol eDelivery network.
 
-The contained project contains a class called `Phase4PeppolSender.Builder` (accessible via factory method `Phase4PeppolSender.builder()`) - it contains 
+The contained project contains a class called `Phase4PeppolSender.PeppolUserMessageBuilder`
+  (accessible via factory method `Phase4PeppolSender.builder()`) - it contains 
   all the parameters with some example values so that you can start easily. 
-  Alternatively the class `Phase4PeppolSender.SBDHBuilder` (accessible via factory method `Phase4PeppolSender.sbdhBuilder()`) 
+  Alternatively the class `Phase4PeppolSender.PeppolUserMessageSBDHBuilder`
+  (accessible via factory method `Phase4PeppolSender.sbdhBuilder()`) 
   offers a builder class where you can add your pre-build `StandardBusinessDocument`, which implies that no implicit validation 
   of the business document takes place. This class contains utility methods to explicitly validate the payload.
 
@@ -76,25 +78,33 @@ It assumes you are running an Application server like [Apache Tomcat](https://to
   to handle incoming connections. Integrations into other application servers like vertx or even the deployment as an AWS Lambda is possible
   but needs a bit more hand-crafting.
 
-Register the Servlet `com.helger.phase4.peppol.servlet.Phase4PeppolServlet` in your application.
+Register the Servlet `com.helger.phase4.servlet.AS4Servlet` in your application.
 Then implement the SPI interface `com.helger.phase4.peppol.servlet.IPhase4PeppolIncomingSBDHandlerSPI` to handle incoming Peppol messages. See [Introduction to the Service Providers Interface](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html) if you are not familiar with the Java concept of SPI.
 
 Sample setup for `WEB-INF/web.xml`:
 
 ```xml
 <servlet>
-  <servlet-name>Phase4PeppolServlet</servlet-name>
-  <servlet-class>com.helger.phase4.peppol.servlet.Phase4PeppolServlet</servlet-class>
+  <servlet-name>AS4Servlet</servlet-name>
+  <servlet-class>com.helger.phase4.servlet.AS4Servlet</servlet-class>
 </servlet>
 <servlet-mapping>
-  <servlet-name>Phase4PeppolServlet</servlet-name>
+  <servlet-name>AS4Servlet</servlet-name>
   <url-pattern>/as4</url-pattern>
 </servlet-mapping>
 ```
 
-By default the "receiver checks" are enabled. They are checking if an incoming message is targeted for the correct Access Point and if not will reject the message. That is done by performing an SMP lookup on the receiver/document type/process ID and check if the resulting values match the preconfigured values. That of course requires that the preconfigured values need to be set, before a message can be received. That needs to be done via the static methods in class `Phase4PeppolServletConfiguration`. Alternatively you can disable the receiver checks using the `setReceiverCheckEnabled` method in said class.
+By default the "receiver checks" are enabled. They are checking if an incoming message is targeted for the correct
+  Access Point and if not will reject the message. That is done by performing an SMP lookup on the 
+  receiver/document type/process ID and check if the resulting values match the preconfigured values. 
+  That of course requires that the preconfigured values need to be set, before a message can be received. 
+  That needs to be done via the static methods in class `Phase4PeppolServletConfiguration`. 
+  Alternatively you can disable the receiver checks using the `setReceiverCheckEnabled` method in said class.
 
-Additionally before you can start, an `IAS4CryptoFactory` MUST be set. An implementation of this interface provides the keystore as well as the private key for doing signing and/or encryption services in phase4. Default implementations shipping with phase4 are `AS4CryptoFactoryProperties` and `AS4CryptoFactoryInMemoryKeyStore`. To change that configuration use the extended constructor of `AS4XServletHandler` that itself is instantiated in the `Phase4PeppolServlet` - therefore a custom Servlet class is required, where `Phase4PeppolServlet` should be used as the "copy-paste template" (and don't forget to reference the new servlet class from the `WEB-INF/web.xml` mentioned above). 
+Additionally before you can start, an `IAS4CryptoFactory` MUST be set. 
+  An implementation of this interface provides the keystore as well as the private key for doing signing and/or
+  encryption services in phase4.
+  By default the crypto factory is taken from the configuration file.
 
 ## Subproject phase4-peppol-server-webapp
 
@@ -130,7 +140,7 @@ The basic steps to use `peppol-reporting` are:
   
 **Creating records on sending**
 
-When sending messages via the builder classes `Phase4PeppolSender.Builder` or `Phase4PeppolSender.SBDHBuilder` two new methods are provided
+When sending messages via the builder classes `Phase4PeppolSender.PeppolUserMessageBuilder` or `Phase4PeppolSender.PeppolUserMessageSBDHBuilder` two new methods are provided
 * `createPeppolReportingItemAfterSending(...)` - creates an instance of `PeppolReportingItem` but you need to store the entry manually
 * `createAndStorePeppolReportingItemAfterSending(...)` - as the name suggest it use the above mentioned method to create a `PeppolReportingItem` and then stores it to a Reporting backend based on the `PeppolReportingBackend`
     * This may fail if no Peppol Reporting Backend is configured (one implementation must be provided)
