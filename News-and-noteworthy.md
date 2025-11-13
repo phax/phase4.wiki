@@ -2,6 +2,7 @@
 
 v4.0.3 - work in progress
 * [HR] Fixed check on `CollaborationInfo/AgreementRef/@type`
+* [HR] Fixed the mandatory check that incoming messages must have been encrypted. To the contrary - they must not be encrypted according to the HR AS4 spec.
 
 v4.0.2 - 2025-11-12
 * Updated to BouncyCastle 1.82
