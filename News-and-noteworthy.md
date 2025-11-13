@@ -1,5 +1,8 @@
 ## Releases
 
+v4.0.3 - work in progress
+* [HR] Fixed check on `CollaborationInfo/AgreementRef/@type`
+
 v4.0.2 - 2025-11-12
 * Updated to BouncyCastle 1.82
 * Updated to wss4j 4.0.1
