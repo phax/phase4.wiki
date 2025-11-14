@@ -29,6 +29,7 @@ Some known users of phase4 are (in alphabetical order):
 * NTT DATA Business Solutions AG (DE) - https://www.nttdata-solutions.com
 * NTX BV (BE) - https://www.ntx.be/
 * Nymus NV (BE) - https://www.nymus.be
+* Open ECX (UK) - https://openecx.com/
 * OpenPeppol AISBL (BE) - https://peppol.org/
 * Pagero Group (SE) - https://www.pagero.com/
 * Qvalia Group AB (SE) - https://qvalia.com/
