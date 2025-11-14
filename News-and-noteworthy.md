@@ -1,8 +1,9 @@
 ## Releases
 
 v4.0.3 - work in progress
-* [HR] Fixed check on `CollaborationInfo/AgreementRef/@type`
+* [HR] Fixed check that `CollaborationInfo/AgreementRef` must not be present
 * [HR] Fixed the mandatory check that incoming messages must have been encrypted. To the contrary - they must not be encrypted according to the HR AS4 spec.
+* [HR] Using a constant payload ID and payload Mime Type `text/xml` for the payload
 
 v4.0.2 - 2025-11-12
 * Updated to BouncyCastle 1.82
