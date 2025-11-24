@@ -1,5 +1,9 @@
 ## Releases
 
+v4.1.1 - 2025-11-24
+* phase4 now tries to parse all messages received via HTTP, independent of the HTTP status code provided. Previously only messages using HTTP status code 2xx were parsed
+* Introduced the new configuration property `phase4.http.response.accept.allstatuscodes` - by setting it to `false` phase4 will only process messages with HTTP status code 2xx as it did before  
+
 v4.1.0 - 2025-11-16
 * Updated to ph-commons 12.1.0
 * Using JSpecify annotations

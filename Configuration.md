@@ -74,3 +74,4 @@ The properties have the following meaning
     * In the case of ENTSOG this value needs to be `http` or `https`
 * **`phase4.errormsg.include.stacktraces`** (since v2.7.5): by setting this value to `true` stack traces will be included in AS4 Error Messages. The default is `false` (since v3.0.2). 
 * **`phase4.compatibility.domibus`** (since v4.0.1): by setting this value to `true`, the compatibility to Domibus is increased. This specifically focuses on the formatting of fractional seconds in the `MessageInfo/Timestamp` element.
+* **`phase4.http.response.accept.allstatuscodes`** (since v4.1.1): by setting this value to `false` phase4 will only process HTTP responses that have an HTTP status code of 2xx. If this value is `true` phase4 will not care about the HTTP status code and tries to process all messages anyway.
