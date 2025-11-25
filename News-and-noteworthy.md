@@ -1,5 +1,11 @@
 ## Releases
 
+v4.2.0 - work in progress
+* Class `AS4DecompressException` is now derived from `Phase4RuntimeException` instead of `RuntimeException`
+* Introduced new class `Phase4IncomingException` especially for inbound error handling
+* Changed the internal error hadling to use the new class `AS4Error` instead of `Ebms3Error`
+* All APIs that were using `ICommonsList<AS4Error>` are now using `AS4ErrorList` - breaking change
+
 v4.1.1 - 2025-11-24
 * phase4 now tries to parse all messages received via HTTP, independent of the HTTP status code provided. Previously only messages using HTTP status code 2xx were parsed
 * Introduced the new configuration property `phase4.http.response.accept.allstatuscodes` - by setting it to `false` phase4 will only process messages with HTTP status code 2xx as it did before  
