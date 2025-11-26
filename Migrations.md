@@ -1,10 +1,21 @@
 This page contains everything necessary related to migrating phase4 versions
 
+
 ## Upgrade from 4.x to 5.x (in development)
 
 * The usage of the configuration file `phase4.properties` and `private-phase4.properties` was removed. Use `application.properties` or `private-application.properties`, environment variables or system properties instead.
 
-## Upgrade from 3.x to 4.0.x (current)
+## Upgrade from 4.1.x to 4.2.x (in development)
+
+* The SPI interface for receiving was slightly changed for error handling:
+    * Instead of `ICommonsList <Ebms3Error>` the error list is now of type `AS4ErrorList`
+    * Each individual error is now of type `AS4Error` instead of `Ebms3Error`
+
+## Upgrade from 4.0.x to 4.1.x (current)
+
+* The `@NonNull` and `@Nullable` annotations are now taken from JSpecify and no longer from Jakarta-Annotations
+
+## Upgrade from 3.x to 4.0.x
 
 * It requires at least Java 17 for building and execution
 * It was updated to the JakartaEE 10 specifications
