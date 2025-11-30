@@ -7,9 +7,10 @@ This page contains everything necessary related to migrating phase4 versions
 
 ## Upgrade from 4.1.x to 4.2.x (in development)
 
-* The SPI interface for receiving was slightly changed for error handling:
+* The SPI interface for receiving AS4 messages was slightly changed on error handling:
     * Instead of `ICommonsList <Ebms3Error>` the error list is now of type `AS4ErrorList`
     * Each individual error is now of type `AS4Error` instead of `Ebms3Error`
+    * Both API changes should be transparent, so no additional coding is expected besides the type change
 
 ## Upgrade from 4.0.x to 4.1.x (current)
 

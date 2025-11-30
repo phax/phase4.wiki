@@ -7,6 +7,7 @@ v4.2.0 - work in progress
 * Changed the internal error hadling to use the new class `AS4Error` instead of `Ebms3Error`
 * All APIs that were using `ICommonsList<AS4Error>` are now using `AS4ErrorList` - breaking change
 * [HR] Made sure the received check is working, by explicitly relying on the BDXR metadata provider
+* Extended the interface `IAS4IncomingMessageMetadata` to access the HTTP response status code
 
 v4.1.1 - 2025-11-24
 * phase4 now tries to parse all messages received via HTTP, independent of the HTTP status code provided. Previously only messages using HTTP status code 2xx were parsed
