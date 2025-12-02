@@ -8,6 +8,8 @@ v4.2.0 - work in progress
 * All APIs that were using `ICommonsList<AS4Error>` are now using `AS4ErrorList` - breaking change
 * [HR] Made sure the received check is working, by explicitly relying on the BDXR metadata provider
 * Extended the interface `IAS4IncomingMessageMetadata` to access the HTTP response status code
+* All `*SendingReport` classes now have getters for all fields
+* [DBNAlliance] Extended the sender builder to include the possibility to retrieve the technical contact from SMP query
 
 v4.1.1 - 2025-11-24
 * phase4 now tries to parse all messages received via HTTP, independent of the HTTP status code provided. Previously only messages using HTTP status code 2xx were parsed
