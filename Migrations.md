@@ -5,14 +5,14 @@ This page contains everything necessary related to migrating phase4 versions
 
 * The usage of the configuration file `phase4.properties` and `private-phase4.properties` was removed. Use `application.properties` or `private-application.properties`, environment variables or system properties instead.
 
-## Upgrade from 4.1.x to 4.2.x (in development)
+## Upgrade from 4.1.x to 4.2.x  (current)
 
 * The SPI interface for receiving AS4 messages was slightly changed on error handling:
     * Instead of `ICommonsList <Ebms3Error>` the error list is now of type `AS4ErrorList`
     * Each individual error is now of type `AS4Error` instead of `Ebms3Error`
     * Both API changes should be transparent, so no additional coding is expected besides the type change
 
-## Upgrade from 4.0.x to 4.1.x (current)
+## Upgrade from 4.0.x to 4.1.x
 
 * The `@NonNull` and `@Nullable` annotations are now taken from JSpecify and no longer from Jakarta-Annotations
 

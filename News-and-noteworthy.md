@@ -1,6 +1,6 @@
 ## Releases
 
-v4.2.0 - work in progress
+v4.2.0 - 2025-12-09
 * Updated to ph-commons 12.3.0
 * Class `AS4DecompressException` is now derived from `Phase4RuntimeException` instead of `RuntimeException`
 * Introduced new class `Phase4IncomingException` especially for inbound error handling
