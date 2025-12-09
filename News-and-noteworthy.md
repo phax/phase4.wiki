@@ -1,7 +1,7 @@
 ## Releases
 
 v4.2.0 - 2025-12-09
-* Updated to ph-commons 12.3.0
+* Updated to peppol-commons 12.3.0
 * Class `AS4DecompressException` is now derived from `Phase4RuntimeException` instead of `RuntimeException`
 * Introduced new class `Phase4IncomingException` especially for inbound error handling
 * Changed the internal error hadling to use the new class `AS4Error` instead of `Ebms3Error`
