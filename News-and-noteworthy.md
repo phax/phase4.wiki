@@ -1,6 +1,7 @@
 ## Releases
 
-v4.2.2 - work in progress
+v4.2.2 - 2025-12-16
+* Updated to ph-commons 12.1.1
 * (HR) Fixed certificate parsing in `Phase4HREDeliveryServletMessageProcessorSPI` to not do extra Base64 decoding first
 
 v4.2.1 - 2025-12-14
