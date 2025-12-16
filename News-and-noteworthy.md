@@ -1,5 +1,8 @@
 ## Releases
 
+v4.2.2 - work in progress
+* (HR) Fixed certificate parsing in `Phase4HREDeliveryServletMessageProcessorSPI` to not do extra Base64 decoding first
+
 v4.2.1 - 2025-12-14
 * (Peppol) The `PeppolUserMessageSBDHBuilder` now correctly applies the configured `payloadContentID`
 * (HR) The `HREDeliveryUserMessageSBDHBuilder` now correctly applies the configured `payloadContentID`
