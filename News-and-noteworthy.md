@@ -1,5 +1,9 @@
 ## Releases
 
+v4.2.3 - work in progress
+* Inbound messages now log the certificate subject that signed the message
+* Inbound messages now log the certificate subject that was used to decrypt the message
+
 v4.2.2 - 2025-12-16
 * Updated to ph-commons 12.1.1
 * Updated to BouncyCastle 1.83
