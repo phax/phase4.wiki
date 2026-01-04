@@ -3,8 +3,9 @@
 v4.2.3 - work in progress
 * Inbound messages now log the certificate subject that signed the message
 * Inbound messages now log the certificate subject that was used to decrypt the message
-* The `PeppolCompatibilityValidator` got additional checks for AS4 Receipt consistency
+* (Peppol) The `PeppolCompatibilityValidator` got additional checks for AS4 Receipt consistency
 * The PMode compatibility validators allow `http` as a protocol in all cases, not just if `GlobalDebug` debug mode is enabled
+* (Peppol) Added an additional check, that the AS4 `originalSender` and `finalRecipient` match the SBDH Sender and Receiver
 
 v4.2.2 - 2025-12-16
 * Updated to ph-commons 12.1.1
