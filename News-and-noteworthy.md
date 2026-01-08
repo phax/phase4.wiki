@@ -1,11 +1,13 @@
 ## Releases
 
-v4.2.3 - work in progress
+v4.2.3 - 2026-01-08
 * Inbound messages now log the certificate subject that signed the message
 * Inbound messages now log the certificate subject that was used to decrypt the message
 * (Peppol) The `PeppolCompatibilityValidator` got additional checks for AS4 Receipt consistency
 * The PMode compatibility validators allow `http` as a protocol in all cases, not just if `GlobalDebug` debug mode is enabled
 * (Peppol) Added an additional check, that the AS4 `originalSender` and `finalRecipient` match the SBDH Sender and Receiver
+* (Peppol) The Peppol sending report in class `Phase4PeppolSendingReport` was extended to be able to keep the raw response in case of error
+* (HR) The HR eDelivery sending report in class `Phase4HREdeliverySendingReport` was extended to be able to keep the raw response in case of error
 
 v4.2.2 - 2025-12-16
 * Updated to ph-commons 12.1.1
