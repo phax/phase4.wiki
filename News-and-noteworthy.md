@@ -1,5 +1,9 @@
 ## Releases
 
+v4.2.4 - 2026-01-13
+* (Peppol) Changed the default identifier factory of `Phase4PeppolDefaultReceiverConfiguration` to `PeppolIdentifierFactory`
+* (Peppol) Fixed the consistency check between AS4 `originalSender` and `finalRecipient` for case insensitivity
+
 v4.2.3 - 2026-01-08
 * Inbound messages now log the certificate subject that signed the message
 * Inbound messages now log the certificate subject that was used to decrypt the message
