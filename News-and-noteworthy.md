@@ -3,6 +3,7 @@
 v4.2.4 - 2026-01-13
 * (Peppol) Changed the default identifier factory of `Phase4PeppolDefaultReceiverConfiguration` to `PeppolIdentifierFactory`
 * (Peppol) Fixed the consistency check between AS4 `originalSender` and `finalRecipient` for case insensitivity
+* (Peppol) Deprecated the possibility to disable the check that country C1 element is optional - the feature is required long time
 
 v4.2.3 - 2026-01-08
 * Inbound messages now log the certificate subject that signed the message
