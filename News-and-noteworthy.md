@@ -1,5 +1,8 @@
 ## Releases
 
+v4.2.5 - work in progress
+* (Peppol) The verification of Peppol Participant Identifier Values became more strict to be 100% aligned with the Peppol Policy for use of Identifiers 4.4.0
+
 v4.2.4 - 2026-01-13
 * (Peppol) Changed the default identifier factory of `Phase4PeppolDefaultReceiverConfiguration` to `PeppolIdentifierFactory`
 * (Peppol) Fixed the consistency check between AS4 `originalSender` and `finalRecipient` for case insensitivity
