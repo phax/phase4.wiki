@@ -1,7 +1,11 @@
 ## Releases
 
-v4.2.5 - work in progress
+v4.2.5 - 2026-01-27
 * (Peppol) The verification of Peppol Participant Identifier Values became more strict to be 100% aligned with the Peppol Policy for use of Identifiers 4.4.0
+* Added the possibility to set the incoming unique ID in class `AS4IncomingMessageMetadata`
+* Made method `AS4RequestHandler.getMessageMetadata()` public
+* Made the CRL download more resilient (via ph-commons 12.1.2 update)
+* The default revocation check was changed from "only CRL" to "CRL before OCSP" (via ph-commons 12.1.2 update)
 
 v4.2.4 - 2026-01-13
 * (Peppol) Changed the default identifier factory of `Phase4PeppolDefaultReceiverConfiguration` to `PeppolIdentifierFactory`
