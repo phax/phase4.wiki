@@ -1,7 +1,10 @@
 ## Releases
 
 v4.2.6 - work in progress
-* (Peppol) Introduced new class `Phase4PeppolAS4Servlet` that verifies that signatures are only provided as Binary Security Tokens.
+* Added new class `AS4CertificateOnlySignatureTrustValidator` to verify signature verification only happens on certificates and not on public keys
+* (Peppol) Introduced new class `Phase4PeppolAS4Servlet` that uses `AS4CertificateOnlySignatureTrustValidator`
+* Extended `IAS4IncomingMessageState` with the possibility to store the signing and decrypting certificate reference type
+* (Peppol) The default inbound Peppol processor added a check that both signing and decrypting certificates are provided as direct references
 
 v4.2.5 - 2026-01-27
 * (Peppol) The verification of Peppol Participant Identifier Values became more strict to be 100% aligned with the Peppol Policy for use of Identifiers 4.4.0
