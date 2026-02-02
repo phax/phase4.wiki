@@ -5,7 +5,7 @@ v4.2.6 - work in progress
 * (Peppol) Introduced new class `Phase4PeppolAS4Servlet` that uses `AS4CertificateOnlySignatureTrustValidator`
 * Extended `IAS4IncomingMessageState` with the possibility to store the signing and decrypting certificate reference type
 * (Peppol) The default inbound Peppol processor added a check that both signing and decrypting certificates are provided as direct references
-* (Peppol) The scheduled time to transmit reports to OpenPeppol can be customized. See [#355](https://github.com/phax/phase4/pull/355)
+* (Peppol) The scheduled time to transmit reports to OpenPeppol can be customized. See [#355](https://github.com/phax/phase4/pull/355) - thx @alvarolivie
 
 v4.2.5 - 2026-01-27
 * (Peppol) The verification of Peppol Participant Identifier Values became more strict to be 100% aligned with the Peppol Policy for use of Identifiers 4.4.0
