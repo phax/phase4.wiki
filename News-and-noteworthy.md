@@ -1,5 +1,8 @@
 ## Releases
 
+v4.2.7 - work in progress
+* (Peppol) Improved the error handling on invalid `originalSender` and `finalRecipient` properties was improved. See [#356](https://github.com/phax/phase4/issues/356) - thx @mikkelbm
+
 v4.2.6 - 2026-02-02
 * Added new class `AS4CertificateOnlySignatureTrustValidator` to verify signature verification only happens on certificates and not on public keys
 * (Peppol) Introduced new class `Phase4PeppolAS4Servlet` that uses `AS4CertificateOnlySignatureTrustValidator`
