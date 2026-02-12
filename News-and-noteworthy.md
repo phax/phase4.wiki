@@ -1,6 +1,6 @@
 ## Releases
 
-v4.2.7 - work in progress
+v4.2.7 - 2026-02-13
 * (Peppol) Improved the error handling on invalid `originalSender` and `finalRecipient` properties was improved. See [#356](https://github.com/phax/phase4/issues/356) - thx @mikkelbm
 * (Peppol) Improved the verification of `FromPartyId` and `ToPartyId` on the sending side, to follow the Peppol Seat-ID regular expression.
 
