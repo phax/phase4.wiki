@@ -1,5 +1,9 @@
 ## Releases
 
+v4.2.8 - work in progress
+* Extended the SPI method `IAS4IncomingMessageProcessorSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList`
+* (Peppol) Extended the SPI method `IPhase4PeppolIncomingSBDHandlerSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList`
+
 v4.2.7 - 2026-02-13
 * (Peppol) Improved the error handling on invalid `originalSender` and `finalRecipient` properties was improved. See [#356](https://github.com/phax/phase4/issues/356) - thx @mikkelbm
 * (Peppol) Improved the verification of `FromPartyId` and `ToPartyId` on the sending side, to follow the Peppol Seat-ID regular expression.
