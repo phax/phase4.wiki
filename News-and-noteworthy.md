@@ -2,7 +2,7 @@
 
 v4.3.0 - 2026-02-17
 * Extended the SPI method `IAS4IncomingMessageProcessorSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList`. Backwards incompatible change
-* (Peppol) Extended the SPI method `IPhase4PeppolIncomingSBDHandlerSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList`. Backwards incompatible change
+* (Peppol) Extended the SPI method `IPhase4PeppolIncomingSBDHandlerSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList` and made it non-default. Backwards incompatible change
 * Extended the interface method `IAS4RequestHandlerErrorConsumer.onAS4ErrorMessage` with an additional `IAS4IncomingMessageMetadata` parameter. Backwards incompatible change
 * (Peppol) Receiving messages are checking for the layout of the `PartyInfo/From/PartyId` and `PartyInfo/To/PartyId` constraints 
 
