@@ -1,8 +1,10 @@
 ## Releases
 
-v4.2.8 - work in progress
-* Extended the SPI method `IAS4IncomingMessageProcessorSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList`
-* (Peppol) Extended the SPI method `IPhase4PeppolIncomingSBDHandlerSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList`
+v4.3.0 - 2026-02-17
+* Extended the SPI method `IAS4IncomingMessageProcessorSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList`. Backwards incompatible change
+* (Peppol) Extended the SPI method `IPhase4PeppolIncomingSBDHandlerSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList`. Backwards incompatible change
+* Extended the interface method `IAS4RequestHandlerErrorConsumer.onAS4ErrorMessage` with an additional `IAS4IncomingMessageMetadata` parameter. Backwards incompatible change
+* (Peppol) Receiving messages are checking for the layout of the `PartyInfo/From/PartyId` and `PartyInfo/To/PartyId` constraints 
 
 v4.2.7 - 2026-02-13
 * (Peppol) Improved the error handling on invalid `originalSender` and `finalRecipient` properties was improved. See [#356](https://github.com/phax/phase4/issues/356) - thx @mikkelbm
