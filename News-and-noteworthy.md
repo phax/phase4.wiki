@@ -1,5 +1,10 @@
 ## Releases
 
+v4.3.1 - 2026-03-03
+* The log lines on incoming messages about the signing and decrypting certificate now also includes the certificate issuer
+* The `phase4-peppol-server-webapp` demo application was updated to have full outbound proxy support by default
+* (Peppol) Added an undocumented, temporary configuration property to disable rejecting messages on non-compliance
+
 v4.3.0 - 2026-02-17
 * Extended the SPI method `IAS4IncomingMessageProcessorSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList`. Backwards incompatible change
 * (Peppol) Extended the SPI method `IPhase4PeppolIncomingSBDHandlerSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList` and made it non-default. Backwards incompatible change
