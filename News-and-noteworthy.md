@@ -6,6 +6,10 @@ v4.3.2 - work in progress
     * `c3CertSubjectC` for the country code of the AP Certificate Subject determined from the SMP lookup
     * `lookupError` to summarize error details specific on SMP lookup
     * `lookupException` to summarize exception on SMP lookup - only occurs in combination with the `lookupError`
+    * `lookupDurationMillis` to contain the duration of the SMP lookup in milliseconds
+    * `sendingError` to summarize error details specific to AS4 sending
+    * `sendingException` to summarize exception on AS4 sending - only occurs in combination with the `lookupError`
+    * `sendingDurationMillis` to contain the duration of the AS4 sending in milliseconds
 
 v4.3.1 - 2026-03-03
 * The log lines on incoming messages about the signing and decrypting certificate now also includes the certificate issuer
