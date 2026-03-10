@@ -10,7 +10,7 @@ v4.3.2 - 2026-03-10
     * `lookupDurationMillis` to contain the duration of the SMP lookup in milliseconds
     * `sendingError` to summarize error details specific to AS4 sending
     * `sendingDurationMillis` to contain the duration of the AS4 sending in milliseconds
-* (Peppol) The incoming message processor now correctly uses the configured receiption IdentifierFactory from `Phase4PeppolDefaultReceiverConfiguration`
+* (Peppol) The incoming message processor now correctly uses the configured receiption `IIdentifierFactory` from `Phase4PeppolDefaultReceiverConfiguration`
 
 v4.3.1 - 2026-03-03
 * The log lines on incoming messages about the signing and decrypting certificate now also includes the certificate issuer
