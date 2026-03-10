@@ -1,15 +1,16 @@
 ## Releases
 
-v4.3.2 - work in progress
-* Extended the `Phase4PeppolSendingReport` with fields:
+v4.3.2 - 2026-03-10
+* Updated to ph-commons 12.1.4 improves certificate revocation check caching (independent of check date time)
+* (Peppol) Extended the `Phase4PeppolSendingReport` with fields:
     * `c3SmpUrl` for the SMP URL as resolved from the DNS
     * `c3CertSubjectC` for the country code of the AP Certificate Subject determined from the SMP lookup
     * `lookupError` to summarize error details specific on SMP lookup
     * `lookupException` to summarize exception on SMP lookup - only occurs in combination with the `lookupError`
     * `lookupDurationMillis` to contain the duration of the SMP lookup in milliseconds
     * `sendingError` to summarize error details specific to AS4 sending
-    * `sendingException` to summarize exception on AS4 sending - only occurs in combination with the `lookupError`
     * `sendingDurationMillis` to contain the duration of the AS4 sending in milliseconds
+* (Peppol) The incoming message processor now correctly uses the configured receiption IdentifierFactory from `Phase4PeppolDefaultReceiverConfiguration`
 
 v4.3.1 - 2026-03-03
 * The log lines on incoming messages about the signing and decrypting certificate now also includes the certificate issuer
