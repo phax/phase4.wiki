@@ -1,5 +1,21 @@
 ## Releases
 
+v4.4.0 - work in progress
+* Added support for the **eDelivery AS4 2.0** specification (published December 2024 by the EC)
+  * See [[Profile eDelivery2]] for further details
+* New submodule `phase4-profile-edelivery2` with four profile variants:
+  * `edelivery2-eddsa` and `edelivery2-eddsa-two-corner` for the Common Usage Profile (EdDSA/X25519)
+  * `edelivery2-ecdsa` and `edelivery2-ecdsa-two-corner` for the Alternative Elliptic Curve Profile (ECDSA/ECDH-ES)
+* New submodule `phase4-edelivery2-client` with `Phase4EDelivery2Sender` providing preconfigured builders for both profile variants
+* New enum `ECryptoKeyAgreementMethod` for key agreement methods (ECDH-ES, X25519, X448)
+* New enum `ECryptoKeyDerivationMethod` for key derivation functions (ConcatKDF, HKDF)
+* New enum `ECryptoKeyWrapAlgorithm` for key wrap algorithms (AES-128/192/256, TripleDES)
+* Extended `AS4CryptParams` with key agreement, key derivation, and key wrap fields
+  * Added convenience methods `setEDelivery2KeyAgreementX25519()` and `setEDelivery2KeyAgreementECDHES()`
+* Extended `AS4Encryptor` to support key agreement-based encryption (X25519/ECDH-ES + HKDF + AES KeyWrap) as an alternative to RSA-OAEP key transport
+* Successfully tested against the EC eDelivery2 AS4 Security Validator
+* Removed OSGi bundle support from all submodules - packaging changed from `bundle` to `jar`. The `Automatic-Module-Name` manifest entry is preserved for JPMS compatibility.
+
 v4.3.2 - 2026-03-10
 * Updated to ph-commons 12.1.4 improves certificate revocation check caching (independent of check date time)
 * (Peppol) Extended the `Phase4PeppolSendingReport` with fields:

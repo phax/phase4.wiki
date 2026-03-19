@@ -11,6 +11,8 @@ Currently the following profiles are provided out of the box, in alphabetic orde
   * See [[Profile CEF]] for further details
 * DBNAlliance in submodule `phase4-profile-dbnalliance` (since v2.7.0)
   * See [[Profile DBNAlliance]] for further details
+* eDelivery AS4 2.0 in submodule `phase4-profile-edelivery2` (since v4.4.0)
+  * See [[Profile eDelivery2]] for further details
 * ENTSOG in submodule `phase4-profile-entsog` (since v0.14.0)
   * See [[Profile ENTSOG]] for further details
 * HR eDelivery in submodule `phase4-profile-hredelivery` (since v4.0.2)

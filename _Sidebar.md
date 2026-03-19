@@ -11,6 +11,7 @@
   * [[Profile BPC]]
   * [[Profile CEF]]
   * [[Profile DBNAlliance]]
+  * [[Profile eDelivery2]]
   * [[Profile EESPA]]
   * [[Profile ENTSOG]]
   * [[Profile EUCTP]]
