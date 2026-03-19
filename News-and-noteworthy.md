@@ -1,6 +1,6 @@
 ## Releases
 
-v4.4.0 - work in progress
+v4.4.0 - 2026-03-19
 * Added support for the **eDelivery AS4 2.0** specification (published December 2024 by the EC)
   * See [[Profile eDelivery2]] for further details
 * New submodule `phase4-profile-edelivery2` with four profile variants:
