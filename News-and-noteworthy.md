@@ -2,7 +2,7 @@
 
 v4.4.1 - 2026-03-20
 * Updated to peppol-commons 12.4.0
-* (Peppol) This is the first version that prefers the new OpenPeppol SML URLs over the old EC SML ones
+* (Peppol) This is the first version that prefers the new OpenPeppol SML URLs over the old EC SML ones for SMP lookups
 
 v4.4.0 - 2026-03-19
 * Added support for the **eDelivery AS4 2.0** specification (published December 2024 by the EC)
