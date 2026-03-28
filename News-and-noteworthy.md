@@ -1,6 +1,6 @@
 ## Releases
 
-v4.4.2 - work in progress
+v4.4.2 - 2026-03-28
 * (Peppol) Extended `Phase4PeppolReceiverConfiguration` to support dynamic per-participant SMP resolution via `ISMLInfo` + `ISMPURLProvider` as an alternative to a fixed `ISMPExtendedServiceMetadataProvider`
   * New builder methods `smlInfo(ISMLInfo)` and `smpURLProvider(ISMPURLProvider)`
   * New method `getOrCreateSMPClientForRecipient(IParticipantIdentifier)` to dynamically create an SMP client per recipient
