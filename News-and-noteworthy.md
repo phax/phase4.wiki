@@ -1,5 +1,11 @@
 ## Releases
 
+v4.4.2 - work in progress
+* (Peppol) Extended `Phase4PeppolReceiverConfiguration` to support dynamic per-participant SMP resolution via `ISMLInfo` + `ISMPURLProvider` as an alternative to a fixed `ISMPExtendedServiceMetadataProvider`
+  * New builder methods `smlInfo(ISMLInfo)` and `smpURLProvider(ISMPURLProvider)`
+  * New method `getOrCreateSMPClientForRecipient(IParticipantIdentifier)` to dynamically create an SMP client per recipient
+* (Peppol) Extended `Phase4PeppolDefaultReceiverConfiguration` with static `setSMLInfo(ISMLInfo)` and `setSMPURLProvider(ISMPURLProvider)` methods
+
 v4.4.1 - 2026-03-20
 * Updated to peppol-commons 12.4.0
 * (Peppol) This is the first version that prefers the new OpenPeppol SML URLs over the old EC SML ones for SMP lookups
