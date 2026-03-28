@@ -5,6 +5,12 @@ v4.4.2 - work in progress
   * New builder methods `smlInfo(ISMLInfo)` and `smpURLProvider(ISMPURLProvider)`
   * New method `getOrCreateSMPClientForRecipient(IParticipantIdentifier)` to dynamically create an SMP client per recipient
 * (Peppol) Extended `Phase4PeppolDefaultReceiverConfiguration` with static `setSMLInfo(ISMLInfo)` and `setSMPURLProvider(ISMPURLProvider)` methods
+* (ENTSOG) Added support for ENTSOG AS4 v4.0 profile (EdDSA/X25519 and ECDSA/ECDH-ES). See [#296](https://github.com/phax/phase4/issues/296)
+  * New profile IDs `entsog4-eddsa` (primary) and `entsog4-ecdsa` (alternative)
+  * New classes `ENTSOG4PMode` and `ENTSOG4CompatibilityValidator` for v4.0 specific PMode creation and validation
+  * New sender builders `Phase4ENTSOGSender.builderEdDSA()` and `Phase4ENTSOGSender.builderECDSA()` for v4.0
+  * Updated `Phase4ENTSOGHttpClientSettings` to prefer TLS 1.3 with fallback to TLS 1.2
+  * The existing `entsog` profile ID and `Phase4ENTSOGSender.builder()` remain available for v3.6 backward compatibility
 
 v4.4.1 - 2026-03-20
 * Updated to peppol-commons 12.4.0
