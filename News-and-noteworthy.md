@@ -1,5 +1,8 @@
 ## Releases
 
+v4.4.3 - work in progress
+* Extended `AS4IncomingHelper.getIncomingMetadataAsJson` to include all fields from `IAS4IncomingMessageMetadata`: `RemoteTlsCerts`, `RequestMessageID` and `ResponseHttpStatusCode`
+
 v4.4.2 - 2026-03-28
 * (Peppol) Extended `Phase4PeppolReceiverConfiguration` to support dynamic per-participant SMP resolution via `ISMLInfo` + `ISMPURLProvider` as an alternative to a fixed `ISMPExtendedServiceMetadataProvider`
   * New builder methods `smlInfo(ISMLInfo)` and `smpURLProvider(ISMPURLProvider)`
