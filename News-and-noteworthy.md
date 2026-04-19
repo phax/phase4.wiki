@@ -1,6 +1,7 @@
 ## Releases
 
-v4.4.3 - work in progress
+v4.4.3 - 2026-04-19
+* Updated to BouncyCastle 1.84 (fixing CVE-2026-5588, CVE-2025-14813 and CVE-2026-5598)
 * Extended `AS4IncomingHelper.getIncomingMetadataAsJson` to include all fields from `IAS4IncomingMessageMetadata`: `RemoteTlsCerts`, `RequestMessageID` and `ResponseHttpStatusCode`
 
 v4.4.2 - 2026-03-28
