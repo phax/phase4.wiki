@@ -1,5 +1,9 @@
 ## Releases
 
+v4.4.4 - work in progress
+* Made 4-argument `AS4DuplicateItem` constructor public
+* Added new EBMS error code `EBMS:4001` which is phase4 specific and refers to receiving a duplicate AS4 message
+
 v4.4.3 - 2026-04-19
 * Updated to BouncyCastle 1.84 (fixing CVE-2026-5588, CVE-2025-14813 and CVE-2026-5598)
 * Extended `AS4IncomingHelper.getIncomingMetadataAsJson` to include all fields from `IAS4IncomingMessageMetadata`: `RemoteTlsCerts`, `RequestMessageID` and `ResponseHttpStatusCode`
