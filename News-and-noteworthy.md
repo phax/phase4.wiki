@@ -6,6 +6,7 @@ v4.4.4 - work in progress
 * (Peppol) The CRL downloader for Peppol is now limited to downloading CRLs from `http://crl.one.nl.digicert.com/` and below
 * (Peppol) Support for G2 certificates was removed - both from the trusted CAs in the code as well as from the predefined truststores
 * (Peppol) Added new class `Phase4PeppolCRLHttpClientSettings` for the default CRL settings - has shorter timeouts than the default ones
+* (Peppol) SMP signing certificates are now checked for revocation by default
 
 v4.4.3 - 2026-04-19
 * Updated to BouncyCastle 1.84 (fixing CVE-2026-5588, CVE-2025-14813 and CVE-2026-5598)
