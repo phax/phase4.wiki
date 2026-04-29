@@ -3,6 +3,9 @@
 v4.4.4 - work in progress
 * Made 4-argument `AS4DuplicateItem` constructor public
 * Added new EBMS error code `EBMS:4001` which is phase4 specific and refers to receiving a duplicate AS4 message
+* (Peppol) The CRL downloader for Peppol is now limited to downloading CRLs from `http://crl.one.nl.digicert.com/` and below
+* (Peppol) Support for G2 certificates was removed - both from the trusted CAs in the code as well as from the predefined truststores
+* (Peppol) Added new class `Phase4PeppolCRLHttpClientSettings` for the default CRL settings - has shorter timeouts than the default ones
 
 v4.4.3 - 2026-04-19
 * Updated to BouncyCastle 1.84 (fixing CVE-2026-5588, CVE-2025-14813 and CVE-2026-5598)
