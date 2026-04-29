@@ -7,6 +7,13 @@ v4.4.4 - work in progress
 * (Peppol) Support for G2 certificates was removed - both from the trusted CAs in the code as well as from the predefined truststores
 * (Peppol) Added new class `Phase4PeppolCRLHttpClientSettings` for the default CRL settings - has shorter timeouts than the default ones
 * (Peppol) SMP signing certificates are now checked for revocation by default
+* (Peppol) Extended `Phase4PeppolReceiverConfiguration` and `Phase4PeppolDefaultReceiverConfiguration` with new options to control the revocation check of SMP response certificates
+  * New builder methods `smpRevocationCheckMode(ERevocationCheckMode)` and `smpUnknownRevocationStatusReject(boolean)`
+  * Matching static getters/setters on `Phase4PeppolDefaultReceiverConfiguration`
+  * Both values are applied to SMP clients created internally via `getOrCreateSMPClientForRecipient(IParticipantIdentifier)`. Pre-built SMP clients passed via `serviceMetadataProvider(...)` must be configured by the caller.
+* (Peppol) Extended `Phase4PeppolSender` builder with new options to control the revocation check of the receiver AP certificate on a per-send basis
+  * New builder methods `apRevocationCheckMode(ERevocationCheckMode)` and `apCacheRevocationCheckResult(ETriState)`
+  * Defaults preserve the previous behaviour (use the JVM-wide defaults from `CertificateRevocationCheckerDefaults`)
 
 v4.4.3 - 2026-04-19
 * Updated to BouncyCastle 1.84 (fixing CVE-2026-5588, CVE-2025-14813 and CVE-2026-5598)
