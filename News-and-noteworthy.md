@@ -1,6 +1,8 @@
 ## Releases
 
 v4.4.4 - work in progress
+* Updated to ph-commons 12.2.4
+* Updated to peppol-commons 12.4.4
 * Made 4-argument `AS4DuplicateItem` constructor public
 * Added new EBMS error code `EBMS:4001` which is phase4 specific and refers to receiving a duplicate AS4 message
 * (Peppol) The CRL downloader for Peppol is now limited to downloading CRLs from `http://crl.one.nl.digicert.com/` and below
@@ -8,12 +10,17 @@ v4.4.4 - work in progress
 * (Peppol) Added new class `Phase4PeppolCRLHttpClientSettings` for the default CRL settings - has shorter timeouts than the default ones
 * (Peppol) SMP signing certificates are now checked for revocation by default
 * (Peppol) Extended `Phase4PeppolReceiverConfiguration` and `Phase4PeppolDefaultReceiverConfiguration` with new options to control the revocation check of SMP response certificates
-  * New builder methods `smpRevocationCheckMode(ERevocationCheckMode)` and `smpUnknownRevocationStatusReject(boolean)`
+  * New builder methods `smpRevocationCheckMode(ERevocationCheckMode)` and `smpRevocationSoftFail(boolean)`
   * Matching static getters/setters on `Phase4PeppolDefaultReceiverConfiguration`
   * Both values are applied to SMP clients created internally via `getOrCreateSMPClientForRecipient(IParticipantIdentifier)`. Pre-built SMP clients passed via `serviceMetadataProvider(...)` must be configured by the caller.
 * (Peppol) Extended `Phase4PeppolSender` builder with new options to control the revocation check of the receiver AP certificate on a per-send basis
   * New builder methods `apRevocationCheckMode(ERevocationCheckMode)` and `apCacheRevocationCheckResult(ETriState)`
   * Defaults preserve the previous behaviour (use the JVM-wide defaults from `CertificateRevocationCheckerDefaults`)
+* (Peppol) Added a revocation soft-fail toggle for the AP certificate check, surfacing the new `ECertificateCheckResult.REVOCATION_STATUS_UNKNOWN` value from ph-commons 12.2.4
+  * `Phase4PeppolSender` builder method `apRevocationSoftFail(boolean)` for the outbound receiver AP certificate check
+  * `Phase4PeppolReceiverConfiguration` builder method `apRevocationSoftFail(boolean)` and `Phase4PeppolDefaultReceiverConfiguration.setAPRevocationSoftFail(boolean)` for the inbound signing certificate check
+  * When enabled, only `REVOCATION_STATUS_UNKNOWN` (e.g. unreachable CRL with no working OCSP fallback) is logged at WARN and accepted; all other invalid states still hard-fail
+  * Default is `false` (strict) to preserve the previous behaviour
 
 v4.4.3 - 2026-04-19
 * Updated to BouncyCastle 1.84 (fixing CVE-2026-5588, CVE-2025-14813 and CVE-2026-5598)
