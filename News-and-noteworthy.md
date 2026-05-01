@@ -1,8 +1,13 @@
 ## Releases
 
-v4.4.4 - work in progress
-* Updated to ph-commons 12.2.4
-* Updated to peppol-commons 12.4.4
+v4.5.0 - work in progress
+* Updated to ph-commons 12.2.5
+* Updated to ph-web 11.4.0
+* Updated to peppol-commons 12.5.0
+* `AS4Configuration` configuration item `phase4.incoming.duplicatedisposal.minutes` is now also supported as `phase4.incoming.duplicatedisposal` using the new unit-less duration format introduced in ph-commons 12.2.5 (e.g. `10m` or `1h 30m`). The legacy `.minutes` key keeps working but logs a deprecation warning.
+  * New method `AS4Configuration.getIncomingDuplicateDisposal()` returning a `Duration`
+  * Existing method `AS4Configuration.getIncomingDuplicateDisposalMinutes()` is deprecated and now delegates to the Duration-based getter
+* HTTP client timeout, retry interval and other duration-style configuration values consumed via `HttpClientSettingsConfig` (from ph-web 11.4.0) now accept the new unit-less form (`http.timeout.connect=5s`, `http.timeout.response=2m`, `http.retry.interval=10s`, ...). The legacy `.millis`/`.seconds`/`.minutes`/`.hours` per-unit-suffix keys keep working but log a deprecation warning.
 * Made 4-argument `AS4DuplicateItem` constructor public
 * Added new EBMS error code `EBMS:4001` which is phase4 specific and refers to receiving a duplicate AS4 message
 * (Peppol) The CRL downloader for Peppol is now limited to downloading CRLs from `http://crl.one.nl.digicert.com/` and below
