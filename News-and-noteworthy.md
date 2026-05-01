@@ -1,6 +1,6 @@
 ## Releases
 
-v4.5.0 - work in progress
+v4.5.0 - 2026-05-01
 * Updated to ph-commons 12.2.5
 * Updated to ph-web 11.4.0
 * Updated to peppol-commons 12.5.0
@@ -26,6 +26,7 @@ v4.5.0 - work in progress
   * `Phase4PeppolReceiverConfiguration` builder method `apRevocationSoftFail(boolean)` and `Phase4PeppolDefaultReceiverConfiguration.setAPRevocationSoftFail(boolean)` for the inbound signing certificate check
   * When enabled, only `REVOCATION_STATUS_UNKNOWN` (e.g. unreachable CRL with no working OCSP fallback) is logged at WARN and accepted; all other invalid states still hard-fail
   * Default is `false` (strict) to preserve the previous behaviour
+* (Peppol) AP and SMP connections can now be done with TLS 1.3 and TLS 1.2 by default
 
 v4.4.3 - 2026-04-19
 * Updated to BouncyCastle 1.84 (fixing CVE-2026-5588, CVE-2025-14813 and CVE-2026-5598)
