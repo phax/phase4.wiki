@@ -5,7 +5,14 @@ This page contains everything necessary related to migrating phase4 versions
 
 * The usage of the configuration file `phase4.properties` and `private-phase4.properties` was removed. Use `application.properties` or `private-application.properties`, environment variables or system properties instead.
 
-## Upgrade from 4.3.x to 4.4.x  (current)
+## Upgrade from 4.4.x to 4.5.x (current)
+
+* Peppol SMP certificate revocation checks are enabled by default
+* Peppol SMP TLS certificate revocation checks are enabled by default
+* Peppol AP TLS certificate revocation checks are enabled by default
+
+
+## Upgrade from 4.3.x to 4.4.x
 
 * OSGi bundle support has been removed. All submodule artifacts are now packaged as plain JAR files instead of OSGi bundles. If you relied on OSGi metadata (Import-Package, Export-Package, Require-Capability, etc.), you will need to handle this in your OSGi container configuration. The `Automatic-Module-Name` manifest entry is still present for Java Platform Module System (JPMS) compatibility.
 
