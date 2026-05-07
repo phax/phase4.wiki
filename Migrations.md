@@ -10,6 +10,7 @@ This page contains everything necessary related to migrating phase4 versions
 * Peppol SMP certificate revocation checks are enabled by default
 * Peppol SMP TLS certificate revocation checks are enabled by default
 * Peppol AP TLS certificate revocation checks are enabled by default
+* Peppol TLS connections now rely on the default Java runtime truststore instead of trusting all server certificates.
 
 
 ## Upgrade from 4.3.x to 4.4.x
