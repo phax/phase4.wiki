@@ -1,5 +1,15 @@
 ## Releases
 
+v4.5.1 - work in progress
+* The remote TLS server certificate chain of an outbound HTTPS request is now captured and propagated to the response `IAS4IncomingMessageMetadata`, so consumers can validate the response signal against the TLS peer (e.g. the BDEW use case of validating the AS4 NRR signature against the TLS server certificate). See [#368](https://github.com/phax/phase4/issues/368) - thx @koes-soptim
+  * `IAS4IncomingMessageMetadata` was extended to distinguish remote TLS *client* certs (presented by an inbound peer) from remote TLS *peer* certs (presented by an outbound server)
+    * New methods `remoteTlsClientCerts()` / `hasRemoteTlsClientCerts()` and `remoteTlsPeerCerts()` / `hasRemoteTlsPeerCerts()`
+    * Existing `remoteTlsCerts()` / `hasRemoteTlsCerts()` and `setRemoteTlsCerts(X509Certificate[])` are deprecated for removal and now delegate to the `*ClientCerts` variants (no behavioural change)
+    * New setter `setRemoteTlsPeerCerts(ICommonsList<X509Certificate>)` on `AS4IncomingMessageMetadata`
+  * `BasicHttpPoster` and `IHttpPoster` got new overloads of `sendGenericMessage(...)` and `sendGenericMessageWithRetries(...)` that take an optional `Consumer<? super ICommonsList<X509Certificate>>` to surface the captured peer certificates. The previous overloads are deprecated for removal but keep working
+  * `AS4ClientSentMessage` got a new constructor parameter `aRemoteTlsPeerCerts` and a getter `getRemoteTlsPeerCerts()`. The previous 4-argument constructor is deprecated for removal
+  * `AS4BidirectionalClientHelper` automatically propagates the captured peer certificates onto the response metadata in all three `sendAS4...AndReceive...` methods
+
 v4.5.0 - 2026-05-01
 * Updated to ph-commons 12.2.5
 * Updated to ph-web 11.4.0
