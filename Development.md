@@ -66,7 +66,30 @@ If you are importing this into your IDE and you get build errors, it maybe neces
   Afterwards the folder `target/generated-sources/xjc` must be added to the source build path.
   When building only on the commandline, this is done automatically.
 
-  
+
+## Contributor guidelines
+
+### Behaviour changes to connectivity defaults
+
+Defaults that influence whether a previously-working deployment can still connect to a remote endpoint (TLS truststore, revocation check mode, redirect policy, default timeouts, hostname verification, etc.) are particularly easy to break silently. When a change tightens or alters such a default, follow the soft-deprecation procedure:
+
+1. **Land the new behaviour behind a flag** for one minor version, with the old behaviour still the default.
+2. **Log a warning** on the old code path that names the new flag and the version in which the default will flip.
+3. **Flip the default** in the next minor version. Document the change in the release notes and in `Migrations.md`.
+
+If a hard break is unavoidable, treat it as a major version change and document it loudly.
+
+### Release notes convention for `HttpClientSettings` changes
+
+Any commit that touches the default values of `HttpClientSettings`, `Phase4PeppolHttpClientSettings`, `Phase4BDEWHttpClientSettings`, or any other profile-specific `HttpClientSettings` subclass MUST add a **Behaviour change** bullet in the release notes for that version, even if the underlying change looks small. The 4.5.0 changelog showed why: a one-line removal of `TrustManagerTrustAll` inside the Peppol settings constructor was indistinguishable from the surrounding TLS 1.3 work in the release notes, and users only discovered the change at deployment time.
+
+The bullet should call out:
+
+* the class and the field/method affected,
+* the old default and the new default,
+* the recommended migration path (e.g. *"call `setSSLContextTrustAll()` to restore the previous behaviour"*).
+
+
 ## Dependencies
 
 The following tables show the runtime dependencies of the different submodules.

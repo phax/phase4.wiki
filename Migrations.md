@@ -10,7 +10,11 @@ This page contains everything necessary related to migrating phase4 versions
 * Peppol SMP certificate revocation checks are enabled by default
 * Peppol SMP TLS certificate revocation checks are enabled by default
 * Peppol AP TLS certificate revocation checks are enabled by default
-* Peppol TLS connections now rely on the default Java runtime truststore instead of trusting all server certificates.
+* **Peppol TLS connections now rely on the default Java runtime truststore instead of trusting all server certificates.** Three explicit truststore options are available on `Phase4PeppolHttpClientSettings`:
+    * Leave the default - JVM `cacerts` is used and the configured revocation check mode is applied.
+    * Call `setSSLContextTrustAll()` (inherited from `HttpClientSettings`) to restore the pre-4.5.0 "trust all server certificates" behaviour. **Test environments only.**
+    * Call `setSSLContextPeppolMozillaNSS()` (since 4.5.1) to use the Mozilla NSS root certificate trust store shipped with `peppol-commons` - the strictest production option.
+* TLS handshake / PKIX failures during message sending are now wrapped with a hint pointing at this page and at the helpers above (since 4.5.1).
 
 
 ## Upgrade from 4.3.x to 4.4.x

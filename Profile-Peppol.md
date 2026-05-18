@@ -45,6 +45,30 @@ Peppol has a very limited use of AS4. Some highlights are:
     </dependency>
 ```
 
+## HTTP client defaults (`Phase4PeppolHttpClientSettings`)
+
+The class `Phase4PeppolHttpClientSettings` (in `phase4-profile-peppol`) is the recommended starting point for outgoing AS4 and SMP HTTP traffic. Its defaults as of the latest version are:
+
+| Setting | Default | Notes |
+| --- | --- | --- |
+| TLS protocol versions | TLS 1.3 + TLS 1.2 | Configurable via `setTLSConfigurationMode(...)` |
+| TLS truststore | JVM default (`cacerts`) | **Changed in 4.5.0** - previously trusted all server certificates |
+| TLS revocation check mode | `CertificateRevocationCheckerDefaults.getRevocationCheckMode()` | Only applied when no custom SSLContext is set |
+| Connection request timeout | 1 second | `DEFAULT_PEPPOL_CONNECTION_REQUEST_TIMEOUT` |
+| Connect timeout | 5 seconds | `DEFAULT_PEPPOL_CONNECT_TIMEOUT` |
+| Response timeout | 2 minutes | `DEFAULT_PEPPOL_RESPONSE_TIMEOUT` - matches the current Peppol SLA |
+| User-Agent | `phase4/<version> <library URL>` | Set automatically |
+
+### Truststore options
+
+Three explicit choices are available for the TLS truststore:
+
+* **Default (JVM `cacerts`)** - no custom `SSLContext` is set; the configured revocation check mode is applied. This is what you get out of the box since 4.5.0.
+* **`setSSLContextTrustAll()`** (inherited from `HttpClientSettings`) - trust all server certificates. This restores the pre-4.5.0 default behaviour and is **only** suitable for local development and integration tests against self-signed Peppol APs.
+* **`setSSLContextPeppolMozillaNSS()`** (since 4.5.1) - use the Mozilla NSS root certificate trust store shipped with `peppol-commons`. This is the strictest production option and matches the trust store used by Mozilla products. Note: when a custom `SSLContext` is provided, the configured revocation check mode is not applied; build a PKIX-aware `SSLContext` and call `setSSLContext(...)` if revocation checking is required in combination with the Mozilla NSS root truststore.
+
+See the [[Migrations]] page for the history of these defaults.
+
 ## Subproject phase4-peppol-client
 
 This subproject is your entry point for **sending** messages into the Peppol eDelivery network.

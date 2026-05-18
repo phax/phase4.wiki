@@ -1,6 +1,11 @@
 ## Releases
 
 v4.5.1 - work in progress
+* (Peppol) Improved backwards compatibility around the 4.5.0 AP TLS truststore default change. See [#372](https://github.com/phax/phase4/issues/372) - thx @Loulouw
+  * `Phase4PeppolHttpClientSettings` got a new method `setSSLContextPeppolMozillaNSS()` that installs an `SSLContext` using the Mozilla NSS root certificate trust store from `peppol-commons` (`MozillaNSSTrustStore.TRUSTSTORE`) - the strictest production option for Peppol TLS, matching the trust store used by Mozilla products
+  * The pre-4.5.0 "trust everything" behaviour can still be restored explicitly via the inherited `HttpClientSettings.setSSLContextTrustAll()` - the class-level Javadoc and a one-shot INFO log on construction now point users at both options
+  * TLS handshake and PKIX certification path failures during message sending are now detected in `AbstractAS4UserMessageBuilderMIMEPayload` and wrapped in a `Phase4Exception` whose message points at the Migrations wiki page and the helper methods, instead of the previous generic `"Wrapped Phase4Exception"`
+  * Wiki: `Profile-Peppol.md` gained a defaults-at-a-glance table for `Phase4PeppolHttpClientSettings`; `Development.md` gained contributor guidelines for soft-deprecating connectivity-default changes and a release-notes convention for `HttpClientSettings` changes; `Migrations.md` now lists the three explicit truststore options for the 4.4.x &rarr; 4.5.x upgrade
 * The remote TLS server certificate chain of an outbound HTTPS request is now captured and propagated to the response `IAS4IncomingMessageMetadata`, so consumers can validate the response signal against the TLS peer (e.g. the BDEW use case of validating the AS4 NRR signature against the TLS server certificate). See [#368](https://github.com/phax/phase4/issues/368) - thx @koes-soptim
   * `IAS4IncomingMessageMetadata` was extended to distinguish remote TLS *client* certs (presented by an inbound peer) from remote TLS *peer* certs (presented by an outbound server)
     * New methods `remoteTlsClientCerts()` / `hasRemoteTlsClientCerts()` and `remoteTlsPeerCerts()` / `hasRemoteTlsPeerCerts()`
