@@ -1,6 +1,6 @@
 ## Releases
 
-v4.5.1 - work in progress
+v4.5.1 - 2026-05-22
 * (Peppol) Improved backwards compatibility around the 4.5.0 AP TLS truststore default change. See [#372](https://github.com/phax/phase4/issues/372) - thx @Loulouw
   * `Phase4PeppolHttpClientSettings` got a new method `setSSLContextPeppolMozillaNSS()` that installs an `SSLContext` using the Mozilla NSS root certificate trust store from `peppol-commons` (`MozillaNSSTrustStore.TRUSTSTORE`) - the strictest production option for Peppol TLS, matching the trust store used by Mozilla products
   * The pre-4.5.0 "trust everything" behaviour can still be restored explicitly via the inherited `HttpClientSettings.setSSLContextTrustAll()` - the class-level Javadoc and a one-shot INFO log on construction now point users at both options
@@ -14,6 +14,7 @@ v4.5.1 - work in progress
   * `BasicHttpPoster` and `IHttpPoster` got new overloads of `sendGenericMessage(...)` and `sendGenericMessageWithRetries(...)` that take an optional `Consumer<? super ICommonsList<X509Certificate>>` to surface the captured peer certificates. The previous overloads are deprecated for removal but keep working
   * `AS4ClientSentMessage` got a new constructor parameter `aRemoteTlsPeerCerts` and a getter `getRemoteTlsPeerCerts()`. The previous 4-argument constructor is deprecated for removal
   * `AS4BidirectionalClientHelper` automatically propagates the captured peer certificates onto the response metadata in all three `sendAS4...AndReceive...` methods
+* The usage of proxy configuration parameters, no longer needs the `http.proxy.enabled=true` configuration property to be present. This was an unfortunate regression in v4.5.0. See [#373](https://github.com/phax/phase4/issues/373) - thx @canardoFR
 
 v4.5.0 - 2026-05-01
 * Updated to ph-commons 12.2.5

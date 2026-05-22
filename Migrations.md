@@ -15,7 +15,7 @@ This page contains everything necessary related to migrating phase4 versions
     * Call `setSSLContextTrustAll()` (inherited from `HttpClientSettings`) to restore the pre-4.5.0 "trust all server certificates" behaviour. **Test environments only.**
     * Call `setSSLContextPeppolMozillaNSS()` (since 4.5.1) to use the Mozilla NSS root certificate trust store shipped with `peppol-commons` - the strictest production option.
 * TLS handshake / PKIX failures during message sending are now wrapped with a hint pointing at this page and at the helpers above (since 4.5.1).
-
+* An unfortunate regression requires the `http.proxy.enabled=true` configuration property to be enabled. This was relevant in v4.5.0 and fixed in v4.5.1.
 
 ## Upgrade from 4.3.x to 4.4.x
 
