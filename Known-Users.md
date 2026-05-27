@@ -14,6 +14,7 @@ Some known users of phase4 are (in alphabetical order):
 * EaglesSoft (BE) - https://eaglessoft.com/
 * ecosio GmbH (AT) - https://ecosio.com/
 * Effect BV (BE) - https://www.effect.be/
+* e-invoice.be (BE) - https://e-invoice.be/
 * epostbox epb GmbH (DE) - https://www.epostbox.de/
 * Fitek AS (EE) - https://fitek.com/
 * Flick Network (IN) - https://flick.network/
