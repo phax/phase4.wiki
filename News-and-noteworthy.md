@@ -5,6 +5,7 @@ v4.5.2 - work in progress
 * (DBNAlliance) Using the new `DBNAllianceIdentifierFactory` for all senders and receivers by default.
   It ensures that document type and process identifiers are handled case-insensitive.
 * (Peppol) Extended the Peppol sender builder with the method `performSeatIDCheck` to disable the check for Nemhandel. See [#376](https://github.com/phax/phase4/issues/376) - thx @MirzaSaadatBaig-NTTDATA
+* (Peppol) Extended `Phase4PeppolSender.createSBDH` to include MLS_TYPE and MLS_TO parameters. See [#377](https://github.com/phax/phase4/issues/377)
 
 v4.5.1 - 2026-05-22
 * (Peppol) Improved backwards compatibility around the 4.5.0 AP TLS truststore default change. See [#372](https://github.com/phax/phase4/issues/372) - thx @Loulouw
