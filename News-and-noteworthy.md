@@ -1,6 +1,6 @@
 ## Releases
 
-v4.5.2 - work in progress
+v4.5.2 - 2026-07-02
 * Updated to peppol-commons 12.5.1
 * (DBNAlliance) Using the new `DBNAllianceIdentifierFactory` for all senders and receivers by default.
   It ensures that document type and process identifiers are handled case-insensitive.
