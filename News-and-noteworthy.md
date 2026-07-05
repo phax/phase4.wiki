@@ -1,5 +1,8 @@
 ## Releases
 
+v4.5.3 - 2026-07-05
+* Updated to ph-commons 12.3.2 - security improvements and cache multi-threading bug fixes
+
 v4.5.2 - 2026-07-02
 * Updated to peppol-commons 12.5.1
 * (DBNAlliance) Using the new `DBNAllianceIdentifierFactory` for all senders and receivers by default.
