@@ -5,6 +5,17 @@ This page lists some the AS4 key aspects and the sources of that.
 When compression, signature and encryption are required, any attached payload(s) MUST be compressed 
   prior to being signed and/or encrypted. (Source: AS4 1.0 specification, chapter 3.1)
 
+Access Points SHOULD store compressed payload data for the duration of the period during which 
+  access to the source data is needed to handle any non-repudiation disputes.
+  (Source: AS4 1.0 specification, chapter 3.1)
+
+Note: because the digital signature digests are calculated over the compressed data, and e.g. GZIP 
+  compression is not deterministic, the compressed data cannot be re-created from the decompressed 
+  data. Since phase4 v4.5.4 the compressed attachment data is preserved and can be accessed via 
+  `IAS4Attachment.getCompressedSourceStreamProvider()` - on the receiving side from the attachments 
+  provided to the SPI handlers, on the sending side via the callback method 
+  `IAS4ClientBuildMessageCallback.onBuiltAttachments(...)`.
+
 ## Signing
 
 When both signature and encryption are required of the MSH, the message MUST be signed prior to 

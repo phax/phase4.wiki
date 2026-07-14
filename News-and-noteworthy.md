@@ -1,5 +1,12 @@
 ## Releases
 
+v4.5.4 - work in progress
+* The original compressed attachment data is now preserved, so that it can be stored for non-repudiation purposes. This is necessary, because the digital signature digests are calculated over the compressed data, and e.g. GZIP compression is not deterministic, so the compressed data cannot be re-created from the decompressed data. See [#361](https://github.com/phax/phase4/issues/361) - thx @shunkica
+  * New method `IAS4Attachment.getCompressedSourceStreamProvider()` provides the attachment data in the compressed form - for incoming messages the data as received (after eventual decryption), for outgoing messages the data as transmitted (before eventual encryption). It returns `null` for non-compressed attachments.
+  * For incoming messages, the SPI handlers can use it on the received attachments, e.g. to store the compressed data as non-repudiation evidence together with the signed receipt
+  * For outgoing messages, the new callback method `IAS4ClientBuildMessageCallback.onBuiltAttachments(...)` provides access to all attachments (including the compressed data) after compression, but before signing and encryption took place
+  * Incoming compressed attachments of encrypted messages can now be read multiple times (previously they could only be read once)
+
 v4.5.3 - 2026-07-05
 * Updated to ph-commons 12.3.2 - security improvements and cache multi-threading bug fixes
 
