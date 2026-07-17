@@ -10,6 +10,7 @@ Some known users of phase4 are (in alphabetical order):
 * COMPLAVIS GmbH (DE) - https://www.complavis.de/
 * Complyance.io (MY) - https://www.complyance.io/
 * DE4A (EU project) - http://www.de4a.eu/
+* DIG GmbH (AT) - https://www.dig.at/
 * Dokapi (BE) - https://www.dokapi.io/
 * EaglesSoft (BE) - https://eaglessoft.com/
 * ecosio GmbH (AT) - https://ecosio.com/
