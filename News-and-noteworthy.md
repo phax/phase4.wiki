@@ -1,6 +1,8 @@
 ## Releases
 
-v4.5.4 - work in progress
+v4.5.4 - 2026-07-20
+* Updated to BouncyCastle 1.85 fixing myriads of CVEs
+* Binds to phive 12.1.0 and ph-schematron 10.0.0
 * The original compressed attachment data is now preserved, so that it can be stored for non-repudiation purposes. This is necessary, because the digital signature digests are calculated over the compressed data, and e.g. GZIP compression is not deterministic, so the compressed data cannot be re-created from the decompressed data. See [#361](https://github.com/phax/phase4/issues/361) - thx @shunkica
   * New method `IAS4Attachment.getCompressedSourceStreamProvider()` provides the attachment data in the compressed form - for incoming messages the data as received (after eventual decryption), for outgoing messages the data as transmitted (before eventual encryption). It returns `null` for non-compressed attachments.
   * For incoming messages, the SPI handlers can use it on the received attachments, e.g. to store the compressed data as non-repudiation evidence together with the signed receipt
