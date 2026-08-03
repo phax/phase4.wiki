@@ -4,6 +4,10 @@ v4.5.5 - work in progress
 * Non-parseable bodies of non-success HTTP responses (status code &ge; 300) are now logged at `WARN` instead of `ERROR` level, as they typically represent infrastructure error pages (e.g. HTML from a load balancer or reverse proxy) rather than AS4 protocol violations.
   Genuine inbound requests and signed error messages returned with a 2xx status code keep logging at `ERROR`. 
   See [#378](https://github.com/phax/phase4/issues/378) - thx @AnthonyL1996
+* `BasicHttpPoster` can now reuse HTTP connections across requests via an optional shared `HttpClientManager`.
+  The new methods `getSharedHttpClientManager()` / `setSharedHttpClientManager(HttpClientManager)` let the caller supply a manager that is reused for all requests instead of creating and closing a new one per request.
+  The caller owns and must close the shared manager; when it is set, the configured `HttpClientFactory` is ignored.
+  See [#379](https://github.com/phax/phase4/pull/379) - thx @gregjotau
 
 v4.5.4 - 2026-07-20
 * Updated to BouncyCastle 1.85 fixing myriads of CVEs
