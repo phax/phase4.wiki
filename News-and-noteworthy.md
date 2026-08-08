@@ -19,6 +19,15 @@ v4.6.0 - work in progress
   The new methods `getSharedHttpClientManager()` / `setSharedHttpClientManager(HttpClientManager)` let the caller supply a manager that is reused for all requests instead of creating and closing a new one per request.
   The caller owns and must close the shared manager; when it is set, the configured `HttpClientFactory` is ignored.
   See [#379](https://github.com/phax/phase4/pull/379) - thx @gregjotau
+* Plain SOAP Fault responses are now explicitly detected, classified and surfaced on the client side.
+  Per ebMS 3.0 Core, ebMS layer faults should be expressed as `eb:Error` signals, but a peer may still respond with a plain SOAP Fault (1.1 or 1.2) - previously such responses were misreported as "no Signal Message received" or pointlessly retried.
+  * Added the new class `AS4SoapFault` that detects and represents a received SOAP Fault. Detection accepts both the SOAP 1.1 and the SOAP 1.2 namespace, independent of the SOAP version of the conversation, and works independent of the HTTP response status code (non-conforming peers may return faults with HTTP 200)
+  * Added the new enum `EAS4FaultDisposition` (`PERMANENT`/`TRANSIENT`). `AS4SoapFault.getDisposition()` maps the fault codes `Client`/`Sender`, `VersionMismatch` and `MustUnderstand` to `PERMANENT`; `Server`/`Receiver` as well as unknown or absent fault codes map to `TRANSIENT`
+  * Added the new enum `EAS4ResponseType` (`RECEIPT`, `EBMS_ERROR`, `SOAP_FAULT`, `EMPTY`, `UNPARSABLE`). The synchronous response to an outgoing AS4 UserMessage is now classified into this enum and logged accordingly
+  * Added the new callback interface `IAS4SoapFaultConsumer` that can be registered on the user message builders via the new method `AbstractAS4UserMessageBuilder.soapFaultConsumer(...)`. If no consumer is registered, a received SOAP Fault is logged on error level (see the new default implementation `LoggingAS4SoapFaultConsumer`). The raw fault XML is routed through the existing `IAS4IncomingDumper`
+  * Added the new constant `EAS4UserMessageSendResult.SOAP_FAULT_RECEIVED` that is returned by `sendMessageAndCheckForReceipt()` if a SOAP Fault was received as the response
+  * Added the new exception class `AS4SoapFaultException` that is thrown if a received SOAP Fault has a `PERMANENT` disposition and the HTTP retries were stopped
+  * Behavioural change: if `phase4.http.response.accept.allstatuscodes` is disabled, a SOAP Fault with a `PERMANENT` disposition now stops all remaining HTTP retries immediately - previously all configured retries were exhausted
 
 v4.5.4 - 2026-07-20
 * Updated to BouncyCastle 1.85 fixing myriads of CVEs
