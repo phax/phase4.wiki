@@ -27,6 +27,8 @@ v4.6.0 - work in progress
   * Added the new callback interface `IAS4SoapFaultConsumer` that can be registered on the user message builders via the new method `AbstractAS4UserMessageBuilder.soapFaultConsumer(...)`. If no consumer is registered, a received SOAP Fault is logged on error level (see the new default implementation `LoggingAS4SoapFaultConsumer`). The raw fault XML is routed through the existing `IAS4IncomingDumper`
   * Added the new constant `EAS4UserMessageSendResult.SOAP_FAULT_RECEIVED` that is returned by `sendMessageAndCheckForReceipt()` if a SOAP Fault was received as the response
   * Added the new exception class `AS4SoapFaultException` that is thrown if a received SOAP Fault has a `PERMANENT` disposition and the HTTP retries were stopped
+  * Added the new methods `AS4SoapFault.getAsJsonObject()` and `AS4SoapFault.getAsMicroElement(String, String)` for standardized JSON and XML serialization of a received SOAP Fault
+  * Added the new methods `getAS4SoapFault()`, `hasAS4SoapFault()` and `setAS4SoapFault(AS4SoapFault)` to `Phase4PeppolSendingReport`, `Phase4DBNAllianceSendingReport` and `Phase4HREdeliverySendingReport` - a received SOAP Fault is now part of the JSON and XML sending report serialization (element `as4SoapFault` resp. `AS4SoapFault`)
   * Behavioural change: if `phase4.http.response.accept.allstatuscodes` is disabled, a SOAP Fault with a `PERMANENT` disposition now stops all remaining HTTP retries immediately - previously all configured retries were exhausted
 
 v4.5.4 - 2026-07-20
