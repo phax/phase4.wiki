@@ -12,6 +12,8 @@ v4.6.0 - work in progress
   * Added the new overload `WSS4JAttachment.createIncomingFileAttachment(AS4IncomingMimePart, AS4ResourceHelper)` that spills the streamed content to a temporary file if it exceeds the in-memory threshold
   * Deprecated `WSS4JAttachment.createIncomingFileAttachment(MimeBodyPart, AS4ResourceHelper)` as it requires the fully loaded MIME part. Marked as `forRemoval = true, since = "4.6.0"`
   * Added the new constant `WSS4JAttachment.MAX_IN_MEMORY_BYTES` that exposes the existing 64 KB in-memory threshold for incoming attachments
+  * Attachments kept in memory now retain only an array of the exact content size instead of the full 64 KB read buffer
+  * Malformed MIME parts (header section exceeding the configured maximum size, unknown `Content-Transfer-Encoding`) are now rejected with HTTP status code 400 (Bad Request, not retryable) instead of HTTP 500
 * Non-parseable bodies of non-success HTTP responses (status code &ge; 300) are now logged at `WARN` instead of `ERROR` level, as they typically represent infrastructure error pages (e.g. HTML from a load balancer or reverse proxy) rather than AS4 protocol violations.
   Genuine inbound requests and signed error messages returned with a 2xx status code keep logging at `ERROR`. 
   See [#378](https://github.com/phax/phase4/issues/378) - thx @AnthonyL1996
