@@ -5,7 +5,7 @@ This page contains everything necessary related to migrating phase4 versions
 
 * The usage of the configuration file `phase4.properties` and `private-phase4.properties` was removed. Use `application.properties` or `private-application.properties`, environment variables or system properties instead.
 
-## Upgrade from 4.5.x to 4.6.x (work in progress)
+## Upgrade from 4.5.x to 4.6.x (current)
 
 * The method `IAS4IncomingAttachmentFactory.createAttachment` now takes an `AS4IncomingMimePart` instead of a `jakarta.mail.internet.MimeBodyPart` parameter - custom implementations of this interface must be adapted.
   `AS4IncomingMimePart` only parses the header section of a MIME part eagerly, whereas the content stays on the stream and can be consumed exactly once.
@@ -38,7 +38,7 @@ This page contains everything necessary related to migrating phase4 versions
   This is opt-in, but if it is used, the caller owns the manager and must close it, and the configured `HttpClientFactory` is ignored.
   See [#379](https://github.com/phax/phase4/pull/379)
 
-## Upgrade from 4.4.x to 4.5.x (current)
+## Upgrade from 4.4.x to 4.5.x
 
 * Peppol SMP certificate revocation checks are enabled by default
 * Peppol SMP TLS certificate revocation checks are enabled by default
