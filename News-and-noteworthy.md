@@ -6,10 +6,7 @@ v4.6.0 - 2026-08-12
   Previously an SMP outage was indistinguishable from an HTTP 404 answer, so a temporary infrastructure problem looked like "the receiver does not support this document type".
   `SMPClientSMPUnavailableException` derives from the deprecated `SMPClientParticipantNotFoundException`, so existing `catch` blocks keep working.
   Additionally `CachingSMPClientReadOnly` now uses the new shareable `SMPClientCache`, so its methods `setCacheTTL` / `getCacheTTL` and the constant `DEFAULT_CACHE_TTL` were removed
-* Updated to ph-commons 12.3.5 - it fixes the writing of namespaced attributes and of elements without a namespace, so that `XMLWriter` can now be used to serialize signed AS4/SOAP documents (with `setUseExistingNamespaceDeclarations (true)` enabled) instead of the JAXP identity transformer
 * Updated to ph-web 11.4.3 - incoming requests are now wrapped in a `SafeHttpServletRequest`, which avoids "The request object has been recycled" errors, e.g. from the long running request monitor
-* Updated to ph-oton 10.3.1 (containing Jetty 12.1.10) and ph-masterdata 8.2.0
-* Updated to phive-rules 4.5.3
 * Updated to commons-codec 1.22.1
 * The dependency to `phive-rules-en16931` is now explicitly declared in `phase4-peppol-client`, because `Phase4PeppolValidation` requires it but it was only present transitively. See [#388](https://github.com/phax/phase4/pull/388) - thx @gregjotau
 * The unused transitive dependency `ph-tenancy-accarea` - a new submodule of ph-masterdata 8.2.0 - is now excluded from `ph-oton-security` in `phase4-lib`. See [#390](https://github.com/phax/phase4/issues/390)
