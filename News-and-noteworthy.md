@@ -1,6 +1,27 @@
 ## Releases
 
 v4.6.0 - work in progress
+* The signature of an incoming message is now checked for its actual coverage.
+  So far it was sufficient that *any* element was correctly signed for a message to count as "signed" - it was never checked that the signature really covers the relevant message parts. This is the base of XML signature wrapping attacks.
+  Now the ebMS `Messaging` header element, the SOAP `Body` element and all attachments must be covered by the signature, otherwise the message is rejected with `EBMS:0103` (Policy Noncompliance).
+  The comparison of the signed elements is based on object identity, so that a semantically equal but different element - as it is used in wrapping attacks - is not accepted.
+  See [#318](https://github.com/phax/phase4/issues/318) - thx @gbdevw
+  * Added the new methods `IAS4IncomingMessageState.getAllSignedElements()`, `getAllSignedAttachmentIDs()`, `isElementSigned(Element)` and `isAttachmentSigned(String)` as well as the new method `AS4IncomingMessageState.setSignatureCoverage(...)`
+  * The new configuration property `phase4.incoming.signature.requirefullcoverage` (default: `true`; see `AS4Configuration.isIncomingSignatureRequireFullCoverage()`) allows to fall back to the previous behaviour, in which an incomplete signature coverage is only logged as a warning
+  * Behavioural change: incoming messages of non-conformant peers, that do not sign all of the mentioned parts, are now rejected by default
+* Incoming attachments are now protected against "decompression bombs" - a small compressed attachment that expands to an arbitrary large amount of data.
+  Because the decompression happens lazily while the payload is read, exceeding one of the limits surfaces as an `IOException` (of the new type `AS4SizeLimitException`) on the attachment stream. The message processors of the Peppol, DBNAlliance and HR eDelivery profiles translate this into the AS4 error `EBMS:0303` (Decompression Failure); custom `IAS4IncomingMessageProcessorSPI` implementations should do the same.
+  See [#318](https://github.com/phax/phase4/issues/318) - thx @gbdevw
+  * Added the new configuration property `phase4.incoming.attachment.maxdecompressedsize.bytes` (default: 1 GB; see `AS4Configuration.getIncomingAttachmentMaxDecompressedSizeBytes()`) that limits the total decompressed size of a single attachment
+  * Added the new configuration property `phase4.incoming.attachment.maxcompressionratio` (default: `1000`; see `AS4Configuration.getIncomingAttachmentMaxCompressionRatio()`) that limits the ratio of decompressed to compressed bytes. The first 1 MB of decompressed content is always accepted, to avoid false positives caused by the read ahead buffering of the decompressing stream
+  * Added the new class `AS4DecompressLimitInputStream` that implements both checks in a streaming way
+* Incoming messages are now limited in their overall size, in the number of attachments and in the size of a single attachment. Exceeding one of the limits is answered with HTTP status code 400 (Bad Request, not retryable).
+  See [#318](https://github.com/phax/phase4/issues/318) - thx @gbdevw
+  * Added the new configuration property `phase4.incoming.maxmessagesize.bytes` (default: 1 GB; see `AS4Configuration.getIncomingMaxMessageSizeBytes()`)
+  * Added the new configuration property `phase4.incoming.maxattachmentcount` (default: `100`; see `AS4Configuration.getIncomingMaxAttachmentCount()`)
+  * Added the new configuration property `phase4.incoming.attachment.maxsize.bytes` (default: 1 GB; see `AS4Configuration.getIncomingAttachmentMaxSizeBytes()`)
+  * All three properties use a value &lt; 0 to disable the respective check
+  * Added the new class `AS4SizeLimitedInputStream` that counts the read bytes and optionally enforces a maximum, as well as the new exception class `AS4SizeLimitException`
 * Incoming multipart messages are now parsed in a streaming way, so that a received MIME part is no longer fully loaded into memory before the 64 KB "keep in memory" check is performed.
   Peak heap usage per received MIME part is now constant instead of proportional to the part size, and the previous ~2 GB per-part limit (Java array size) no longer applies.
   See [#382](https://github.com/phax/phase4/issues/382) - thx @shunkica
@@ -14,6 +35,13 @@ v4.6.0 - work in progress
   * Added the new constant `WSS4JAttachment.MAX_IN_MEMORY_BYTES` that exposes the existing 64 KB in-memory threshold for incoming attachments
   * Attachments kept in memory now retain only an array of the exact content size instead of the full 64 KB read buffer
   * Malformed MIME parts (header section exceeding the configured maximum size, unknown `Content-Transfer-Encoding`) are now rejected with HTTP status code 400 (Bad Request, not retryable) instead of HTTP 500
+* Signed attachments that are backed by a temporary file are no longer pulled onto the heap while their signature digest is calculated.
+  WSS4J digests every signed attachment via `mark()` / read-to-end / `reset()`, and the heap buffering streams used so far honoured that mark by keeping the whole attachment in memory - a 250 MB attachment peaked at ~390 MB of heap, defeating the temporary file spill exactly on the digest path.
+  Peak heap usage is now constant, and the previous ~2 GB limit of heap buffering `mark()` / `reset()` no longer applies to file backed attachments. Sending and receiving are affected alike.
+  See [#380](https://github.com/phax/phase4/issues/380) - thx @shunkica
+  * Added the new class `MarkableFileInputStream` that implements `mark()` / `reset()` by re-positioning the underlying `RandomAccessFile` instead of buffering the read bytes on the heap. It is now used for all file backed attachment source streams
+  * Known limitation: incoming attachments that are encrypted *and* signed are not covered yet, because WSS4J digests its own `CipherInputStream`, which does not support `mark()` / `reset()`
+  * Known limitation: verifying a signed attachment still costs one heap copy per signed reference, because WSS4J unconditionally enables the `javax.xml.crypto.dsig.cacheReference` property (see [WSS-727](https://issues.apache.org/jira/browse/WSS-727)). Sending is not affected by this
 * Non-parseable bodies of non-success HTTP responses (status code &ge; 300) are now logged at `WARN` instead of `ERROR` level, as they typically represent infrastructure error pages (e.g. HTML from a load balancer or reverse proxy) rather than AS4 protocol violations.
   Genuine inbound requests and signed error messages returned with a 2xx status code keep logging at `ERROR`. 
   See [#378](https://github.com/phax/phase4/issues/378) - thx @AnthonyL1996
@@ -32,6 +60,12 @@ v4.6.0 - work in progress
   * Added the new methods `AS4SoapFault.getAsJsonObject()` and `AS4SoapFault.getAsMicroElement(String, String)` for standardized JSON and XML serialization of a received SOAP Fault
   * Added the new methods `getAS4SoapFault()`, `hasAS4SoapFault()` and `setAS4SoapFault(AS4SoapFault)` to `Phase4PeppolSendingReport`, `Phase4DBNAllianceSendingReport` and `Phase4HREdeliverySendingReport` - a received SOAP Fault is now part of the JSON and XML sending report serialization (element `as4SoapFault` resp. `AS4SoapFault`)
   * Behavioural change: if `phase4.http.response.accept.allstatuscodes` is disabled, a SOAP Fault with a `PERMANENT` disposition now stops all remaining HTTP retries immediately - previously all configured retries were exhausted
+* A pre-build Peppol SBDH can now be sent out unaltered, without the previous "parse and recreate" round trip.
+  `Phase4PeppolSender.PeppolUserMessageSBDHBuilder.payloadAndMetadata(PeppolSBDHData)` recreates the SBDH from the provided data, so it costs an additional marshalling step and silently drops everything that is not covered by `PeppolSBDHData`.
+  See [#61](https://github.com/phax/phase4/issues/61) - thx @kukel
+  * Added the new method `Phase4PeppolSender.PeppolUserMessageSBDHBuilder.payloadAndMetadata(byte[])` that extracts the sender participant ID, the receiver participant ID, the document type ID, the process ID and the country C1 from the provided SBDH bytes, but sends out the original bytes unaltered
+  * Added the new method `Phase4PeppolSender.PeppolUserMessageSBDHBuilder.payloadAndMetadata(byte[], PeppolSBDHDataReader)` that additionally allows to customize the reader used for the metadata extraction (e.g. to disable the value checks)
+  * Added the new method `Phase4PeppolSender.PeppolUserMessageSBDHBuilder.payloadBytes()` to retrieve the currently set SBDH payload bytes
 
 v4.5.4 - 2026-07-20
 * Updated to BouncyCastle 1.85 fixing myriads of CVEs
