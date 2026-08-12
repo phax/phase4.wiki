@@ -7,33 +7,57 @@ This page contains everything necessary related to migrating phase4 versions
 
 ## Upgrade from 4.5.x to 4.6.x (work in progress)
 
-* The method `IAS4IncomingAttachmentFactory.createAttachment` now takes an `AS4IncomingMimePart` instead of a `jakarta.mail.internet.MimeBodyPart` parameter - custom implementations of this interface must be adapted. `AS4IncomingMimePart` only parses the header section of a MIME part eagerly, whereas the content stays on the stream and can be consumed exactly once. That is what avoids loading a whole attachment into memory. For the same reason, the method `WSS4JAttachment.createIncomingFileAttachment(MimeBodyPart, AS4ResourceHelper)` was deprecated in favour of the new overload taking an `AS4IncomingMimePart`. See [#382](https://github.com/phax/phase4/issues/382)
-* **The signature of an incoming message must now cover the ebMS `Messaging` header element, the SOAP `Body` element and all attachments.** Up to v4.5.x it was sufficient that any element was correctly signed for a message to count as "signed" - it was never checked what the signature really covers, which is the base of XML signature wrapping attacks. Messages with an incomplete signature coverage are now rejected with `EBMS:0103` (Policy Noncompliance). If a partner does not sign all of these parts, the previous behaviour - only logging a warning - can be restored by setting the configuration property `phase4.incoming.signature.requirefullcoverage` to `false`. See [#318](https://github.com/phax/phase4/issues/318)
-* **Incoming messages are now limited in size.** All limits can be disabled individually by using a value &lt; 0. See [#318](https://github.com/phax/phase4/issues/318)
+* The method `IAS4IncomingAttachmentFactory.createAttachment` now takes an `AS4IncomingMimePart` instead of a `jakarta.mail.internet.MimeBodyPart` parameter - custom implementations of this interface must be adapted.
+  `AS4IncomingMimePart` only parses the header section of a MIME part eagerly, whereas the content stays on the stream and can be consumed exactly once.
+  That is what avoids loading a whole attachment into memory.
+  For the same reason, the method `WSS4JAttachment.createIncomingFileAttachment(MimeBodyPart, AS4ResourceHelper)` was deprecated in favour of the new overload taking an `AS4IncomingMimePart`.
+  See [#382](https://github.com/phax/phase4/issues/382)
+* **The signature of an incoming message must now cover the ebMS `Messaging` header element, the SOAP `Body` element and all attachments.**
+  Up to v4.5.x it was sufficient that any element was correctly signed for a message to count as "signed" - it was never checked what the signature really covers, which is the base of XML signature wrapping attacks.
+  Messages with an incomplete signature coverage are now rejected with `EBMS:0103` (Policy Noncompliance).
+  If a partner does not sign all of these parts, the previous behaviour - only logging a warning - can be restored by setting the configuration property `phase4.incoming.signature.requirefullcoverage` to `false`.
+  See [#318](https://github.com/phax/phase4/issues/318)
+* **Incoming messages are now limited in size.**
+  All limits can be disabled individually by using a value &lt; 0.
+  See [#318](https://github.com/phax/phase4/issues/318)
     * `phase4.incoming.maxmessagesize.bytes` (default 1 GB), `phase4.incoming.maxattachmentcount` (default 100) and `phase4.incoming.attachment.maxsize.bytes` (default 1 GB) are answered with HTTP status code 400 (Bad Request, not retryable)
     * `phase4.incoming.attachment.maxdecompressedsize.bytes` (default 1 GB) and `phase4.incoming.attachment.maxcompressionratio` (default 1000) lead to `EBMS:0303` (Decompression Failure) in the message processors of the Peppol, DBNAlliance and HR eDelivery profiles
-    * Note the interaction with [#382](https://github.com/phax/phase4/issues/382): the previous implicit limit of ~2 GB per MIME part was removed in the same version, so a message larger than 2 GB became receivable and is now limited by configuration instead. Deployments that exchange very large files need to raise or disable these values explicitly
+    * Note the interaction with [#382](https://github.com/phax/phase4/issues/382): the previous implicit limit of ~2 GB per MIME part was removed in the same version, so a message larger than 2 GB became receivable and is now limited by configuration instead.
+      Deployments that exchange very large files need to raise or disable these values explicitly
     * Custom implementations of `IAS4IncomingMessageProcessorSPI` should translate an `IOException` of the new type `AS4SizeLimitException`, thrown while reading an attachment, into `EBMS:0303` - like the shipped profile implementations do
-* If the configuration property `phase4.http.response.accept.allstatuscodes` is disabled, a received SOAP Fault with a `PERMANENT` disposition now stops all remaining HTTP retries immediately. Previously all configured retries were exhausted. See [#384](https://github.com/phax/phase4/pull/384)
-* Malformed MIME parts of an incoming message - a header section exceeding the configured maximum size or an unknown `Content-Transfer-Encoding` - are now answered with HTTP status code 400 (Bad Request, not retryable) instead of HTTP status code 500. Client side retry logic or monitoring that keys on 5xx status codes is affected. See [#382](https://github.com/phax/phase4/issues/382)
-* Non-parseable bodies of non-success HTTP responses (status code &ge; 300) are now logged on `WARN` level instead of on `ERROR` level, because they typically represent infrastructure error pages (e.g. HTML from a load balancer or reverse proxy) rather than AS4 protocol violations. Log based alerting that triggers on `ERROR` will no longer fire for these. See [#378](https://github.com/phax/phase4/issues/378)
-* `BasicHttpPoster` can optionally reuse HTTP connections across requests via a shared `HttpClientManager` (see `setSharedHttpClientManager`). This is opt-in, but if it is used, the caller owns the manager and must close it, and the configured `HttpClientFactory` is ignored. See [#379](https://github.com/phax/phase4/pull/379)
+* If the configuration property `phase4.http.response.accept.allstatuscodes` is disabled, a received SOAP Fault with a `PERMANENT` disposition now stops all remaining HTTP retries immediately.
+  Previously all configured retries were exhausted.
+  See [#384](https://github.com/phax/phase4/pull/384)
+* Malformed MIME parts of an incoming message - a header section exceeding the configured maximum size or an unknown `Content-Transfer-Encoding` - are now answered with HTTP status code 400 (Bad Request, not retryable) instead of HTTP status code 500.
+  Client side retry logic or monitoring that keys on 5xx status codes is affected.
+  See [#382](https://github.com/phax/phase4/issues/382)
+* Non-parseable bodies of non-success HTTP responses (status code &ge; 300) are now logged on `WARN` level instead of on `ERROR` level, because they typically represent infrastructure error pages (e.g. HTML from a load balancer or reverse proxy) rather than AS4 protocol violations.
+  Log based alerting that triggers on `ERROR` will no longer fire for these.
+  See [#378](https://github.com/phax/phase4/issues/378)
+* `BasicHttpPoster` can optionally reuse HTTP connections across requests via a shared `HttpClientManager` (see `setSharedHttpClientManager`).
+  This is opt-in, but if it is used, the caller owns the manager and must close it, and the configured `HttpClientFactory` is ignored.
+  See [#379](https://github.com/phax/phase4/pull/379)
 
 ## Upgrade from 4.4.x to 4.5.x (current)
 
 * Peppol SMP certificate revocation checks are enabled by default
 * Peppol SMP TLS certificate revocation checks are enabled by default
 * Peppol AP TLS certificate revocation checks are enabled by default
-* **Peppol TLS connections now rely on the default Java runtime truststore instead of trusting all server certificates.** Three explicit truststore options are available on `Phase4PeppolHttpClientSettings`:
+* **Peppol TLS connections now rely on the default Java runtime truststore instead of trusting all server certificates.**
+  Three explicit truststore options are available on `Phase4PeppolHttpClientSettings`:
     * Leave the default - JVM `cacerts` is used and the configured revocation check mode is applied.
     * Call `setSSLContextTrustAll()` (inherited from `HttpClientSettings`) to restore the pre-4.5.0 "trust all server certificates" behaviour. **Test environments only.**
     * Call `setSSLContextPeppolMozillaNSS()` (since 4.5.1) to use the Mozilla NSS root certificate trust store shipped with `peppol-commons` - the strictest production option.
 * TLS handshake / PKIX failures during message sending are now wrapped with a hint pointing at this page and at the helpers above (since 4.5.1).
-* An unfortunate regression requires the `http.proxy.enabled=true` configuration property to be enabled. This was relevant in v4.5.0 and fixed in v4.5.1.
+* An unfortunate regression requires the `http.proxy.enabled=true` configuration property to be enabled.
+  This was relevant only in v4.5.0 and fixed in v4.5.1.
 
 ## Upgrade from 4.3.x to 4.4.x
 
-* OSGi bundle support has been removed. All submodule artifacts are now packaged as plain JAR files instead of OSGi bundles. If you relied on OSGi metadata (Import-Package, Export-Package, Require-Capability, etc.), you will need to handle this in your OSGi container configuration. The `Automatic-Module-Name` manifest entry is still present for Java Platform Module System (JPMS) compatibility.
+* OSGi bundle support has been removed.
+  All submodule artifacts are now packaged as plain JAR files instead of OSGi bundles.
+  If you relied on OSGi metadata (Import-Package, Export-Package, Require-Capability, etc.), you will need to handle this in your OSGi container configuration.
+  The `Automatic-Module-Name` manifest entry is still present for Java Platform Module System (JPMS) compatibility.
 
 ## Upgrade from 4.2.x to 4.3.x
 
