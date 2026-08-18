@@ -12,11 +12,14 @@ This page contains everything necessary related to migrating phase4 versions
   That is what avoids loading a whole attachment into memory.
   For the same reason, the method `WSS4JAttachment.createIncomingFileAttachment(MimeBodyPart, AS4ResourceHelper)` was deprecated in favour of the new overload taking an `AS4IncomingMimePart`.
   See [#382](https://github.com/phax/phase4/issues/382)
-* **The signature of an incoming message must now cover the ebMS `Messaging` header element, the SOAP `Body` element and all attachments.**
+* **The signature of an incoming message must now cover the ebMS `Messaging` header element and all attachments.**
+  For messages without attachments, the SOAP `Body` element must be covered as well, as required by the AS4 profile chapter 5.1.4.
+  For messages with attachments it is not required, because chapter 5.1.5 only demands the `eb:Messaging` header element and all MIME body parts (since v4.6.1).
+  Since v4.6.1 the required parts are AS4 profile specific: custom profiles can override `IAS4ProfileValidator.getRequiredSignedParts(boolean)` to demand more or less than the generic AS4 rules.
   Up to v4.5.x it was sufficient that any element was correctly signed for a message to count as "signed" - it was never checked what the signature really covers, which is the base of XML signature wrapping attacks.
   Messages with an incomplete signature coverage are now rejected with `EBMS:0103` (Policy Noncompliance).
   If a partner does not sign all of these parts, the previous behaviour - only logging a warning - can be restored by setting the configuration property `phase4.incoming.signature.requirefullcoverage` to `false`.
-  See [#318](https://github.com/phax/phase4/issues/318)
+  See [#318](https://github.com/phax/phase4/issues/318) and [#392](https://github.com/phax/phase4/issues/392)
 * **Incoming messages are now limited in size.**
   All limits can be disabled individually by using a value &lt; 0.
   See [#318](https://github.com/phax/phase4/issues/318)

@@ -1,6 +1,16 @@
 ## Releases
 
 v4.6.1 - work in progress
+* Which message parts must be covered by the signature of an incoming message is now AS4 profile specific, instead of being hard wired in `AS4IncomingHandler`.
+  The generic default no longer requires the SOAP `Body` element to be signed, if the incoming message contains attachments: the AS4 profile chapter 5.1.4 requires the (possibly empty) SOAP `Body` to be part of the signature, but chapter 5.1.5 requires only the `eb:Messaging` header element and all MIME body parts for "SOAP with Attachments" messages - so the previous check was too strict for those.
+  The ebMS `Messaging` header element and all attachments are still required to be covered in all cases.
+  See [#392](https://github.com/phax/phase4/issues/392)
+  * Added the new enum `IAS4ProfileValidator.ESignedPart` with the values `EBMS_MESSAGING`, `SOAP_BODY` and `ATTACHMENTS`
+  * Added the new method `IAS4ProfileValidator.getRequiredSignedParts(boolean)` that returns the parts to be covered, based on whether the message has attachments or not.
+    Profiles with different requirements can override it
+  * Added the new static method `IAS4ProfileValidator.getDefaultRequiredSignedParts(boolean)` with the generic AS4 rules.
+    It is used by the default implementation of `getRequiredSignedParts`, as well as for messages without an AS4 profile, and can be called by overriding implementations
+  * The AS4 profile is now determined before the signature coverage check instead of after it. None of the shipped profiles overrides the generic rules
 * The dependency to `ph-bc` (Bouncy Castle) is now `optional` in `phase4-lib`, so that it is no longer inherited by every consumer.
   Only the deprecated Bouncy Castle based OID API - as well as reflection and AOT tooling that eagerly resolves all method descriptors - still requires it at runtime.
   Actual signing and encryption is unaffected and continues to run through WSS4J/JCA.
