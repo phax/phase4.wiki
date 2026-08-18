@@ -1,6 +1,12 @@
 ## Releases
 
 v4.6.1 - work in progress
+* A PMode template that is synthesized for an incoming message now carries the `Service` and the `Action` of that message.
+  Previously `AS4DefaultPModeResolver` received both values, used them to look up an existing PMode, and silently dropped them when it had to fall back to the AS4 profile template.
+  As a result, a profile validator that checks `PMode.Leg[x].BusinessInfo.Service` or `...Action` could never succeed on such a template - which made every incoming message fail for receivers that do not pre-register their PModes. Of the shipped profiles, only BDEW performs those checks.
+  See [#213](https://github.com/phax/phase4/issues/213) - thx @ErrorCode-404 and @haniatadapton
+  * Added the new method `IAS4Profile.createPModeTemplate(String,String,String,String,String)` that additionally takes the Service and the Action. It has a default implementation that delegates to the existing 3 argument method and afterwards fills in the Service and the Action of leg 1, but only if the created template left them empty - so existing implementations of `IAS4Profile` need no change
+  * Added the new method `AS4DefaultPModeResolver.createDefaultPMode(String,String,String,String,String)`, which is now used by `findPMode`. The 3 argument version was deprecated and is no longer called
 * Which message parts must be covered by the signature of an incoming message is now AS4 profile specific, instead of being hard wired in `AS4IncomingHandler`.
   The generic default no longer requires the SOAP `Body` element to be signed, if the incoming message contains attachments: the AS4 profile chapter 5.1.4 requires the (possibly empty) SOAP `Body` to be part of the signature, but chapter 5.1.5 requires only the `eb:Messaging` header element and all MIME body parts for "SOAP with Attachments" messages - so the previous check was too strict for those.
   The ebMS `Messaging` header element and all attachments are still required to be covered in all cases.

@@ -7,6 +7,10 @@ This page contains everything necessary related to migrating phase4 versions
 
 ## Upgrade from 4.5.x to 4.6.x (current)
 
+* If you have a custom subclass of `AS4DefaultPModeResolver` that overrides the protected method `createDefaultPMode(String,String,String)`, move your code to the new 5 argument overload `createDefaultPMode(String,String,String,String,String)` (since v4.6.1).
+  The 3 argument version still exists and still compiles, but it is deprecated and is no longer called by `findPMode`, so an override of it would be silently ignored.
+  Implementations of `IAS4Profile` are unaffected - the new `createPModeTemplate` overload has a default implementation.
+  See [#213](https://github.com/phax/phase4/issues/213)
 * The method `IAS4IncomingAttachmentFactory.createAttachment` now takes an `AS4IncomingMimePart` instead of a `jakarta.mail.internet.MimeBodyPart` parameter - custom implementations of this interface must be adapted.
   `AS4IncomingMimePart` only parses the header section of a MIME part eagerly, whereas the content stays on the stream and can be consumed exactly once.
   That is what avoids loading a whole attachment into memory.
