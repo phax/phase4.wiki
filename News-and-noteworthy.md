@@ -1,5 +1,18 @@
 ## Releases
 
+v4.6.1 - work in progress
+* The dependency to `ph-bc` (Bouncy Castle) is now `optional` in `phase4-lib`, so that it is no longer inherited by every consumer.
+  Only the deprecated Bouncy Castle based OID API - as well as reflection and AOT tooling that eagerly resolves all method descriptors - still requires it at runtime.
+  Actual signing and encryption is unaffected and continues to run through WSS4J/JCA.
+  See [#389](https://github.com/phax/phase4/pull/389) - thx @gregjotau
+  * Added the new method `ICryptoAlgorithmCrypt.getOIDString()` that returns the OID of the algorithm in dot-decimal notation, without referencing a Bouncy Castle type.
+    It has a default implementation that delegates to `getOID()`, so existing implementations keep working
+  * The seven `ECryptoAlgorithmCrypt` values now hold their OID as a `String` constant instead of initializing it from `CMSAlgorithm`.
+    The resolved OIDs are unchanged
+  * Deprecated `ICryptoAlgorithmCrypt.getOID()` in favour of `getOIDString()`.
+    `ECryptoAlgorithmCrypt.getOID()` now creates the `ASN1ObjectIdentifier` lazily and interns it, so that identity comparisons against the Bouncy Castle constants (e.g. `CMSAlgorithm.AES128_GCM`) keep working as before
+  * `ph-bc` is now explicitly declared in `phase4-profile-bdew`, which directly uses Bouncy Castle APIs, and in the tests of `phase4-bdew-client` and `phase4-edelivery2-client`
+
 v4.6.0 - 2026-08-12
 * Updated to peppol-commons 12.8.0.
   Relevant for Peppol dynamic discovery: `SMPClientReadOnly.getServiceGroupOrNull` and `getServiceMetadataOrNull` (as well as the `BDXR2ClientReadOnly` counterparts) now throw the new exception `SMPClientSMPUnavailableException`, if the SMP could not be contacted at all, instead of returning `null`.
