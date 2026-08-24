@@ -1,6 +1,6 @@
 ## Releases
 
-v4.6.1 - work in progress
+v4.6.1 - 2026-08-24
 * A PMode template that is synthesized for an incoming message now carries the `Service` and the `Action` of that message.
   Previously `AS4DefaultPModeResolver` received both values, used them to look up an existing PMode, and silently dropped them when it had to fall back to the AS4 profile template.
   As a result, a profile validator that checks `PMode.Leg[x].BusinessInfo.Service` or `...Action` could never succeed on such a template - which made every incoming message fail for receivers that do not pre-register their PModes. Of the shipped profiles, only BDEW performs those checks.
