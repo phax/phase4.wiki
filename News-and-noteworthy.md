@@ -89,10 +89,12 @@ v4.6.0 - 2026-08-12
   See [#379](https://github.com/phax/phase4/pull/379) - thx @gregjotau
 * Plain SOAP Fault responses are now explicitly detected, classified and surfaced on the client side.
   Per ebMS 3.0 Core, ebMS layer faults should be expressed as `eb:Error` signals, but a peer may still respond with a plain SOAP Fault (1.1 or 1.2) - previously such responses were misreported as "no Signal Message received" or pointlessly retried.
+  See [[SOAP Handling]] for further details
   * Added the new class `AS4SoapFault` that detects and represents a received SOAP Fault. Detection accepts both the SOAP 1.1 and the SOAP 1.2 namespace, independent of the SOAP version of the conversation, and works independent of the HTTP response status code (non-conforming peers may return faults with HTTP 200)
   * Added the new enum `EAS4FaultDisposition` (`PERMANENT`/`TRANSIENT`). `AS4SoapFault.getDisposition()` maps the fault codes `Client`/`Sender`, `VersionMismatch` and `MustUnderstand` to `PERMANENT`; `Server`/`Receiver` as well as unknown or absent fault codes map to `TRANSIENT`
   * Added the new enum `EAS4ResponseType` (`RECEIPT`, `EBMS_ERROR`, `SOAP_FAULT`, `EMPTY`, `UNPARSABLE`). The synchronous response to an outgoing AS4 UserMessage is now classified into this enum and logged accordingly
   * Added the new callback interface `IAS4SoapFaultConsumer` that can be registered on the user message builders via the new method `AbstractAS4UserMessageBuilder.soapFaultConsumer(...)`. If no consumer is registered, a received SOAP Fault is logged on error level (see the new default implementation `LoggingAS4SoapFaultConsumer`). The raw fault XML is routed through the existing `IAS4IncomingDumper`
+  * Added the new overload `AS4BidirectionalClientHelper.sendAS4UserMessageAndReceiveAS4SignalMessage(...)` that additionally takes an `IAS4SoapFaultConsumer` as the last parameter. The previous overload without it was deprecated and marked as `forRemoval = true, since = "4.6.0"`
   * Added the new constant `EAS4UserMessageSendResult.SOAP_FAULT_RECEIVED` that is returned by `sendMessageAndCheckForReceipt()` if a SOAP Fault was received as the response
   * Added the new exception class `AS4SoapFaultException` that is thrown if a received SOAP Fault has a `PERMANENT` disposition and the HTTP retries were stopped
   * Added the new methods `AS4SoapFault.getAsJsonObject()` and `AS4SoapFault.getAsMicroElement(String, String)` for standardized JSON and XML serialization of a received SOAP Fault
