@@ -1,5 +1,12 @@
 ## Releases
 
+v4.6.2 - work in progress
+* The transitive dependency `cryptacular` is now excluded from `wss4j-ws-security-dom`.
+  It is only used by the OpenSAML integration of WSS4J, which phase4 does not use, but it was the last transitive dependency that pulled Bouncy Castle (`bcprov-jdk18on` and `bcpkix-jdk18on`) into every AS4 application.
+  Together with the `optional` declaration of `ph-bc` in v4.6.1, a default phase4 setup now has no Bouncy Castle on the runtime classpath at all - signing and encryption continue to run through WSS4J/JCA.
+  See [#395](https://github.com/phax/phase4/pull/395) - thx @gregjotau
+  * Added the new test `AS4SignatureWithoutBCTest` in `phase4-test` that runs a complete AS4 sign and verify cycle in an isolated class loader, from which the packages `org.bouncycastle`, `com.helger.bc` and `org.cryptacular` are hidden
+
 v4.6.1 - 2026-08-24
 * A PMode template that is synthesized for an incoming message now carries the `Service` and the `Action` of that message.
   Previously `AS4DefaultPModeResolver` received both values, used them to look up an existing PMode, and silently dropped them when it had to fall back to the AS4 profile template.
