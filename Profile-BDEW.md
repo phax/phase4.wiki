@@ -50,6 +50,10 @@ phase4 client:
 
 ## Implementation Notes
 
+* The SOAP body of incoming messages must be empty - the payload is always transferred as a MIME attachment.
+  Since v4.6.2 this is enforced: a non-empty SOAP body is rejected with `EBMS:0010` (Processing Mode Mismatch)
+* Since v4.6.2 the SOAP body no longer needs to be covered by the message signature - only the `eb:Messaging` header element and all attachments must be signed.
+  This makes "Path Switch" requests work both as "SOAP with Attachments" and as "Simple SOAP"
 * I've seen a live implementation with Java 11
 * If you have issues with the TLS certificates, make sure to use the BouncyCastle's TLS implementation
 * If you run into issue `fatal(2) handshake_failure(40)` make sure, you set the TLS named groups correctly, e.g. like this:

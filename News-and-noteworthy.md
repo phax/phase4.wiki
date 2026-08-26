@@ -1,6 +1,18 @@
 ## Releases
 
 v4.6.2 - work in progress
+* The Peppol profile now requires the SOAP `Body` of an incoming message to be empty as well.
+  The Peppol AS4 profile allows only one payload and it must be transported as a MIME attachment - it may not be put into the SOAP `Body`.
+  * `PeppolCompatibilityValidator` implements the new method `IAS4ProfileValidator.validateSoapMessage(Document,ESoapVersion,ErrorList)` and reports an error, if the SOAP `Body` is missing, or if it contains a child element or non-whitespace text
+* The BDEW profile now requires the SOAP `Body` of an incoming message to be empty, and it no longer requires the SOAP `Body` element to be covered by the signature.
+  The BDEW AS4 profile v1.1 mandates an empty SOAP `Body` - payload is always transferred as a MIME attachment.
+  Additionally the signature of the SOAP `Body` is only a recommendation ("sollte", not "muss") according to the technical BDEW AS4 FAQ, so that "Path Switch" requests must be accepted both as "SOAP with Attachments" and as "Simple SOAP".
+  See [#396](https://github.com/phax/phase4/pull/396) - thx @beth-soptim
+  * Added the new method `IAS4ProfileValidator.validateSoapMessage(Document,ESoapVersion,ErrorList)` that allows an AS4 profile to validate the SOAP document as such.
+    It has an empty default implementation, so existing implementations of `IAS4ProfileValidator` need no change.
+    `AS4IncomingHandler` calls it for incoming User Messages, between `validatePMode` and `validateUserMessage`
+  * `BDEWCompatibilityValidator` implements the new method and reports an error, if the SOAP `Body` is missing, or if it contains a child element or non-whitespace text
+  * `BDEWCompatibilityValidator` now also overrides `getRequiredSignedParts(boolean)` and requires only `EBMS_MESSAGING` and `ATTACHMENTS` to be signed - independent of whether the message has attachments or not
 * The transitive dependency `cryptacular` is now excluded from `wss4j-ws-security-dom`.
   It is only used by the OpenSAML integration of WSS4J, which phase4 does not use, but it was the last transitive dependency that pulled Bouncy Castle (`bcprov-jdk18on` and `bcpkix-jdk18on`) into every AS4 application.
   Together with the `optional` declaration of `ph-bc` in v4.6.1, a default phase4 setup now has no Bouncy Castle on the runtime classpath at all - signing and encryption continue to run through WSS4J/JCA.

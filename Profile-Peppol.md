@@ -31,7 +31,8 @@ Peppol has a very limited use of AS4. Some highlights are:
 * TLS certificates must have SSL labs test grade "A" - that means e.g. no TLS 1.0 or 1.1 support
 * Signing and encryption rules follow the CEF AS4 profile requirements (AES 128 CGM, SHA-256)
 * It allows only for one AS4 payload
-* You have to use MIME encoding for the payload (as defined by the underlying SOAP with Attachments specification) - and are not allowed to add it into the SOAP body
+* You have to use MIME encoding for the payload (as defined by the underlying SOAP with Attachments specification) - and are not allowed to add it into the SOAP body.
+  Since v4.6.2 this is enforced for incoming messages: a non-empty SOAP body is rejected with `EBMS:0010` (Processing Mode Mismatch)
 * The payload is always an SBD envelope (Standard Business Document; mostly wrongly addressed as SBDH - Standard Business Document Header) - same as it was for Peppol AS2
 * Compression must be supported but can be chosen on the senders choice
 
