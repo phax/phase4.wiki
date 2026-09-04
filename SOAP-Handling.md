@@ -189,10 +189,11 @@ Additionally the new enum `EAS4ResponseType` (package `com.helger.phase4.model`)
 ### Serialization
 
 For logging, storing and reporting, `AS4SoapFault` can be serialized in a standardized way:
-* `getAsJsonObject()` returns an `IJsonObject` with the keys `soapVersion`, `faultCode`, `faultSubcode`, `faultReason`, `faultActorRole`, `faultDetail` and `disposition`
+* `getAsJsonObject()` returns an `IJsonObject` with the keys `soapVersion`, `faultCode`, `faultSubcode`, `faultReason`, `faultActorRole`, `faultDetail`, `rawXML` and `disposition`
 * `getAsMicroElement(String sNamespaceURI, String sTagName)` returns an `IMicroElement` with the child elements `SoapVersion`, `FaultCode`, `FaultSubcode`, `FaultReason`, `FaultActorRole`, `FaultDetail` and `Disposition`
 
-In both cases only the elements that are present are contained, `QName`s are serialized in Clark notation (`{namespaceURI}localPart`) and the raw XML is **not** contained - use `getRawXML()` to access it.
+In both cases only the elements that are present are contained and `QName`s are serialized in Clark notation (`{namespaceURI}localPart`).
+The JSON serialization contains the raw XML since v4.6.2; the XML serialization does not contain it - use `getRawXML()` to access it.
 
 Example JSON:
 
@@ -201,9 +202,14 @@ Example JSON:
   "soapVersion": "1.2",
   "faultCode": "{http://www.w3.org/2003/05/soap-envelope}Sender",
   "faultReason": "Invalid message",
+  "rawXML": "<env:Envelope xmlns:env=\"http://www.w3.org/2003/05/soap-envelope\">...</env:Envelope>",
   "disposition": "permanent"
 }
 ```
+
+The static method `AS4SoapFault.createFromJsonOrNull(IJsonObject)` (since v4.6.2) converts such a JSON object back into an `AS4SoapFault`.
+The contained `disposition` is not read back, because it is solely derived from the fault code, and the namespace prefixes of `faultCode` and `faultSubcode` are not restored, because they are not part of the Clark notation.
+`null` is returned, if the provided JSON object is `null` or if it contains no valid `soapVersion`.
 
 ### Sending reports
 
