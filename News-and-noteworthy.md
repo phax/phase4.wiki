@@ -2,8 +2,11 @@
 
 v4.6.2 - work in progress
 * A received SOAP Fault can now be read back from its JSON serialization.
-  * Added the new static method `AS4SoapFault.createFromJsonOrNull(IJsonObject)` that creates an `AS4SoapFault` from a JSON object created by `AS4SoapFault.getAsJsonObject()`. The contained "disposition" is not read back, because it is solely derived from the fault code, and the namespace prefixes of the fault code and the fault subcode are not restored, because they are not part of the used Clark notation
-  * `AS4SoapFault.getAsJsonObject()` now also contains the raw XML of the fault response in the new property `rawXML`, so that the JSON serialization is lossless. That property is therefore also part of the JSON sending report of `Phase4PeppolSendingReport`, `Phase4DBNAllianceSendingReport` and `Phase4HREdeliverySendingReport` now. `AS4SoapFault.getAsMicroElement(String,String)` is unchanged and still contains no raw XML
+  * Added the new static method `AS4SoapFault.createFromJsonOrNull(IJsonObject)` that creates an `AS4SoapFault` from a JSON object created by `AS4SoapFault.getAsJsonObject()`.
+    The contained "disposition" is not read back, because it is solely derived from the fault code, and the namespace prefixes of the fault code and the fault subcode are not restored, because they are not part of the used Clark notation
+  * `AS4SoapFault.getAsJsonObject()` now also contains the raw XML of the fault response in the new property `rawXML`, so that the JSON serialization is lossless.
+    That property is therefore also part of the JSON sending report of `Phase4PeppolSendingReport`, `Phase4DBNAllianceSendingReport` and `Phase4HREdeliverySendingReport` now.
+    `AS4SoapFault.getAsMicroElement(String,String)` is unchanged and still contains no raw XML
 * The Peppol profile now requires the SOAP `Body` of an incoming message to be empty as well.
   The Peppol AS4 profile allows only one payload and it must be transported as a MIME attachment - it may not be put into the SOAP `Body`.
   * `PeppolCompatibilityValidator` implements the new method `IAS4ProfileValidator.validateSoapMessage(Document,ESoapVersion,ErrorList)` and reports an error, if the SOAP `Body` is missing, or if it contains a child element or non-whitespace text
