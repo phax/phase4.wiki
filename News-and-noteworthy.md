@@ -1,12 +1,28 @@
 ## Releases
 
 v4.6.2 - work in progress
+* Updated to ph-commons 12.4.0.
+  `ph-security` no longer requires Bouncy Castle at runtime - its `ph-bc` dependency was changed from `optional` to `test` scope.
+  Together with the `peppol-commons` and the `cryptacular` entries below, no dependency of a default phase4 setup - including `phase4-peppol-client` - declares Bouncy Castle anymore.
+  Note the incompatible change in the certificate revocation check: `CRLHelper.getAllDistributionPoints(X509Certificate)` now rejects a "CRL Distribution Points" certificate extension that is not valid DER, whereas Bouncy Castle additionally accepted a few BER encodings.
+  Such a decoding failure is now handled like a failed CRL download, so the revocation status of a certificate with such an extension is "unknown" instead of leading to an exception
+* Updated to ph-web 11.4.5 - the system default trust store (JRE `cacerts` or `javax.net.ssl.trustStore`) is now cached in memory, instead of being loaded for each created HTTP client with revocation checking enabled
+* Updated to peppol-commons 12.10.0.
+  The module `peppol-commons` no longer depends on `ph-bc`, so a Peppol setup of phase4 does not pull in Bouncy Castle transitively anymore either.
+  If you need to read `BCFKS` trust stores, you have to add `ph-bc` (or Bouncy Castle) to your project explicitly.
+  Additionally the Peppol MLS 1.0.1 Schematron is now shipped as a precompiled XSLT, which speeds up the first MLS validation significantly.
+  Note that `IdentifierValidator`, `IParticipantIdentifierValidatorSPI` and `PeppolParticipantIdentifier.isSemanticallyValid()` were moved to the new module `peppol-id-checks` in peppol-commons 12.9.0 - phase4 itself does not use them, but applications that do need to add that module explicitly
+* Updated to peppol-reporting 4.3.0 - the EUSR and TSR Schematron validation now uses precompiled XSLTs instead of compiling the Schematron at runtime, and `TSRReportingItemAccumulator` now also ignores document types that are not eligible for TSR (backwards incompatible change)
+* An incoming User Message that contains fewer ebMS `PartInfo` elements than it has payloads is now rejected with `EBMS:0003` (Value Inconsistent), instead of failing with an `IndexOutOfBoundsException`.
+  The attachment consistency check of `SoapHeaderElementProcessorWSS4J` matches the `Content-ID` header of the *n*th MIME attachment against the `href` of the *n*th `PartInfo` element - offset by one, if a SOAP `Body` payload is present - and that lookup was performed without checking the number of contained `PartInfo` elements first.
+  See [#399](https://github.com/phax/phase4/issues/399)
 * A received SOAP Fault can now be read back from its JSON serialization.
   * Added the new static method `AS4SoapFault.createFromJsonOrNull(IJsonObject)` that creates an `AS4SoapFault` from a JSON object created by `AS4SoapFault.getAsJsonObject()`.
     The contained "disposition" is not read back, because it is solely derived from the fault code, and the namespace prefixes of the fault code and the fault subcode are not restored, because they are not part of the used Clark notation
   * `AS4SoapFault.getAsJsonObject()` now also contains the raw XML of the fault response in the new property `rawXML`, so that the JSON serialization is lossless.
     That property is therefore also part of the JSON sending report of `Phase4PeppolSendingReport`, `Phase4DBNAllianceSendingReport` and `Phase4HREdeliverySendingReport` now.
     `AS4SoapFault.getAsMicroElement(String,String)` is unchanged and still contains no raw XML
+  * The used JSON property names are now available as the public constants `AS4SoapFault.JSON_SOAP_VERSION`, `JSON_FAULT_CODE`, `JSON_FAULT_SUBCODE`, `JSON_FAULT_REASON`, `JSON_FAULT_ACTOR_ROLE`, `JSON_FAULT_DETAIL`, `JSON_RAW_XML` and `JSON_DISPOSITION`
 * The Peppol profile now requires the SOAP `Body` of an incoming message to be empty as well.
   The Peppol AS4 profile allows only one payload and it must be transported as a MIME attachment - it may not be put into the SOAP `Body`.
   * `PeppolCompatibilityValidator` implements the new method `IAS4ProfileValidator.validateSoapMessage(Document,ESoapVersion,ErrorList)` and reports an error, if the SOAP `Body` is missing, or if it contains a child element or non-whitespace text

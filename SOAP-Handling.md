@@ -58,6 +58,11 @@ The default registry is created via `SoapHeaderElementProcessorRegistry.createDe
 
 The respective `QName` constants are `SoapHeaderElementProcessorExtractEbms3Messaging.QNAME_MESSAGING` and `SoapHeaderElementProcessorWSS4J.QNAME_SECURITY`.
 
+Besides the signature verification and the decryption, `SoapHeaderElementProcessorWSS4J` also checks that the received MIME attachments and the ebMS `PayloadInfo` of the User Message are consistent.
+For that, the `Content-ID` header of each attachment must be present, must start with `<attachment=` and must end with `>` (see `WSS4JAttachment.CONTENT_ID_PREFIX` and `CONTENT_ID_SUFFIX`), and the `href` of the respective `PartInfo` element must contain that attachment ID.
+The *n*th attachment is matched against the *n*th `PartInfo` element - offset by one, if the SOAP `Body` carries a payload, because that payload occupies the first `PartInfo` element.
+A mismatch, as well as a `PayloadInfo` element that contains fewer `PartInfo` elements than the message has payloads, is rejected with `EBMS:0003` (Value Inconsistent).
+
 Each SOAP header element of an incoming message is represented by an `AS4SingleSoapHeader` instance, which additionally remembers whether the element carries `mustUnderstand="true"` (the version specific value - see `ESoapVersion.getMustUnderstandValue(boolean)`) and whether it was processed.
 
 After all registered processors were invoked, the SOAP "must understand" requirement is enforced: if a header element with `mustUnderstand="true"` was **not** processed, the message is rejected with a `Phase4IncomingException` that is marked as "retry not feasible" and that uses the HTTP status code `CAS4Soap.HTTP_STATUS_CODE_MUST_UNDERSTAND`.
