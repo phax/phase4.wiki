@@ -21,6 +21,9 @@ v4.7.0 - 2026-09-23
     Previously an unresolvable participant lead to one additional DNS query per `search` entry of the operating system resolver configuration, each of which could run into the full DNS timeout
 * Updated to peppol-reporting 4.4.0
 * Updated to peppol-ap-support 2.4.0
+* The WAR modules `phase4-test`, `phase4-server-webapp`, `phase4-peppol-server-webapp` and `phase4-dbnalliance-server-webapp` are no longer published to Maven Central.
+  Each WAR contains all its runtime dependencies, so together they made up roughly 95 of the 108 MB of the v4.7.0 release bundle.
+  The WARs are still part of the build and can be created locally via `mvn clean install`
 
 v4.6.2 - 2026-09-23
 * Updated to ph-commons 12.4.0.
