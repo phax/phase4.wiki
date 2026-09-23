@@ -1,6 +1,6 @@
 ## Releases
 
-v4.6.2 - work in progress
+v4.6.2 - 2026-09-23
 * Updated to ph-commons 12.4.0.
   `ph-security` no longer requires Bouncy Castle at runtime - its `ph-bc` dependency was changed from `optional` to `test` scope.
   Together with the `peppol-commons` and the `cryptacular` entries below, no dependency of a default phase4 setup - including `phase4-peppol-client` - declares Bouncy Castle anymore.
