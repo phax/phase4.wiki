@@ -1,5 +1,9 @@
 ## Releases
 
+v4.7.1 - work in progress
+* (Peppol) The Peppol inbound message handling now compares the AS4 `CollaborationInfo/Service`, `CollaborationInfo/Service/@type` and `CollaborationInfo/Action` against the Process Identifier and the Document Type Identifier of the SBDH, as mandated by section 4.6 of the Peppol AS4 profile.
+  A mismatch currently only emits a warning - in one of the next versions it will be elevated to an error that rejects the message
+
 v4.7.0 - 2026-09-23
 * Updated to peppol-commons 13.0.0.
   It introduces the network neutral submodules `edelivery-commons`, `edelivery-id`, `edelivery-sbdh`, `smp-client-base` and `bdxr-id`, so that Peppol, DBNAlliance, HR eDelivery and future networks share their base types instead of each copying them.
