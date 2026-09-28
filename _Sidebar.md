@@ -19,6 +19,7 @@
   * [[Profile HR eDelivery]]
   * [[Profile Peppol]]
 * [[Multi Profile Handling]]
+* [[Multi-Hop]]
 * [[Testing]]
 * [[Development]]
 * [[Known Users]]

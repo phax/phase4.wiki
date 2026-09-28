@@ -1,5 +1,21 @@
 ## Releases
 
+v5.0.0 - work in progress
+* Added AS4 **Multi-Hop Endpoint** support in the new submodule `phase4-multihop`.
+  It implements the Multi-Hop Endpoint Conformance Clause of the AS4 Profile (section 6.6, referencing section 4) on top of ebMS3 Part 2 Advanced Features section 2:
+  sending a User Message through an I-Cloud with the `nextmsh` SOAP role/actor attribute, answering such a message with a Receipt or Error that carries `wsa:To`, `wsa:Action` and `ebint:RoutingInput`, receiving routed signals synchronously and asynchronously, callback Receipts for pulled User Messages, and recognition of the ebMS errors `EBMS:0020` to `EBMS:0023`.
+  The ebMS *Intermediary* conformance clause is explicitly not implemented.
+  See [[Multi-Hop]] for details and for the limitations.
+* Added a new extension point `IAS4ResponseSignalCustomizer` on `AS4RequestHandler`.
+  It is invoked for every outgoing Receipt and Error after the SOAP document was created and before it is signed, and it receives the per-response signing parameters.
+  Until now there was no way to add a SOAP header element to a response signal and have it covered by the signature.
+* Added a new SPI `IAS4SoapHeaderElementProcessorRegistrarSPI` to register additional `ISoapHeaderElementProcessor` implementations in the default registry.
+  Until now, a SOAP header element unknown to phase4 that carries `mustUnderstand` always led to the rejection of the whole message, and the registry could not be extended from the outside.
+* Added a new SPI `IAS4IncomingSignalMessagePModeProviderSPI` to resolve the PMode of an incoming standalone Receipt or Error.
+  This fixes a real gap: a **signed** standalone Receipt or Error could not be processed by the AS4 servlet at all, because no PMode could be determined and the signature verification requires one.
+  Unsigned standalone signals were never affected.
+* Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
+
 v4.6.2 - work in progress
 * Updated to ph-commons 12.4.0.
   `ph-security` no longer requires Bouncy Castle at runtime - its `ph-bc` dependency was changed from `optional` to `test` scope.
