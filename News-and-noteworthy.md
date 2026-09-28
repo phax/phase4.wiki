@@ -16,7 +16,36 @@ v5.0.0 - work in progress
   Unsigned standalone signals were never affected.
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 
-v4.6.2 - work in progress
+v4.7.1 - work in progress
+* (Peppol) The Peppol inbound message handling now compares the AS4 `CollaborationInfo/Service`, `CollaborationInfo/Service/@type` and `CollaborationInfo/Action` against the Process Identifier and the Document Type Identifier of the SBDH, as mandated by section 4.6 of the Peppol AS4 profile.
+  A mismatch currently only emits a warning - in one of the next versions it will be elevated to an error that rejects the message
+
+v4.7.0 - 2026-09-23
+* Updated to peppol-commons 13.0.0.
+  It introduces the network neutral submodules `edelivery-commons`, `edelivery-id`, `edelivery-sbdh`, `smp-client-base` and `bdxr-id`, so that Peppol, DBNAlliance, HR eDelivery and future networks share their base types instead of each copying them.
+  Several of the moved types are part of the phase4 API as well, so this version is **not** a drop-in replacement for v4.6.x. See [[Migrations]] for details
+  * `ISMPTransportProfile` moved from `com.helger.peppol.smp` to `com.helger.edelivery.smp`.
+    That changes the type of the constant `DEFAULT_TRANSPORT_PROFILE` as well as the signatures of `getTransportProfile()` and `setTransportProfile(ISMPTransportProfile)` in `AS4EndpointDetailProviderBDXR`, `AS4EndpointDetailProviderBDXR2`, `AS4EndpointDetailProviderPeppol` and `Phase4PeppolServletMessageProcessorSPI`. Backwards incompatible change
+  * `ESMPTransportProfile.TRANSPORT_PROFILE_DBNA_AS4_V1` and `ESMPTransportProfile.TRANSPORT_PROFILE_ERACUN_AS4_V1` were removed - a network no longer needs to modify a Peppol enum to make its transport profiles known.
+    `Phase4DBNAllianceServletMessageProcessorSPI.DEFAULT_TRANSPORT_PROFILE` is now of type `EDBNAllianceTransportProfile` and `Phase4HREDeliveryServletMessageProcessorSPI.DEFAULT_TRANSPORT_PROFILE` is now of type `EHREDeliveryTransportProfile`. Backwards incompatible change
+  * The DNS based SMP URL providers moved from `com.helger.smpclient.url` to `com.helger.smpclient.url.dns`.
+    `Phase4CEFSender.URL_PROVIDER`, `Phase4EDelivery2Sender.URL_PROVIDER` and `Phase4EudamedSender.URL_PROVIDER` keep their type `IBDXLURLProvider`, but it now refers to the new package. Backwards incompatible change
+  * `Phase4PeppolSender.URL_PROVIDER` is now of type `com.helger.smpclient.url.dns.IBDXLURLProvider` instead of `com.helger.smpclient.url.IPeppolURLProvider`, because `IPeppolURLProvider` was deprecated in favour of `IBDXLURLProvider`. Backwards incompatible change
+  * All classes of the submodule `dbnalliance-xhe` moved from the package `com.helger.peppol.xhe` to `com.helger.dbnalliance.xhe` - the class names are unchanged.
+    The parameter type of `IPhase4DBNAllianceIncomingXHEHandlerSPI.handleIncomingXHE(...)` changed accordingly, so every implementation of that SPI needs to adapt its import. Backwards incompatible change
+  * `PeppolSBDHDataReader.setCheckForCountryC1(boolean)` was removed - the Country C1 element of an incoming SBDH is now always checked, as soon as the SBDH value checks are enabled.
+    The deprecated methods `Phase4PeppolDefaultReceiverConfiguration.setCheckSBDHForMandatoryCountryC1(boolean)` and `Phase4PeppolReceiverConfigurationBuilder.checkSBDHForMandatoryCountryC1(boolean)` therefore no longer have any effect. Behavioural change
+  * `MozillaNSSTrustStore` moved from `com.helger.peppol.security` to `com.helger.nss` in the new standalone project [ph-nss](https://github.com/phax/ph-nss), because the Mozilla NSS root certificates have nothing to do with Peppol and are updated every couple of weeks.
+    `phase4-profile-peppol` therefore declares the new dependency `com.helger:ph-nss` for `Phase4PeppolHttpClientSettings.setSSLContextPeppolMozillaNSS()`. The API of the class is unchanged
+  * The NAPTR lookup of `AbstractBDXLURLProvider.getSMPURIOfParticipant` now uses an absolute DNS name, so that the DNS search path of the operating system is no longer applied to it.
+    Previously an unresolvable participant lead to one additional DNS query per `search` entry of the operating system resolver configuration, each of which could run into the full DNS timeout
+* Updated to peppol-reporting 4.4.0
+* Updated to peppol-ap-support 2.4.0
+* The WAR modules `phase4-test`, `phase4-server-webapp`, `phase4-peppol-server-webapp` and `phase4-dbnalliance-server-webapp` are no longer published to Maven Central.
+  Each WAR contains all its runtime dependencies, so together they made up roughly 95 of the 108 MB of the v4.7.0 release bundle.
+  The WARs are still part of the build and can be created locally via `mvn clean install`
+
+v4.6.2 - 2026-09-23
 * Updated to ph-commons 12.4.0.
   `ph-security` no longer requires Bouncy Castle at runtime - its `ph-bc` dependency was changed from `optional` to `test` scope.
   Together with the `peppol-commons` and the `cryptacular` entries below, no dependency of a default phase4 setup - including `phase4-peppol-client` - declares Bouncy Castle anymore.

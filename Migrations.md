@@ -3,9 +3,40 @@ This page contains everything necessary related to migrating phase4 versions
 
 ## Upgrade from 4.x to 5.x (in development)
 
-* The usage of the configuration file `phase4.properties` and `private-phase4.properties` was removed. Use `application.properties` or `private-application.properties`, environment variables or system properties instead.
+* The usage of the configuration file `phase4.properties` and `private-phase4.properties` was removed.
+  Use `application.properties` or `private-application.properties`, environment variables or system properties instead.
 
-## Upgrade from 4.5.x to 4.6.x (current)
+## Upgrade from 4.6.x to 4.7.x (current)
+
+All items of this section are consequences of the update to peppol-commons 13.0.0, which moved the network neutral types out of the Peppol specific packages and modules, so that Peppol, DBNAlliance, HR eDelivery and future networks can share them.
+Except for the Country C1 check mentioned last, none of them changes the AS4 behaviour of phase4 - but they do require source changes, so v4.7.0 is not a drop-in replacement for v4.6.x.
+
+* **`ISMPTransportProfile` moved from `com.helger.peppol.smp` to `com.helger.edelivery.smp`.**
+  Change the import of that type.
+  It is used as the type of the constant `DEFAULT_TRANSPORT_PROFILE` and in the methods `getTransportProfile()` and `setTransportProfile(ISMPTransportProfile)` of `AS4EndpointDetailProviderBDXR`, `AS4EndpointDetailProviderBDXR2`, `AS4EndpointDetailProviderPeppol` and `Phase4PeppolServletMessageProcessorSPI`.
+  The Peppol enum `ESMPTransportProfile` itself stays in `com.helger.peppol.smp`
+* **The transport profiles of the non-Peppol networks are no longer constants of the Peppol enum `ESMPTransportProfile`.**
+  Replace `ESMPTransportProfile.TRANSPORT_PROFILE_DBNA_AS4_V1` with `EDBNAllianceTransportProfile.AS4_V1` (package `com.helger.dbnalliance.commons.smp`) and `ESMPTransportProfile.TRANSPORT_PROFILE_ERACUN_AS4_V1` with `EHREDeliveryTransportProfile.AS4_V1` (package `com.helger.hredelivery.commons.smp`).
+  The type of `Phase4DBNAllianceServletMessageProcessorSPI.DEFAULT_TRANSPORT_PROFILE` and of `Phase4HREDeliveryServletMessageProcessorSPI.DEFAULT_TRANSPORT_PROFILE` changed accordingly.
+  The transport profile IDs are unchanged, so nothing changes on the wire or in an SMP
+* **The DNS based SMP URL providers moved from `com.helger.smpclient.url` to `com.helger.smpclient.url.dns`.**
+  This affects `BDXLURLProvider`, `IBDXLURLProvider`, `PeppolNaptrURLProvider` and `DBNAURLProviderSMP`, and therefore the imports needed around `Phase4PeppolSender.URL_PROVIDER`, `Phase4CEFSender.URL_PROVIDER`, `Phase4EDelivery2Sender.URL_PROVIDER` and `Phase4EudamedSender.URL_PROVIDER`.
+  `ISMPURLProvider` and `SMPDNSResolutionException` stay in `com.helger.smpclient.url`
+* `IPeppolURLProvider` was deprecated in favour of `IBDXLURLProvider`, so `Phase4PeppolSender.URL_PROVIDER` is now declared as `IBDXLURLProvider`.
+  If you assigned that constant to a variable, a field or a parameter of type `IPeppolURLProvider`, change that type to `IBDXLURLProvider`
+* **Implementations of `IPhase4DBNAllianceIncomingXHEHandlerSPI` need to change one import:** `DBNAllianceXHEData` moved from `com.helger.peppol.xhe` to `com.helger.dbnalliance.xhe`.
+  The class name, its API and the rest of the method signature are unchanged.
+  The same move applies to `DBNAlliancePayload`, `DBNAllianceXHEDataReader`, `DBNAllianceXHEDataWriter` and `DBNAllianceXHEDataReadException`
+* If you reference `MozillaNSSTrustStore` directly - e.g. next to `Phase4PeppolHttpClientSettings.setSSLContextPeppolMozillaNSS()` - change its import from `com.helger.peppol.security` to `com.helger.nss`.
+  The class moved into the new standalone project [ph-nss](https://github.com/phax/ph-nss), because the Mozilla NSS root certificates are not Peppol specific and are updated every couple of weeks.
+  `phase4-profile-peppol` declares the dependency `com.helger:ph-nss` itself, so nothing needs to be added to your POM, and the API of the class is unchanged
+* **The Country C1 element of an incoming Peppol SBDH is now always checked, as soon as the SBDH value checks are enabled.**
+  `PeppolSBDHDataReader.setCheckForCountryC1(boolean)` was removed in peppol-commons 13.0.0, so the deprecated methods `Phase4PeppolDefaultReceiverConfiguration.setCheckSBDHForMandatoryCountryC1(boolean)` and `Phase4PeppolReceiverConfigurationBuilder.checkSBDHForMandatoryCountryC1(boolean)` still compile, but no longer have any effect.
+  A receiver that relied on disabling that check now rejects incoming messages without a Country C1 element.
+  The only remaining way to accept them is to disable `performSBDHValueChecks` altogether, which also disables all other SBDH value checks
+* Applications that use further parts of peppol-commons directly are affected by more moves and removals than the ones listed here - see the [peppol-commons v13.0.0 release notes](https://github.com/phax/peppol-commons?tab=readme-ov-file#news-and-noteworthy) for the complete list
+
+## Upgrade from 4.5.x to 4.6.x
 
 * If you have a custom subclass of `AS4DefaultPModeResolver` that overrides the protected method `createDefaultPMode(String,String,String)`, move your code to the new 5 argument overload `createDefaultPMode(String,String,String,String,String)` (since v4.6.1).
   The 3 argument version still exists and still compiles, but it is deprecated and is no longer called by `findPMode`, so an override of it would be silently ignored.
