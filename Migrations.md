@@ -11,12 +11,12 @@ This page contains everything necessary related to migrating phase4 versions
 v4.8.0 changed the way the details of the TLS connection of a single AS4 message are surfaced.
 Nothing changes on the wire - but the two items below require source changes, so v4.8.0 is not a drop-in replacement for v4.7.x.
 
-* **The TLS related `Consumer` parameters now take an `AS4TlsConnectionDetails` instead of an `ICommonsList<X509Certificate>`.**
+* **The TLS related `Consumer` parameters now take an `AS4ConnectionDetails` instead of an `ICommonsList<X509Certificate>`.**
   This affects the last parameter of `sendGenericMessage(...)` and `sendGenericMessageWithRetries(...)` in `BasicHttpPoster` and `IHttpPoster`, as well as the second parameter of the `AS4ClientSentMessage` constructors.
-  The new class carries the peer certificates plus the negotiated TLS protocol version, the cipher suite, the key size and the TLS session ID.
-  `AS4ClientSentMessage.getRemoteTlsPeerCerts()` is unchanged and now returns `getTlsConnectionDetails().peerCerts()`
-* **Custom implementations of `IAS4IncomingMessageMetadata` need to implement the new method `getTlsConnectionDetails()`.**
-  `AS4IncomingMessageMetadata` has the matching setter `setTlsConnectionDetails(AS4TlsConnectionDetails)`
+  The new class carries the HTTP version and the IP addresses of both ends plus a nested `AS4TlsConnectionDetails` with the certificates, the negotiated TLS protocol version, the cipher suite, the key size, the TLS session ID, the SNI and the principals.
+  `AS4ClientSentMessage.getRemoteTlsPeerCerts()` is unchanged and now returns `getConnectionDetails().getTlsDetails().peerCerts()`
+* **Custom implementations of `IAS4IncomingMessageMetadata` need to implement the new methods `getTlsConnectionDetails()`, `getLocalAddr()`, `getLocalPort()`, `getServerName()`, `getHttpVersion()` and `getSecure()`.**
+  `AS4IncomingMessageMetadata` has the matching setters; `getSecure()` returns an `ETriState` and must never return `null`
 
 ## Upgrade from 4.6.x to 4.7.x
 

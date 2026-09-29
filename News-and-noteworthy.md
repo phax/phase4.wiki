@@ -17,15 +17,20 @@ v5.0.0 - work in progress
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 
 v4.8.0 - work in progress
-* Added the new class `AS4TlsConnectionDetails` that holds the parameters of the TLS connection a single AS4 message was transmitted over: the protocol version, the cipher suite, the key size, the TLS session ID and the peer certificate chain.
-  * For outgoing messages it is filled from the `SSLSession` of the Apache HttpClient connection and is available via `AS4ClientSentMessage.getTlsConnectionDetails()`.
+* Added the new classes `AS4ConnectionDetails` and `AS4TlsConnectionDetails` that hold the details of the network connection a single AS4 message was transmitted over.
+  `AS4ConnectionDetails` carries the HTTP version and the IP address and port of both ends, and - if TLS was used - an `AS4TlsConnectionDetails` with the protocol version, the cipher suite, the key size, the TLS session ID, the requested server names (SNI), the peer principal and certificate chain and the local principal and certificate chain.
+  * For outgoing messages they are filled from the Apache HttpClient context and are available via `AS4ClientSentMessage.getConnectionDetails()` and the shortcut `getTlsConnectionDetails()`.
     Because the SSL session is provided for every request, this now also works for requests that reuse a pooled connection - previously only the peer certificates were captured, and only for a freshly established TLS connection
-  * For incoming messages it is filled from the TLS attributes of the Servlet request and is available via `IAS4IncomingMessageMetadata.getTlsConnectionDetails()`.
-    The Servlet specification defines no attribute for the negotiated TLS protocol version, so it stays empty - override the new method `AS4XServletHandler.createTlsConnectionDetails(HttpServletRequest)` to add container specific details
-  * The JSON representation of the incoming message metadata (`AS4IncomingHelper.getIncomingMetadataAsJson`) contains the new element `TlsConnection`
-  * The `Consumer` parameter of `BasicHttpPoster.sendGenericMessage(...)` and `BasicHttpPoster.sendGenericMessageWithRetries(...)` as well as the `AS4ClientSentMessage` constructors now take an `AS4TlsConnectionDetails` instead of a list of `X509Certificate`. `AS4ClientSentMessage.getRemoteTlsPeerCerts()` is kept as a shortcut. Backwards incompatible change
-* (Peppol, HR eDelivery) The sending report now contains the TLS connection parameters of the connection to C3 as `tlsConnection` (JSON) respectively `TlsConnection` (XML), with the protocol version, the cipher suite and the TLS session ID.
-  Unlike the raw HTTP response it is also emitted in case of success. The peer certificates are not part of it, because they are pretty large - use `getRawHttpResponse().getRemoteTlsPeerCerts()` to access them
+  * The resolved IP address is the one that was really contacted, which matters if DNS round robin, a CDN or a load balancer is in play.
+    The peer principal is the cheap alternative to the full peer certificate chain, and the local principal and certificates are filled if TLS client authentication was used
+  * For incoming messages the TLS details are filled from the TLS attributes of the Servlet request and are available via `IAS4IncomingMessageMetadata.getTlsConnectionDetails()`.
+    The Servlet specification defines no attribute for the negotiated TLS protocol version, the SNI or the principals, so they stay empty - override the new method `AS4XServletHandler.createTlsConnectionDetails(HttpServletRequest)` to add container specific details
+  * `IAS4IncomingMessageMetadata` additionally offers the new methods `getLocalAddr()`, `getLocalPort()`, `getServerName()`, `getHttpVersion()` and `getSecure()`, so that it is visible which local endpoint was addressed and whether the message arrived via TLS at all.
+    Note: if TLS is terminated by a reverse proxy, all of this refers to the connection between the proxy and phase4
+  * The JSON representation of the incoming message metadata (`AS4IncomingHelper.getIncomingMetadataAsJson`) contains the new elements `LocalAddr`, `LocalPort`, `ServerName`, `HttpVersion`, `Secure` and `TlsConnection`
+  * The `Consumer` parameter of `BasicHttpPoster.sendGenericMessage(...)` and `BasicHttpPoster.sendGenericMessageWithRetries(...)` as well as the `AS4ClientSentMessage` constructors now take an `AS4ConnectionDetails` instead of a list of `X509Certificate`. `AS4ClientSentMessage.getRemoteTlsPeerCerts()` is kept as a shortcut. Backwards incompatible change
+* (Peppol, HR eDelivery) The sending report now contains the details of the connection to C3 as `connection` (JSON) respectively `Connection` (XML).
+  Unlike the raw HTTP response it is also emitted in case of success. The certificates are not part of it, because they are pretty large - use `getRawHttpResponse().getRemoteTlsPeerCerts()` to access them
 * (Peppol) The Peppol inbound message handling now compares the AS4 `CollaborationInfo/Service`, `CollaborationInfo/Service/@type` and `CollaborationInfo/Action` against the Process Identifier and the Document Type Identifier of the SBDH, as mandated by section 4.6 of the Peppol AS4 profile.
   A mismatch currently only emits a warning - in one of the next versions it will be elevated to an error that rejects the message
 
