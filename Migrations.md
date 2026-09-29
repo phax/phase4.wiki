@@ -6,7 +6,19 @@ This page contains everything necessary related to migrating phase4 versions
 * The usage of the configuration file `phase4.properties` and `private-phase4.properties` was removed.
   Use `application.properties` or `private-application.properties`, environment variables or system properties instead.
 
-## Upgrade from 4.6.x to 4.7.x (current)
+## Upgrade from 4.7.x to 4.8.x (current)
+
+v4.8.0 changed the way the details of the TLS connection of a single AS4 message are surfaced.
+Nothing changes on the wire - but the two items below require source changes, so v4.8.0 is not a drop-in replacement for v4.7.x.
+
+* **The TLS related `Consumer` parameters now take an `AS4TlsConnectionDetails` instead of an `ICommonsList<X509Certificate>`.**
+  This affects the last parameter of `sendGenericMessage(...)` and `sendGenericMessageWithRetries(...)` in `BasicHttpPoster` and `IHttpPoster`, as well as the second parameter of the `AS4ClientSentMessage` constructors.
+  The new class carries the peer certificates plus the negotiated TLS protocol version, the cipher suite, the key size and the TLS session ID.
+  `AS4ClientSentMessage.getRemoteTlsPeerCerts()` is unchanged and now returns `getTlsConnectionDetails().peerCerts()`
+* **Custom implementations of `IAS4IncomingMessageMetadata` need to implement the new method `getTlsConnectionDetails()`.**
+  `AS4IncomingMessageMetadata` has the matching setter `setTlsConnectionDetails(AS4TlsConnectionDetails)`
+
+## Upgrade from 4.6.x to 4.7.x
 
 All items of this section are consequences of the update to peppol-commons 13.0.0, which moved the network neutral types out of the Peppol specific packages and modules, so that Peppol, DBNAlliance, HR eDelivery and future networks can share them.
 Except for the Country C1 check mentioned last, none of them changes the AS4 behaviour of phase4 - but they do require source changes, so v4.7.0 is not a drop-in replacement for v4.6.x.

@@ -16,7 +16,16 @@ v5.0.0 - work in progress
   Unsigned standalone signals were never affected.
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 
-v4.7.1 - work in progress
+v4.8.0 - work in progress
+* Added the new class `AS4TlsConnectionDetails` that holds the parameters of the TLS connection a single AS4 message was transmitted over: the protocol version, the cipher suite, the key size, the TLS session ID and the peer certificate chain.
+  * For outgoing messages it is filled from the `SSLSession` of the Apache HttpClient connection and is available via `AS4ClientSentMessage.getTlsConnectionDetails()`.
+    Because the SSL session is provided for every request, this now also works for requests that reuse a pooled connection - previously only the peer certificates were captured, and only for a freshly established TLS connection
+  * For incoming messages it is filled from the TLS attributes of the Servlet request and is available via `IAS4IncomingMessageMetadata.getTlsConnectionDetails()`.
+    The Servlet specification defines no attribute for the negotiated TLS protocol version, so it stays empty - override the new method `AS4XServletHandler.createTlsConnectionDetails(HttpServletRequest)` to add container specific details
+  * The JSON representation of the incoming message metadata (`AS4IncomingHelper.getIncomingMetadataAsJson`) contains the new element `TlsConnection`
+  * The `Consumer` parameter of `BasicHttpPoster.sendGenericMessage(...)` and `BasicHttpPoster.sendGenericMessageWithRetries(...)` as well as the `AS4ClientSentMessage` constructors now take an `AS4TlsConnectionDetails` instead of a list of `X509Certificate`. `AS4ClientSentMessage.getRemoteTlsPeerCerts()` is kept as a shortcut. Backwards incompatible change
+* (Peppol, HR eDelivery) The sending report now contains the TLS connection parameters of the connection to C3 as `tlsConnection` (JSON) respectively `TlsConnection` (XML), with the protocol version, the cipher suite and the TLS session ID.
+  Unlike the raw HTTP response it is also emitted in case of success. The peer certificates are not part of it, because they are pretty large - use `getRawHttpResponse().getRemoteTlsPeerCerts()` to access them
 * (Peppol) The Peppol inbound message handling now compares the AS4 `CollaborationInfo/Service`, `CollaborationInfo/Service/@type` and `CollaborationInfo/Action` against the Process Identifier and the Document Type Identifier of the SBDH, as mandated by section 4.6 of the Peppol AS4 profile.
   A mismatch currently only emits a warning - in one of the next versions it will be elevated to an error that rejects the message
 
