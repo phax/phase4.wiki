@@ -43,6 +43,11 @@ v4.8.0 - work in progress
   See [#402](https://github.com/phax/phase4/pull/402) - thx @Dinpo
 * (ENTSOG) Fixed the value of `ENTSOGPMode.ENTSOG_PARTY_ID_TYPE` to `http://www.entsoe.eu/eic-codes/eic-party-codes-x` (host `entsoe.eu`, not `entsog.eu`), as required by the ENTSOG AS4 Usage Profile.
   See [#403](https://github.com/phax/phase4/pull/403) - thx @Dinpo
+* Added the new configuration property `phase4.incoming.security.enforcepmode` (default: `false`; see `AS4Configuration.isIncomingSecurityEnforcePMode()`).
+  If enabled, an incoming UserMessage must be signed if the effective PMode leg defines a signature algorithm, and it must be encrypted if the effective PMode leg defines an encryption algorithm.
+  Otherwise it is rejected with `EBMS:0103` (Policy Noncompliance) before any message processor SPI is invoked. Signal messages are not affected.
+  See [#404](https://github.com/phax/phase4/issues/404) - thx @Dinpo
+* Updated to WSS4J 4.0.2
 
 v4.7.0 - 2026-09-23
 * Updated to peppol-commons 13.0.0.

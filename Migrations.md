@@ -8,8 +8,8 @@ This page contains everything necessary related to migrating phase4 versions
 
 ## Upgrade from 4.7.x to 4.8.x (current)
 
-v4.8.0 changed the way the details of the TLS connection of a single AS4 message are surfaced.
-Nothing changes on the wire - but the two items below require source changes, so v4.8.0 is not a drop-in replacement for v4.7.x.
+v4.8.0 changed the way the details of the TLS connection of a single AS4 message are surfaced, and it updated to WSS4J 4.0.2.
+The first two items below require source changes, and the WSS4J update affects interoperability with partners using AES-256, so v4.8.0 is not a drop-in replacement for v4.7.x.
 
 * **The TLS related `Consumer` parameters now take an `AS4ConnectionDetails` instead of an `ICommonsList<X509Certificate>`.**
   This affects the last parameter of `sendGenericMessage(...)` and `sendGenericMessageWithRetries(...)` in `BasicHttpPoster` and `IHttpPoster`, as well as the second parameter of the `AS4ClientSentMessage` constructors.
@@ -17,6 +17,15 @@ Nothing changes on the wire - but the two items below require source changes, so
   `AS4ClientSentMessage.getRemoteTlsPeerCerts()` is unchanged and now returns `getConnectionDetails().getTlsDetails().peerCerts()`
 * **Custom implementations of `IAS4IncomingMessageMetadata` need to implement the new methods `getTlsConnectionDetails()`, `getLocalAddr()`, `getLocalPort()`, `getServerName()`, `getHttpVersion()` and `getSecure()`.**
   `AS4IncomingMessageMetadata` has the matching setters; `getSecure()` returns an `ETriState` and must never return `null`
+* **Incoming messages encrypted with AES-256 are rejected if the session key is only 128 bits long.**
+  WSS4J 4.0.2 rejects a symmetric key whose length does not exactly match the declared encryption algorithm - previously a 128-bit key was silently accepted for `aes256-gcm` and effectively used as AES-128.
+  Up to and including v4.7.x, phase4 itself sent exactly such messages: the session key was always 128 bits long, even if `aes256-cbc` or `aes256-gcm` was configured (see [#401](https://github.com/phax/phase4/pull/401)).
+  Of the shipped profiles only **DBNAlliance** uses AES-256 (`aes256-gcm`), so a DBNAlliance receiver on v4.8.0 can no longer decrypt messages from partners that still send with phase4 v4.7.x or older - they fail with `EBMS:0102` (Failed Decryption).
+  Such partners must update to phase4 v4.8.0 or later.
+  The opposite direction is not affected: the correct 256-bit session keys sent by v4.8.0 are accepted by older versions as well.
+  All other shipped profiles use `aes128-gcm` and are not affected
+* WSS4J 4.0.2 brings the new transitive dependency `org.apache.commons:commons-secure-xml`.
+  Nothing needs to be done, unless you manage dependencies explicitly (e.g. an allowlist, a shaded JAR or an OSGi setup)
 
 ## Upgrade from 4.6.x to 4.7.x
 
