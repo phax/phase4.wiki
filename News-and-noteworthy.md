@@ -43,6 +43,10 @@ v4.8.0 - work in progress
   See [#402](https://github.com/phax/phase4/pull/402) - thx @Dinpo
 * (ENTSOG) Fixed the value of `ENTSOGPMode.ENTSOG_PARTY_ID_TYPE` to `http://www.entsoe.eu/eic-codes/eic-party-codes-x` (host `entsoe.eu`, not `entsog.eu`), as required by the ENTSOG AS4 Usage Profile.
   See [#403](https://github.com/phax/phase4/pull/403) - thx @Dinpo
+* (ENTSOG) The default action of the ENTSOG PModes (`ENTSOGPMode` and `ENTSOG4PMode`) is now the AS4 default action `http://docs.oasis-open.org/ebxml-msg/as4/200902/action` instead of the ebMS test action, as required by section 2.3.1.2.2 of the ENTSOG AS4 Usage Profile.
+  Added the constants `ACTION_DEFAULT` and `ACTION_TEST_SERVICE` to both classes.
+  Added `createAgreementID(String, String, int)` to both classes, to create the AgreementRef value according to the recommended naming convention `http://entsog.eu/communication/agreements/<EIC_A>/<EIC_B>/<version>` of section 2.3.2
+  See [#404](https://github.com/phax/phase4/issues/404) - thx @Dinpo
 * Added the new configuration property `phase4.incoming.security.enforcepmode` (default: `false`; see `AS4Configuration.isIncomingSecurityEnforcePMode()`).
   If enabled, an incoming UserMessage must be signed if the effective PMode leg defines a signature algorithm, and it must be encrypted if the effective PMode leg defines an encryption algorithm.
   Otherwise it is rejected with `EBMS:0103` (Policy Noncompliance) before any message processor SPI is invoked. Signal messages are not affected.

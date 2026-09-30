@@ -19,9 +19,10 @@ The first two items below require source changes, and the WSS4J update affects i
   `AS4IncomingMessageMetadata` has the matching setters; `getSecure()` returns an `ETriState` and must never return `null`
 * **Incoming messages encrypted with AES-256 are rejected if the session key is only 128 bits long.**
   WSS4J 4.0.2 rejects a symmetric key whose length does not exactly match the declared encryption algorithm - previously a 128-bit key was silently accepted for `aes256-gcm` and effectively used as AES-128.
-  Up to and including v4.7.x, phase4 itself sent exactly such messages: the session key was always 128 bits long, even if `aes256-cbc` or `aes256-gcm` was configured (see [#401](https://github.com/phax/phase4/pull/401)).
-  Of the shipped profiles only **DBNAlliance** uses AES-256 (`aes256-gcm`), so a DBNAlliance receiver on v4.8.0 can no longer decrypt messages from partners that still send with phase4 v4.7.x or older - they fail with `EBMS:0102` (Failed Decryption).
-  Such partners must update to phase4 v4.8.0 or later.
+  Up to and including v4.7.x, phase4 itself sent exactly such messages: the session key was 128 bits long by default, even if `aes256-cbc` or `aes256-gcm` was configured, unless a session key provider was set explicitly (see [#401](https://github.com/phax/phase4/pull/401)).
+  Of the shipped profiles only **DBNAlliance** uses AES-256 (`aes256-gcm`), but `Phase4DBNAllianceSender` has always explicitly used a 256-bit session key (`ICryptoSessionKeyProvider.INSTANCE_RANDOM_AES_256`), so DBNAlliance messages sent with it by older phase4 versions are not affected.
+  Affected are only messages sent by phase4 v4.7.x or older with an AES-256 algorithm but without an explicit session key provider - e.g. a custom PMode or a sender builder other than `Phase4DBNAllianceSender` - they fail with `EBMS:0102` (Failed Decryption) at a receiver on v4.8.0.
+  Such senders must either set a 256-bit session key provider explicitly or update to phase4 v4.8.0 or later.
   The opposite direction is not affected: the correct 256-bit session keys sent by v4.8.0 are accepted by older versions as well.
   All other shipped profiles use `aes128-gcm` and are not affected
 * WSS4J 4.0.2 brings the new transitive dependency `org.apache.commons:commons-secure-xml`.
