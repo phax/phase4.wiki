@@ -33,6 +33,16 @@ v4.8.0 - work in progress
   Unlike the raw HTTP response it is also emitted in case of success. The certificates are not part of it, because they are pretty large - use `getRawHttpResponse().getRemoteTlsPeerCerts()` to access them
 * (Peppol) The Peppol inbound message handling now compares the AS4 `CollaborationInfo/Service`, `CollaborationInfo/Service/@type` and `CollaborationInfo/Action` against the Process Identifier and the Document Type Identifier of the SBDH, as mandated by section 4.6 of the Peppol AS4 profile.
   A mismatch currently only emits a warning - in one of the next versions it will be elevated to an error that rejects the message
+* Fixed an error that the size of the encryption session key did not follow the configured encryption algorithm.
+  By default a 128-bit key was used even if `aes256-cbc` or `aes256-gcm` was configured, so messages labelled as AES-256 were effectively encrypted with a 128-bit key.
+  The default session key provider of `AS4CryptParams` is now derived from the encryption algorithm (an explicitly set provider still takes precedence, and `setSessionKeyProvider(null)` reverts to the derived one), and `AS4Encryptor` rejects a session key whose size does not match the algorithm.
+  Added `ECryptoAlgorithmCrypt.getKeySizeBits()`, `ECryptoAlgorithmCrypt.createKeyGenerator()` and `AS4CryptParams.hasExplicitSessionKeyProvider()`.
+  See [#401](https://github.com/phax/phase4/pull/401) - thx @Dinpo
+* The PMode setting `ReceptionAwareness.DuplicateDetection` is now honoured for incoming messages.
+  Previously it was stored but never consulted, so the duplicate check always ran. If the resolved PMode explicitly disables duplicate detection, the check is now skipped - the default behaviour is unchanged.
+  See [#402](https://github.com/phax/phase4/pull/402) - thx @Dinpo
+* (ENTSOG) Fixed the value of `ENTSOGPMode.ENTSOG_PARTY_ID_TYPE` to `http://www.entsoe.eu/eic-codes/eic-party-codes-x` (host `entsoe.eu`, not `entsog.eu`), as required by the ENTSOG AS4 Usage Profile.
+  See [#403](https://github.com/phax/phase4/pull/403) - thx @Dinpo
 
 v4.7.0 - 2026-09-23
 * Updated to peppol-commons 13.0.0.
