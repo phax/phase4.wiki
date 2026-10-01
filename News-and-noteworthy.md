@@ -16,7 +16,7 @@ v5.0.0 - work in progress
   Unsigned standalone signals were never affected.
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 
-v4.8.0 - work in progress
+v4.8.0 - 2026-10-01
 * Updated to WSS4J 4.0.2 - fixes [CVE-2026-89238](https://github.com/advisories/GHSA-wm7f-562f-9g52)
 * Added the new classes `AS4ConnectionDetails` and `AS4TlsConnectionDetails` that hold the details of the network connection a single AS4 message was transmitted over.
   `AS4ConnectionDetails` carries the HTTP version and the IP address and port of both ends, and - if TLS was used - an `AS4TlsConnectionDetails` with the protocol version, the cipher suite, the key size, the TLS session ID, the requested server names (SNI), the peer principal and certificate chain and the local principal and certificate chain.
