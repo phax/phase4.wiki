@@ -17,6 +17,7 @@ v5.0.0 - work in progress
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 
 v4.8.0 - work in progress
+* Updated to WSS4J 4.0.2 - fixes CVE-2026-89238
 * Added the new classes `AS4ConnectionDetails` and `AS4TlsConnectionDetails` that hold the details of the network connection a single AS4 message was transmitted over.
   `AS4ConnectionDetails` carries the HTTP version and the IP address and port of both ends, and - if TLS was used - an `AS4TlsConnectionDetails` with the protocol version, the cipher suite, the key size, the TLS session ID, the requested server names (SNI), the peer principal and certificate chain and the local principal and certificate chain.
   * For outgoing messages they are filled from the Apache HttpClient context and are available via `AS4ClientSentMessage.getConnectionDetails()` and the shortcut `getTlsConnectionDetails()`.
@@ -51,7 +52,6 @@ v4.8.0 - work in progress
   If enabled, an incoming UserMessage must be signed if the effective PMode leg defines a signature algorithm, and it must be encrypted if the effective PMode leg defines an encryption algorithm.
   Otherwise it is rejected with `EBMS:0103` (Policy Noncompliance) before any message processor SPI is invoked. Signal messages are not affected.
   See [#404](https://github.com/phax/phase4/issues/404) - thx @Dinpo
-* Updated to WSS4J 4.0.2
 
 v4.7.0 - 2026-09-23
 * Updated to peppol-commons 13.0.0.
