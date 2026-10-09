@@ -16,7 +16,7 @@ v5.0.0 - work in progress
   Unsigned standalone signals were never affected.
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 
-v4.8.1 - work in progress
+v4.8.1 - 2026-10-09
 * Improved the Domibus compatibility mode (`phase4.compatibility.domibus`): `eb:MessageInfo/eb:Timestamp` is now always written with exactly 3 fraction digits.
   Previously this was only done if the milliseconds ended with a `0`, so timestamps with nanosecond precision (e.g. `.29147455Z`) were still rejected by Domibus.
   See [phoss-ap#106](https://github.com/phax/phoss-ap/issues/106)
