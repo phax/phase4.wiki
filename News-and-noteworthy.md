@@ -20,6 +20,9 @@ v4.8.1 - work in progress
 * Improved the Domibus compatibility mode (`phase4.compatibility.domibus`): `eb:MessageInfo/eb:Timestamp` is now always written with exactly 3 fraction digits.
   Previously this was only done if the milliseconds ended with a `0`, so timestamps with nanosecond precision (e.g. `.29147455Z`) were still rejected by Domibus.
   See [phoss-ap#106](https://github.com/phax/phoss-ap/issues/106)
+* Added the new configuration item `phase4.incoming.duplicate.returnerror` (default `true`) to choose how incoming duplicate messages are handled: `true` returns the ebMS Error `EBMS:4001` (as before), `false` silently ignores the duplicate - the SPIs are not invoked and the usual Receipt is returned.
+  See [discussion #406](https://github.com/phax/phase4/discussions/406).
+  Also available as `AS4Configuration.isIncomingDuplicateReturnError()`
 * Updated to peppol-commons 13.2.0
 
 v4.8.0 - 2026-10-01
