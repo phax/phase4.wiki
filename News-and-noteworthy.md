@@ -16,6 +16,17 @@ v5.0.0 - work in progress
   Unsigned standalone signals were never affected.
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 
+v4.8.2 - work in progress
+* An outgoing message that is answered with HTTP 401 (Unauthorized) now fails hard and is never retried, because phase4 cannot provide credentials on retry.
+  The send result is `TRANSPORT_ERROR_NO_RETRY`. This applies independent of `phase4.http.response.accept.allstatuscodes`.
+* A received SOAP Fault with the fault code `DataEncodingUnknown` now has the disposition `PERMANENT` (previously `TRANSIENT`), so it stops all HTTP retries.
+* SOAP Fault detection of the outgoing client is now also applied to responses with a `multipart` Content-Type, and to Pull Request responses (the fault is logged and dumped, and not interpreted as an ebMS message).
+  `AbstractAS4PullRequestBuilder` has a new optional `soapFaultConsumer` to receive the fault, and the `AS4BidirectionalClientHelper.sendAS4PullRequestAndReceive...` methods have new overloads with a trailing `IAS4SoapFaultConsumer` parameter.
+  HTTP 405 and 415 responses are never treated as SOAP Faults, as required by SOAP 1.2 Part 2, Table 17.
+* The AS4 servlet now uses the HTTP status code of the `Phase4IncomingException` (e.g. 500 for MustUnderstand) instead of always 400.
+  Exceptions without a status code still result in 400.
+* `AS4UnifiedResponse.setResponseError` only includes the stack trace in the HTTP response body if `GlobalDebug.isDebugMode()` is enabled; it is always logged.
+
 v4.8.1 - 2026-10-09
 * Improved the Domibus compatibility mode (`phase4.compatibility.domibus`): `eb:MessageInfo/eb:Timestamp` is now always written with exactly 3 fraction digits.
   Previously this was only done if the milliseconds ended with a `0`, so timestamps with nanosecond precision (e.g. `.29147455Z`) were still rejected by Domibus.
