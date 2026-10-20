@@ -126,6 +126,10 @@ By default the "receiver checks" are enabled. They are checking if an incoming m
   That needs to be done via the static methods in class `Phase4PeppolServletConfiguration`. 
   Alternatively you can disable the receiver checks using the `setReceiverCheckEnabled` method in said class.
 
+The `PartyInfo/From/PartyId` and `PartyInfo/To/PartyId` values of incoming messages are checked against the Peppol seat ID pattern `P[A-Z]{2}[0-9]{6}`.
+  This check can be disabled by setting the configuration property `phase4.peppol.inbound.check-seat-id=false` (default is `true`).
+  This is e.g. needed to receive messages from Nemhandel Access Points, that use MitID certificates and therefore have no Peppol seat ID.
+
 Additionally before you can start, an `IAS4CryptoFactory` MUST be set. 
   An implementation of this interface provides the keystore as well as the private key for doing signing and/or
   encryption services in phase4.
