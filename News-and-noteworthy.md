@@ -16,9 +16,15 @@ v5.0.0 - work in progress
   Unsigned standalone signals were never affected.
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 
-v4.8.2 - work in progress
-* (Peppol) Added the new configuration property `phase4.peppol.inbound.check-seat-id` (default `true`) to the `phase4-peppol-servlet`. If set to `false`, the Peppol seat ID pattern is no longer enforced for `PartyInfo/From/PartyId` and `PartyInfo/To/PartyId` of incoming messages, which is needed for Nemhandel Access Points. See [#408](https://github.com/phax/phase4/issues/408)
-* Added the new submodule `phase4-profile-nemhandel` with the profile `nemhandel`. It reuses the Peppol PMode and validator, because the Nemhandel eDelivery specifications are based on the Peppol AS4 profile 2.0.2. The specifications are stored in the `docs` folder of the submodule. Nemhandel specific XAdES signatures, asynchronous responses and error codes are not yet supported. See [#408](https://github.com/phax/phase4/issues/408).
+v4.8.2 - 2026-10-22
+* Requires ph-commons 12.5.2
+* (Peppol) Added the new configuration property `phase4.peppol.inbound.check-seat-id` (default `true`) to the `phase4-peppol-servlet`. If set to `false`, the Peppol seat ID pattern is no longer enforced for `PartyInfo/From/PartyId` and `PartyInfo/To/PartyId` of incoming messages, which is needed for Nemhandel Access Points.
+  See [#408](https://github.com/phax/phase4/issues/408)
+* Added the new submodule `phase4-profile-nemhandel` with the profile ID `nemhandel`.
+  It reuses the Peppol PMode and validator, because the Nemhandel eDelivery specifications are based on the Peppol AS4 profile 2.0.2.
+  The specifications are stored in the `docs` folder of the submodule.
+  Nemhandel specific XAdES signatures, asynchronous responses and error codes are not yet supported.
+  See [#408](https://github.com/phax/phase4/issues/408).
 * An outgoing message that is answered with HTTP 401 (Unauthorized) now fails hard and is never retried, because phase4 cannot provide credentials on retry.
   The send result is `TRANSPORT_ERROR_NO_RETRY`. This applies independent of `phase4.http.response.accept.allstatuscodes`.
 * A received SOAP Fault with the fault code `DataEncodingUnknown` now has the disposition `PERMANENT` (previously `TRANSIENT`), so it stops all HTTP retries.
@@ -28,7 +34,6 @@ v4.8.2 - work in progress
 * The AS4 servlet now uses the HTTP status code of the `Phase4IncomingException` (e.g. 500 for MustUnderstand) instead of always 400.
   Exceptions without a status code still result in 400.
 * `AS4UnifiedResponse.setResponseError` only includes the stack trace in the HTTP response body if `GlobalDebug.isDebugMode()` is enabled; it is always logged.
-* Updated to ph-commons 12.5.2
 * Added `AbstractAS4MessageBuilder.logHandler (ILogHandler)` to redirect the messages of `isEveryRequiredFieldSet ()` of all sender builders, e.g. to collect the names of the missing fields instead of only logging them as warnings. The default behaviour (log as warning) is unchanged
 
 v4.8.1 - 2026-10-09
