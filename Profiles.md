@@ -18,7 +18,7 @@ Currently the following profiles are provided out of the box, in alphabetic orde
 * HR eDelivery in submodule `phase4-profile-hredelivery` (since v4.0.2)
   * See [[Profile HR eDelivery]] for further details
 * Nemhandel in submodule `phase4-profile-nemhandel` (since v4.8.2)
-  * Based on the Peppol profile; see the `docs` folder of the submodule for the specifications
+  * See [[Profile Nemhandel]] for further details
 * Peppol in submodule `phase4-profile-peppol`
   * See [[Profile Peppol]] for further details
 
