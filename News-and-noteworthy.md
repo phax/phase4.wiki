@@ -16,6 +16,12 @@ v5.0.0 - work in progress
   Unsigned standalone signals were never affected.
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 
+v4.8.3 - work in progress
+* The transitive dependency `jasypt` is now excluded from `wss4j-ws-security-common`. It is only used by WSS4J's `JasyptPasswordEncryptor` for `ENC(...)` passwords in Merlin crypto properties, and that class is only created by WSS4J's `WSHandler`, which phase4 does not use. See [#410](https://github.com/phax/phase4/pull/410)
+* Updated to ph-commons 12.5.3 - fixes the certificate revocation check: the configured `ERevocationCheckMode` and the soft fail setting were never applied, so the JDK default revocation checker was used and, in the default mode `CRL_BEFORE_OCSP`, the OCSP responder was contacted twice per check.
+  The modes now behave as their names say and the revocation soft-fail toggle is now effective.
+  If no CRL can be obtained via the `CRLCache`, the JDK now downloads the CRL from the distribution point itself, bypassing the configured `CRLDownloader`, and the `ocsp.enable` Security property no longer has any effect
+
 v4.8.2 - 2026-10-22
 * Requires ph-commons 12.5.2
 * (Peppol) Added the new configuration property `phase4.peppol.inbound.check-seat-id` (default `true`) to the `phase4-peppol-servlet`. If set to `false`, the Peppol seat ID pattern is no longer enforced for `PartyInfo/From/PartyId` and `PartyInfo/To/PartyId` of incoming messages, which is needed for Nemhandel Access Points.

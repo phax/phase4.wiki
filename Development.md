@@ -117,7 +117,6 @@ The `phase4-lib` depends at runtime on the following libraries:
 | jakarta.mail:jakarta.mail-api                | Eclipse Foundation AISBL        | https://jakarta.ee/specifications/mail/ |
 | jakarta.servlet:jakarta.servlet-api          | Eclipse Foundation AISBL        | https://jakarta.ee/specifications/servlet/ |
 | jakarta.xml.bind:jakarta.xml.bind-api        | Eclipse Foundation AISBL        | https://jakarta.ee/specifications/xml-binding/ |
-| org.jasypt:jasypt                            | jasypt Team                     | http://www.jasypt.org/ |
 | org.sl4j:jcl-over-slf4j                      | QOS.ch                          | https://www.slf4j.org/ |
 | com.google.code.findbugs:jsr305              | Findbugs team                   | **none** |
 | org.sl4j:jul-to-slf4j                        | QOS.ch                          | https://www.slf4j.org/ |
