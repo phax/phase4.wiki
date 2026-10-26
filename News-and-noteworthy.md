@@ -17,14 +17,17 @@ v5.0.0 - work in progress
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 
 v4.8.3 - work in progress
-* The transitive dependency `jasypt` is now excluded from `wss4j-ws-security-common`. It is only used by WSS4J's `JasyptPasswordEncryptor` for `ENC(...)` passwords in Merlin crypto properties, and that class is only created by WSS4J's `WSHandler`, which phase4 does not use. See [#410](https://github.com/phax/phase4/pull/410)
+* The transitive dependency `jasypt` is now excluded from `wss4j-ws-security-common`.
+  It is only used by WSS4J's `JasyptPasswordEncryptor` for `ENC(...)` passwords in Merlin crypto properties, and that class is only created by WSS4J's `WSHandler`, which phase4 does not use.
+  See [#410](https://github.com/phax/phase4/pull/410)
 * Updated to ph-commons 12.5.3 - fixes the certificate revocation check: the configured `ERevocationCheckMode` and the soft fail setting were never applied, so the JDK default revocation checker was used and, in the default mode `CRL_BEFORE_OCSP`, the OCSP responder was contacted twice per check.
   The modes now behave as their names say and the revocation soft-fail toggle is now effective.
   If no CRL can be obtained via the `CRLCache`, the JDK now downloads the CRL from the distribution point itself, bypassing the configured `CRLDownloader`, and the `ocsp.enable` Security property no longer has any effect
 
 v4.8.2 - 2026-10-22
 * Requires ph-commons 12.5.2
-* (Peppol) Added the new configuration property `phase4.peppol.inbound.check-seat-id` (default `true`) to the `phase4-peppol-servlet`. If set to `false`, the Peppol seat ID pattern is no longer enforced for `PartyInfo/From/PartyId` and `PartyInfo/To/PartyId` of incoming messages, which is needed for Nemhandel Access Points.
+* (Peppol) Added the new configuration property `phase4.peppol.inbound.check-seat-id` (default `true`) to the `phase4-peppol-servlet`.
+  If set to `false`, the Peppol seat ID pattern is no longer enforced for `PartyInfo/From/PartyId` and `PartyInfo/To/PartyId` of incoming messages, which is needed for Nemhandel Access Points.
   See [#408](https://github.com/phax/phase4/issues/408)
 * Added the new submodule `phase4-profile-nemhandel` with the profile ID `nemhandel`.
   It reuses the Peppol PMode and validator, because the Nemhandel eDelivery specifications are based on the Peppol AS4 profile 2.0.2.
@@ -40,7 +43,8 @@ v4.8.2 - 2026-10-22
 * The AS4 servlet now uses the HTTP status code of the `Phase4IncomingException` (e.g. 500 for MustUnderstand) instead of always 400.
   Exceptions without a status code still result in 400.
 * `AS4UnifiedResponse.setResponseError` only includes the stack trace in the HTTP response body if `GlobalDebug.isDebugMode()` is enabled; it is always logged.
-* Added `AbstractAS4MessageBuilder.logHandler (ILogHandler)` to redirect the messages of `isEveryRequiredFieldSet ()` of all sender builders, e.g. to collect the names of the missing fields instead of only logging them as warnings. The default behaviour (log as warning) is unchanged
+* Added `AbstractAS4MessageBuilder.logHandler (ILogHandler)` to redirect the messages of `isEveryRequiredFieldSet ()` of all sender builders, e.g. to collect the names of the missing fields instead of only logging them as warnings.
+  The default behaviour (log as warning) is unchanged
 
 v4.8.1 - 2026-10-09
 * Improved the Domibus compatibility mode (`phase4.compatibility.domibus`): `eb:MessageInfo/eb:Timestamp` is now always written with exactly 3 fraction digits.
@@ -64,7 +68,8 @@ v4.8.0 - 2026-10-01
   * `IAS4IncomingMessageMetadata` additionally offers the new methods `getLocalAddr()`, `getLocalPort()`, `getServerName()`, `getHttpVersion()` and `getSecure()`, so that it is visible which local endpoint was addressed and whether the message arrived via TLS at all.
     Note: if TLS is terminated by a reverse proxy, all of this refers to the connection between the proxy and phase4
   * The JSON representation of the incoming message metadata (`AS4IncomingHelper.getIncomingMetadataAsJson`) contains the new elements `LocalAddr`, `LocalPort`, `ServerName`, `HttpVersion`, `Secure` and `TlsConnection`
-  * The `Consumer` parameter of `BasicHttpPoster.sendGenericMessage(...)` and `BasicHttpPoster.sendGenericMessageWithRetries(...)` as well as the `AS4ClientSentMessage` constructors now take an `AS4ConnectionDetails` instead of a list of `X509Certificate`. `AS4ClientSentMessage.getRemoteTlsPeerCerts()` is kept as a shortcut. Backwards incompatible change
+  * The `Consumer` parameter of `BasicHttpPoster.sendGenericMessage(...)` and `BasicHttpPoster.sendGenericMessageWithRetries(...)` as well as the `AS4ClientSentMessage` constructors now take an `AS4ConnectionDetails` instead of a list of `X509Certificate`. `AS4ClientSentMessage.getRemoteTlsPeerCerts()` is kept as a shortcut.
+    Backwards incompatible change
 * (Peppol, HR eDelivery) The sending report now contains the details of the connection to C3 as `connection` (JSON) respectively `Connection` (XML).
   Unlike the raw HTTP response it is also emitted in case of success. The certificates are not part of it, because they are pretty large - use `getRawHttpResponse().getRemoteTlsPeerCerts()` to access them
 * (Peppol) The Peppol inbound message handling now compares the AS4 `CollaborationInfo/Service`, `CollaborationInfo/Service/@type` and `CollaborationInfo/Action` against the Process Identifier and the Document Type Identifier of the SBDH, as mandated by section 4.6 of the Peppol AS4 profile.
@@ -95,16 +100,22 @@ v4.7.0 - 2026-09-23
   * `ISMPTransportProfile` moved from `com.helger.peppol.smp` to `com.helger.edelivery.smp`.
     That changes the type of the constant `DEFAULT_TRANSPORT_PROFILE` as well as the signatures of `getTransportProfile()` and `setTransportProfile(ISMPTransportProfile)` in `AS4EndpointDetailProviderBDXR`, `AS4EndpointDetailProviderBDXR2`, `AS4EndpointDetailProviderPeppol` and `Phase4PeppolServletMessageProcessorSPI`. Backwards incompatible change
   * `ESMPTransportProfile.TRANSPORT_PROFILE_DBNA_AS4_V1` and `ESMPTransportProfile.TRANSPORT_PROFILE_ERACUN_AS4_V1` were removed - a network no longer needs to modify a Peppol enum to make its transport profiles known.
-    `Phase4DBNAllianceServletMessageProcessorSPI.DEFAULT_TRANSPORT_PROFILE` is now of type `EDBNAllianceTransportProfile` and `Phase4HREDeliveryServletMessageProcessorSPI.DEFAULT_TRANSPORT_PROFILE` is now of type `EHREDeliveryTransportProfile`. Backwards incompatible change
+    `Phase4DBNAllianceServletMessageProcessorSPI.DEFAULT_TRANSPORT_PROFILE` is now of type `EDBNAllianceTransportProfile` and `Phase4HREDeliveryServletMessageProcessorSPI.DEFAULT_TRANSPORT_PROFILE` is now of type `EHREDeliveryTransportProfile`.
+    Backwards incompatible change
   * The DNS based SMP URL providers moved from `com.helger.smpclient.url` to `com.helger.smpclient.url.dns`.
-    `Phase4CEFSender.URL_PROVIDER`, `Phase4EDelivery2Sender.URL_PROVIDER` and `Phase4EudamedSender.URL_PROVIDER` keep their type `IBDXLURLProvider`, but it now refers to the new package. Backwards incompatible change
-  * `Phase4PeppolSender.URL_PROVIDER` is now of type `com.helger.smpclient.url.dns.IBDXLURLProvider` instead of `com.helger.smpclient.url.IPeppolURLProvider`, because `IPeppolURLProvider` was deprecated in favour of `IBDXLURLProvider`. Backwards incompatible change
+    `Phase4CEFSender.URL_PROVIDER`, `Phase4EDelivery2Sender.URL_PROVIDER` and `Phase4EudamedSender.URL_PROVIDER` keep their type `IBDXLURLProvider`, but it now refers to the new package.
+    Backwards incompatible change
+  * `Phase4PeppolSender.URL_PROVIDER` is now of type `com.helger.smpclient.url.dns.IBDXLURLProvider` instead of `com.helger.smpclient.url.IPeppolURLProvider`, because `IPeppolURLProvider` was deprecated in favour of `IBDXLURLProvider`.
+    Backwards incompatible change
   * All classes of the submodule `dbnalliance-xhe` moved from the package `com.helger.peppol.xhe` to `com.helger.dbnalliance.xhe` - the class names are unchanged.
-    The parameter type of `IPhase4DBNAllianceIncomingXHEHandlerSPI.handleIncomingXHE(...)` changed accordingly, so every implementation of that SPI needs to adapt its import. Backwards incompatible change
+    The parameter type of `IPhase4DBNAllianceIncomingXHEHandlerSPI.handleIncomingXHE(...)` changed accordingly, so every implementation of that SPI needs to adapt its import.
+    Backwards incompatible change
   * `PeppolSBDHDataReader.setCheckForCountryC1(boolean)` was removed - the Country C1 element of an incoming SBDH is now always checked, as soon as the SBDH value checks are enabled.
-    The deprecated methods `Phase4PeppolDefaultReceiverConfiguration.setCheckSBDHForMandatoryCountryC1(boolean)` and `Phase4PeppolReceiverConfigurationBuilder.checkSBDHForMandatoryCountryC1(boolean)` therefore no longer have any effect. Behavioural change
+    The deprecated methods `Phase4PeppolDefaultReceiverConfiguration.setCheckSBDHForMandatoryCountryC1(boolean)` and `Phase4PeppolReceiverConfigurationBuilder.checkSBDHForMandatoryCountryC1(boolean)` therefore no longer have any effect.
+    Behavioural change
   * `MozillaNSSTrustStore` moved from `com.helger.peppol.security` to `com.helger.nss` in the new standalone project [ph-nss](https://github.com/phax/ph-nss), because the Mozilla NSS root certificates have nothing to do with Peppol and are updated every couple of weeks.
-    `phase4-profile-peppol` therefore declares the new dependency `com.helger:ph-nss` for `Phase4PeppolHttpClientSettings.setSSLContextPeppolMozillaNSS()`. The API of the class is unchanged
+    `phase4-profile-peppol` therefore declares the new dependency `com.helger:ph-nss` for `Phase4PeppolHttpClientSettings.setSSLContextPeppolMozillaNSS()`.
+    The API of the class is unchanged
   * The NAPTR lookup of `AbstractBDXLURLProvider.getSMPURIOfParticipant` now uses an absolute DNS name, so that the DNS search path of the operating system is no longer applied to it.
     Previously an unresolvable participant lead to one additional DNS query per `search` entry of the operating system resolver configuration, each of which could run into the full DNS timeout
 * Updated to peppol-reporting 4.4.0
