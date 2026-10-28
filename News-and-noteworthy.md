@@ -16,7 +16,7 @@ v5.0.0 - work in progress
   Unsigned standalone signals were never affected.
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 
-v4.8.3 - work in progress
+v4.8.3 - 2026-10-28
 * The transitive dependency `jasypt` is now excluded from `wss4j-ws-security-common`.
   It is only used by WSS4J's `JasyptPasswordEncryptor` for `ENC(...)` passwords in Merlin crypto properties, and that class is only created by WSS4J's `WSHandler`, which phase4 does not use.
   See [#410](https://github.com/phax/phase4/pull/410)
@@ -26,7 +26,8 @@ v4.8.3 - work in progress
 * ebMS 3.0 Core section 5.2.2.1 requires `eb:MessageId` and `eb:RefToMessageId` to be a valid RFC 2822 `msg-id` (`id-left@id-right` without angle brackets). This is now checked.
   Incoming values are trimmed first (whitespace-only values are kept as they are).
   A pushed UserMessage on leg 1 with an invalid `eb:MessageId` - for example a whitespace-only value, a value without `@` or with embedded whitespace - is rejected with `EBMS:0009`.
-  Invalid IDs in all other incoming cases (UserMessages on leg 2, pulled UserMessages, any `eb:RefToMessageId` and all SignalMessages) only lead to a warning, so that ongoing message exchanges are not disrupted. The profile validators also only emit warnings for this.
+  Invalid IDs in all other incoming cases (UserMessages on leg 2, pulled UserMessages, any `eb:RefToMessageId` and all SignalMessages) only lead to a warning, so that ongoing message exchanges are not disrupted.
+  The profile validators also only emit warnings for this.
   Outgoing messages: an invalid `eb:MessageId` now fails (`IllegalArgumentException` in `MessageHelperMethods.createEbms3MessageInfo`), and an invalid `messageID` or `refToMessageID` set on a sender builder makes `isEveryRequiredFieldSet()` fail.
   A referenced ID that is passed to `createEbms3MessageInfo` - e.g. the ID of a received message - is sent unchanged with a warning.
   `MessageHelperMethods.setCustomMessageIDSuffix` now also rejects suffixes that would lead to invalid message IDs (e.g. a trailing dot or consecutive dots).
