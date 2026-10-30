@@ -16,6 +16,15 @@ v5.0.0 - work in progress
   Unsigned standalone signals were never affected.
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 
+v4.8.4 - work in progress
+* A pushed incoming UserMessage on leg 1 with an invalid RFC 2822 `eb:MessageId` is **no longer rejected by default**, because senders in production environments do not always adhere to the rules.
+  The rejection with `EBMS:0009` that was added in v4.8.3 can be enabled with the new configuration property `phase4.incoming.strict.messageids` (default `false`), and `AS4Configuration.isIncomingStrictMessageIDs()` was added.
+  If it is disabled, these messages only lead to a warning, like all other incoming cases. Whitespace-only values are included in this.
+  The checks of outgoing `eb:MessageId` values are not affected and always apply.
+  See [#413](https://github.com/phax/phase4/pull/413)
+* An invalid `refToMessageID` set on a sender builder no longer makes `isEveryRequiredFieldSet()` fail, because the referenced ID may stem from a received message and is not under the control of the sender.
+  The value is sent unchanged with a warning.
+
 v4.8.3 - 2026-10-28
 * The transitive dependency `jasypt` is now excluded from `wss4j-ws-security-common`.
   It is only used by WSS4J's `JasyptPasswordEncryptor` for `ENC(...)` passwords in Merlin crypto properties, and that class is only created by WSS4J's `WSHandler`, which phase4 does not use.
