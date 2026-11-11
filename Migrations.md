@@ -5,6 +5,29 @@ This page contains everything necessary related to migrating phase4 versions
 
 * The usage of the configuration file `phase4.properties` and `private-phase4.properties` was removed.
   Use `application.properties` or `private-application.properties`, environment variables or system properties instead.
+  `AS4Configuration.createPhase4ValueProvider()` was removed - use `ConfigFactory.createDefaultValueProvider()` instead.
+* The client side validation of outgoing business documents was removed, together with the dependencies on phive and phive-rules.
+  Remove all calls to `validationRegistry(...)`, `validationConfiguration(...)` and `disableValidation()` on the Peppol and HR eDelivery sender builders and validate the business document before sending it.
+* All elements that were deprecated for removal were removed:
+  * `AS4BidirectionalClientHelper`: the overloads of `sendAS4UserMessageAndReceiveAS4SignalMessage`, `sendAS4PullRequestAndReceiveAS4UserMessage` and `sendAS4PullRequestAndReceiveAS4UserOrSignalMessage` without the `IAS4SoapFaultConsumer` parameter - pass `null` as the last parameter instead
+  * `AS4ClientSentMessage`: the constructor without `AS4ConnectionDetails` - pass `null` as the second parameter instead
+  * `AS4Configuration`: `DEFAULT_PHASE4_INCOMING_DUPLICATEDISPOSAL_MINUTES` and `getIncomingDuplicateDisposalMinutes()` - use `DEFAULT_PHASE4_INCOMING_DUPLICATEDISPOSAL_DURATION` and `getIncomingDuplicateDisposal()` instead
+  * `AS4DefaultPModeResolver`: the 3 argument version of `createDefaultPMode` - override the 5 argument version instead
+  * `ECryptoAlgorithmCrypt`: `ENCRPYTION_ALGORITHM_DEFAULT` - use `ENCRYPTION_ALGORITHM_DEFAULT` instead
+  * `ICryptoAlgorithmCrypt` and `ECryptoAlgorithmCrypt`: `getOID()` - use `getOIDString()` instead.
+    `getOIDString()` no longer has a default implementation, so custom implementations of `ICryptoAlgorithmCrypt` must implement it.
+    phase4 itself no longer needs Bouncy Castle for this interface.
+  * `IAS4IncomingMessageMetadata`: `remoteTlsCerts()` and `hasRemoteTlsCerts()` - use `remoteTlsClientCerts()` and `hasRemoteTlsClientCerts()` instead
+  * `AS4IncomingMessageMetadata`: `setRemoteTlsCerts(X509Certificate[])` - use `setRemoteTlsClientCerts(X509Certificate[])` instead
+  * `IHttpPoster` and `BasicHttpPoster`: the overloads of `sendGenericMessage` and `sendGenericMessageWithRetries` without the `Consumer<AS4ConnectionDetails>` parameter - pass `null` as the last parameter instead.
+    The overloads with the consumer parameter no longer have a default implementation in `IHttpPoster`, so custom implementations must implement them.
+  * `WSS4JAttachment`: `createIncomingFileAttachment(MimeBodyPart, AS4ResourceHelper)` - use `createIncomingFileAttachment(AS4IncomingMimePart, AS4ResourceHelper)` instead
+  * `Phase4PeppolSender`: `REGEX_SEAT_ID` - use `PeppolIdentifierHelper.REGEX_SEAT_ID` instead
+  * `Phase4PeppolSender`: the version of `createSBDH` without the `MLS_TO` and `MLS_TYPE` parameters - pass `null` for both instead
+  * `Phase4PeppolDefaultReceiverConfiguration`: `isCheckSBDHForMandatoryCountryC1()` and `setCheckSBDHForMandatoryCountryC1(boolean)` - the check is always performed
+  * `Phase4PeppolReceiverConfiguration`: `isCheckSBDHForMandatoryCountryC1()`, `isCheckSigningCertificateRevocation()` and the builder method `checkSBDHForMandatoryCountryC1(boolean)`.
+    Use `isCheckAPSigningCertificateRevocation()` instead of `isCheckSigningCertificateRevocation()`.
+    The parameter `bCheckSBDHForMandatoryCountryC1` was removed from the constructor.
 
 ## Upgrade from 4.8.x to 4.9.x
 

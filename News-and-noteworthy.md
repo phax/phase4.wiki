@@ -15,6 +15,12 @@ v5.0.0 - work in progress
   This fixes a real gap: a **signed** standalone Receipt or Error could not be processed by the AS4 servlet at all, because no PMode could be determined and the signature verification requires one.
   Unsigned standalone signals were never affected.
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
+* Removed the client side validation of outgoing business documents and with it the dependencies on phive and phive-rules.
+  Removed the methods `validationRegistry`, `validationConfiguration` and `disableValidation` from `Phase4PeppolSender.PeppolUserMessageBuilder` as well as the classes `Phase4PeppolValidation`, `IPhase4PeppolValidationResultHandler`, `Phase4PeppolValidatonResultHandler` and `Phase4PeppolValidationException`.
+  Removed the methods `validationConfiguration` and `disableValidation` from `Phase4HREdeliverySender.HREDeliveryUserMessageBuilder` as well as the classes `Phase4HREdeliveryValidation`, `IPhase4HREdeliveryValidationResultHandler`, `Phase4HREdeliveryValidatonResultHandler` and `Phase4HREdeliveryValidationException`.
+  The business document must be validated by the caller before sending it.
+* Removed all elements that were deprecated for removal - see [[Migrations]] for the full list and the replacements
+* Removed the support for the configuration files `phase4.properties` and `private-phase4.properties` - use `application.properties` or `private-application.properties` instead
 
 v4.9.0 - 2026-11-11
 * Requires at least ph-commons 12.6.0

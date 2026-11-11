@@ -62,6 +62,8 @@ The client side validation of outgoing business documents is implemented using
   Additional rules for other formats are available via 
   [phive-rules](https://github.com/phax/phive-rules) (OSS, Apache 2.0 License)
   and can be added to the configuration.
+  **Note:** since v5.0.0 phase4 no longer contains client side validation and does not depend on phive anymore.
+  The business document must be validated by the caller before sending it.
 
 ## Subproject phase4-hredelivery-servlet
 
