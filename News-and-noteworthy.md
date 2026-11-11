@@ -16,7 +16,7 @@ v5.0.0 - work in progress
   Unsigned standalone signals were never affected.
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 
-v4.9.0 - work in progress
+v4.9.0 - 2026-11-11
 * Requires at least ph-commons 12.6.0
 * Updated to ph-web 11.5.0
 * Updated to peppol-commons 13.2.2 - the HTTP `Retry-After` response header of SMP lookups is now limited (default 30 seconds, `SMPHttpClientSettings.setMaxRetryAfter`).
