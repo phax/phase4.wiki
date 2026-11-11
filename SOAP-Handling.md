@@ -118,7 +118,8 @@ All properties except the SOAP version and the raw XML may be `null` if they wer
 
 ### Retry disposition
 
-The method `AS4SoapFault.getDisposition()` maps the fault code onto the enum `EAS4FaultDisposition`, to tell whether re-sending the very same message can help at all:
+The method `AS4SoapFault.getDisposition()` maps the fault code onto the enum `EAS4FaultDisposition`, to tell whether re-sending the very same message at a later point in time can help at all.
+It also decides whether the HTTP retries continue (see below):
 
 | Fault code (local part) | Disposition |
 |---|---|
@@ -126,6 +127,7 @@ The method `AS4SoapFault.getDisposition()` maps the fault code onto the enum `EA
 | `Sender` (SOAP 1.2) | `PERMANENT` |
 | `VersionMismatch` | `PERMANENT` |
 | `MustUnderstand` | `PERMANENT` |
+| `DataEncodingUnknown` (SOAP 1.2) | `PERMANENT` |
 | `Server` (SOAP 1.1) / `Receiver` (SOAP 1.2) | `TRANSIENT` |
 | unknown or absent fault code | `TRANSIENT` |
 
@@ -133,12 +135,15 @@ The method `AS4SoapFault.getDisposition()` maps the fault code onto the enum `EA
 
 ### Effect on the HTTP retries
 
-The effect of a received SOAP Fault on the HTTP retries depends on the configuration property `phase4.http.response.accept.allstatuscodes` (see [[Configuration]]):
+* A SOAP Fault with a `PERMANENT` disposition is **never retried** on the HTTP level - independent of the HTTP status code it is received with (e.g. `500` or `503`, which would otherwise be retried).
+* A SOAP Fault with a `TRANSIENT` disposition is retried according to the HTTP status code of the response, like any other HTTP response: `408`, `425`, `429` and `503` are always retried, `500`, `502` and `504` only if `HttpRetrySettings.isReplaySafe()` is `true` (the default), all others never. E.g. a `Receiver` fault with HTTP `503` is retried, but with HTTP `200` or `400` it is not. After the last try, the fault is surfaced to the caller.
 
-* `phase4.http.response.accept.allstatuscodes=true` (the **default**): every HTTP response is processed, no matter its status code. A SOAP Fault response therefore terminates the sending regularly - no retry is performed at all, and the fault is surfaced to the caller.
-* `phase4.http.response.accept.allstatuscodes=false`: a response with a status code &ge; 300 leads to an exception, which normally triggers the configured HTTP retries. In that case:
-    * a fault with a `PERMANENT` disposition raises an `AS4SoapFaultException` that **stops all remaining retries immediately** (behavioural change in v4.6.0 - previously all configured retries were exhausted)
-    * a fault with a `TRANSIENT` disposition keeps the regular retry handling; the fault is nevertheless surfaced to the caller
+How a permanent fault stops the sending depends on the configuration property `phase4.http.response.accept.allstatuscodes` (see [[Configuration]]):
+
+* `phase4.http.response.accept.allstatuscodes=true` (the **default**): every HTTP response is processed, no matter its status code. The retry is vetoed via `HttpRetryVeto`, the sending terminates regularly and the fault is surfaced to the caller.
+* `phase4.http.response.accept.allstatuscodes=false`: a response with a status code &ge; 300 leads to an exception. If it contains a SOAP Fault with a `PERMANENT` disposition, an `AS4SoapFaultException` is raised that **stops all remaining retries immediately**.
+
+Before v4.9.0, a transient SOAP Fault was only retried if `phase4.http.response.accept.allstatuscodes` was disabled, because phase4 did not retry based on HTTP status codes before.
 
 `AS4SoapFaultException` (package `com.helger.phase4.model.soapfault`) carries the received `AS4SoapFault` (via `getSoapFault()`) and the AS4 message ID of the sent message (via `getSentMessageID()` / `hasSentMessageID()`).
 It deliberately extends `java.io.IOException` and **not** `Phase4Exception`, so that it can pass through the Apache HttpClient response handler and the HTTP retry handling, whose signatures only allow `IOException`.

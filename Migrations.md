@@ -6,6 +6,24 @@ This page contains everything necessary related to migrating phase4 versions
 * The usage of the configuration file `phase4.properties` and `private-phase4.properties` was removed.
   Use `application.properties` or `private-application.properties`, environment variables or system properties instead.
 
+## Upgrade from 4.8.x to 4.9.x
+
+v4.9.0 changed the HTTP retry handling of outgoing messages (see [#416](https://github.com/phax/phase4/issues/416)).
+No source changes are required, but the behaviour changed:
+
+* Only failures that are classified as retriable by `HttpRetryClassifier` are retried. Until now every `IOException` was retried.
+  Most notably SSL/TLS errors, HTTP protocol errors and interrupted requests are no longer retried.
+* The HTTP status codes `408`, `425`, `429` and `503` are now always retried, and `500`, `502` and `504` if `HttpRetrySettings.isReplaySafe()` is `true` (the default).
+  This is independent of `phase4.http.response.accept.allstatuscodes`.
+  Use `HttpRetrySettings.setReplaySafe(false)` to only retry the cases where the request provably did not reach the receiver.
+* A received SOAP Fault with a `PERMANENT` disposition is never retried. A SOAP Fault with a `TRANSIENT` disposition is retried according to the HTTP status code - e.g. a `Receiver` fault with HTTP `503` is now also retried if `phase4.http.response.accept.allstatuscodes` is enabled (the default).
+* The retry feasibility of failed SMP lookups changed (see `SMPRetryClassifier`): an unreachable SMP and HTTP `5xx`/`429`/`408` responses now lead to `TRANSPORT_ERROR` (retry feasible), whereas HTTP `400`/`403`/`404` responses, invalid SMP responses and a missing endpoint now lead to `TRANSPORT_ERROR_NO_RETRY`.
+* An unknown host is retried only once by default - use `HttpRetrySettings.setMaxRetriesUnknownHost(int)` to change it.
+* A `Retry-After` response header longer than `HttpRetrySettings.getMaxRetryAfter()` (default 5 minutes) means no retry.
+* The `retryIncreaseFactor` is now already applied to the second retry, and the increase is limited by `HttpRetrySettings.getMaxDurationBeforeRetry()` (default 5 minutes).
+* The automatic retries of Apache HttpClient are now disabled in all phase4 provided `HttpClientSettings`.
+  If you provide your own `HttpClientSettings`, call `setDisableAutomaticRetries(true)` on them, to avoid that Apache HttpClient retries a request in addition.
+
 ## Upgrade from 4.7.x to 4.8.x (current)
 
 v4.8.0 changed the way the details of the TLS connection of a single AS4 message are surfaced, and it updated to WSS4J 4.0.2.
