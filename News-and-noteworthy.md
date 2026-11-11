@@ -19,8 +19,10 @@ v5.0.0 - work in progress
 v4.9.0 - work in progress
 * Requires at least ph-commons 12.6.0
 * Updated to ph-web 11.5.0
-* Updated to peppol-commons 13.2.2 - the HTTP `Retry-After` response header of SMP lookups is now limited (default 30 seconds, `SMPHttpClientSettings.setMaxRetryAfter`). If the SMP requests a longer waiting time, the lookup fails instead of blocking.
-* Reworked the HTTP retry handling of outgoing messages, to only retry if a retry is feasible. See [#416](https://github.com/phax/phase4/issues/416)
+* Updated to peppol-commons 13.2.2 - the HTTP `Retry-After` response header of SMP lookups is now limited (default 30 seconds, `SMPHttpClientSettings.setMaxRetryAfter`).
+  If the SMP requests a longer waiting time, the lookup fails instead of blocking.
+* Reworked the HTTP retry handling of outgoing messages, to only retry if a retry is feasible.
+  See [#416](https://github.com/phax/phase4/issues/416)
   The guiding question is, whether the request could have reached the server.
   The new class `HttpRetryClassifier` with the enum `EHttpRetryClassification` contains the decision logic.
     * Retried for any request (the request was never sent): connection refused, connect timeout, connection request timeout, no route to host and unknown host (by default only 1 retry, see `HttpRetrySettings.setMaxRetriesUnknownHost(int)`)
@@ -35,12 +37,15 @@ v4.9.0 - work in progress
   If it exceeds `HttpRetrySettings.maxRetryAfter` (default 5 minutes), no retry happens.
 * Added the new property `HttpRetrySettings.jitterFactor` (default `0` = no jitter) to randomly change the waiting time before a retry by up to the provided factor.
 * Added the new property `HttpRetrySettings.maxDurationBeforeRetry` (default 5 minutes) to limit the increase of the waiting time via `retryIncreaseFactor`.
-* The `retryIncreaseFactor` of `HttpRetrySettings` is now already applied to the second retry, as documented. Until now it was only applied from the third retry on.
-* A received SOAP Fault with a `PERMANENT` disposition is never retried, also if `phase4.http.response.accept.allstatuscodes` is enabled (the default) and the HTTP status code would allow a retry. The sending terminates regularly in that case.
+* The `retryIncreaseFactor` of `HttpRetrySettings` is now already applied to the second retry, as documented.
+  Until now it was only applied from the third retry on.
+* A received SOAP Fault with a `PERMANENT` disposition is never retried, also if `phase4.http.response.accept.allstatuscodes` is enabled (the default) and the HTTP status code would allow a retry.
+  The sending terminates regularly in that case.
   For this, the new class `HttpRetryVeto` allows an HTTP response handler to veto the retry of the response it is handling.
 * A received SOAP Fault with a `TRANSIENT` disposition is retried according to the HTTP status code of the response, independent of `phase4.http.response.accept.allstatuscodes`.
 * Waiting before a retry can now be interrupted, which stops all retries.
-* The HTTP response headers of `AS4ClientSentMessage` now only contain the headers of the last try. Until now the headers of all tries were accumulated.
+* The HTTP response headers of `AS4ClientSentMessage` now only contain the headers of the last try.
+  Until now the headers of all tries were accumulated.
 * A SOAP Fault received on a previous try is no longer reported, if the last try succeeded without a SOAP Fault.
 * Disabled the automatic retries of Apache HttpClient for all phase4 specific `HttpClientSettings` implementations, for `BasicHttpPoster.createDefaultHttpClientFactory()` and for the default of all message builders, because retries are handled on the phase4-level.
   Until now Apache HttpClient additionally retried once for the HTTP status codes `429` and `503`, waiting for any `Retry-After` duration without a limit.
@@ -82,7 +87,8 @@ v4.8.3 - 2026-10-28
 * Updated to ph-commons 12.5.3 - fixes the certificate revocation check: the configured `ERevocationCheckMode` and the soft fail setting were never applied, so the JDK default revocation checker was used and, in the default mode `CRL_BEFORE_OCSP`, the OCSP responder was contacted twice per check.
   The modes now behave as their names say and the revocation soft-fail toggle is now effective.
   If no CRL can be obtained via the `CRLCache`, the JDK now downloads the CRL from the distribution point itself, bypassing the configured `CRLDownloader`, and the `ocsp.enable` Security property no longer has any effect
-* ebMS 3.0 Core section 5.2.2.1 requires `eb:MessageId` and `eb:RefToMessageId` to be a valid RFC 2822 `msg-id` (`id-left@id-right` without angle brackets). This is now checked.
+* ebMS 3.0 Core section 5.2.2.1 requires `eb:MessageId` and `eb:RefToMessageId` to be a valid RFC 2822 `msg-id` (`id-left@id-right` without angle brackets).
+  This is now checked.
   Incoming values are trimmed first (whitespace-only values are kept as they are).
   A pushed UserMessage on leg 1 with an invalid `eb:MessageId` - for example a whitespace-only value, a value without `@` or with embedded whitespace - is rejected with `EBMS:0009`.
   Invalid IDs in all other incoming cases (UserMessages on leg 2, pulled UserMessages, any `eb:RefToMessageId` and all SignalMessages) only lead to a warning, so that ongoing message exchanges are not disrupted.
@@ -104,7 +110,8 @@ v4.8.2 - 2026-10-22
   Nemhandel specific XAdES signatures, asynchronous responses and error codes are not yet supported.
   See [#408](https://github.com/phax/phase4/issues/408).
 * An outgoing message that is answered with HTTP 401 (Unauthorized) now fails hard and is never retried, because phase4 cannot provide credentials on retry.
-  The send result is `TRANSPORT_ERROR_NO_RETRY`. This applies independent of `phase4.http.response.accept.allstatuscodes`.
+  The send result is `TRANSPORT_ERROR_NO_RETRY`.
+  This applies independent of `phase4.http.response.accept.allstatuscodes`.
 * A received SOAP Fault with the fault code `DataEncodingUnknown` now has the disposition `PERMANENT` (previously `TRANSIENT`), so it stops all HTTP retries.
 * SOAP Fault detection of the outgoing client is now also applied to responses with a `multipart` Content-Type, and to Pull Request responses (the fault is logged and dumped, and not interpreted as an ebMS message).
   `AbstractAS4PullRequestBuilder` has a new optional `soapFaultConsumer` to receive the fault, and the `AS4BidirectionalClientHelper.sendAS4PullRequestAndReceive...` methods have new overloads with a trailing `IAS4SoapFaultConsumer` parameter.
@@ -137,10 +144,12 @@ v4.8.0 - 2026-10-01
   * `IAS4IncomingMessageMetadata` additionally offers the new methods `getLocalAddr()`, `getLocalPort()`, `getServerName()`, `getHttpVersion()` and `getSecure()`, so that it is visible which local endpoint was addressed and whether the message arrived via TLS at all.
     Note: if TLS is terminated by a reverse proxy, all of this refers to the connection between the proxy and phase4
   * The JSON representation of the incoming message metadata (`AS4IncomingHelper.getIncomingMetadataAsJson`) contains the new elements `LocalAddr`, `LocalPort`, `ServerName`, `HttpVersion`, `Secure` and `TlsConnection`
-  * The `Consumer` parameter of `BasicHttpPoster.sendGenericMessage(...)` and `BasicHttpPoster.sendGenericMessageWithRetries(...)` as well as the `AS4ClientSentMessage` constructors now take an `AS4ConnectionDetails` instead of a list of `X509Certificate`. `AS4ClientSentMessage.getRemoteTlsPeerCerts()` is kept as a shortcut.
+  * The `Consumer` parameter of `BasicHttpPoster.sendGenericMessage(...)` and `BasicHttpPoster.sendGenericMessageWithRetries(...)` as well as the `AS4ClientSentMessage` constructors now take an `AS4ConnectionDetails` instead of a list of `X509Certificate`.
+    `AS4ClientSentMessage.getRemoteTlsPeerCerts()` is kept as a shortcut.
     Backwards incompatible change
 * (Peppol, HR eDelivery) The sending report now contains the details of the connection to C3 as `connection` (JSON) respectively `Connection` (XML).
-  Unlike the raw HTTP response it is also emitted in case of success. The certificates are not part of it, because they are pretty large - use `getRawHttpResponse().getRemoteTlsPeerCerts()` to access them
+  Unlike the raw HTTP response it is also emitted in case of success.
+  The certificates are not part of it, because they are pretty large - use `getRawHttpResponse().getRemoteTlsPeerCerts()` to access them
 * (Peppol) The Peppol inbound message handling now compares the AS4 `CollaborationInfo/Service`, `CollaborationInfo/Service/@type` and `CollaborationInfo/Action` against the Process Identifier and the Document Type Identifier of the SBDH, as mandated by section 4.6 of the Peppol AS4 profile.
   A mismatch currently only emits a warning - in one of the next versions it will be elevated to an error that rejects the message
 * Fixed an error that the size of the encryption session key did not follow the configured encryption algorithm.
@@ -149,7 +158,8 @@ v4.8.0 - 2026-10-01
   Added `ECryptoAlgorithmCrypt.getKeySizeBits()`, `ECryptoAlgorithmCrypt.createKeyGenerator()` and `AS4CryptParams.hasExplicitSessionKeyProvider()`.
   See [#401](https://github.com/phax/phase4/pull/401) - thx @Dinpo
 * The PMode setting `ReceptionAwareness.DuplicateDetection` is now honoured for incoming messages.
-  Previously it was stored but never consulted, so the duplicate check always ran. If the resolved PMode explicitly disables duplicate detection, the check is now skipped - the default behaviour is unchanged.
+  Previously it was stored but never consulted, so the duplicate check always ran.
+  If the resolved PMode explicitly disables duplicate detection, the check is now skipped - the default behaviour is unchanged.
   See [#402](https://github.com/phax/phase4/pull/402) - thx @Dinpo
 * (ENTSOG) Fixed the value of `ENTSOGPMode.ENTSOG_PARTY_ID_TYPE` to `http://www.entsoe.eu/eic-codes/eic-party-codes-x` (host `entsoe.eu`, not `entsog.eu`), as required by the ENTSOG AS4 Usage Profile.
   See [#403](https://github.com/phax/phase4/pull/403) - thx @Dinpo
@@ -159,15 +169,18 @@ v4.8.0 - 2026-10-01
   See [#404](https://github.com/phax/phase4/issues/404) - thx @Dinpo
 * Added the new configuration property `phase4.incoming.security.enforcepmode` (default: `false`; see `AS4Configuration.isIncomingSecurityEnforcePMode()`).
   If enabled, an incoming UserMessage must be signed if the effective PMode leg defines a signature algorithm, and it must be encrypted if the effective PMode leg defines an encryption algorithm.
-  Otherwise it is rejected with `EBMS:0103` (Policy Noncompliance) before any message processor SPI is invoked. Signal messages are not affected.
+  Otherwise it is rejected with `EBMS:0103` (Policy Noncompliance) before any message processor SPI is invoked.
+  Signal messages are not affected.
   See [#404](https://github.com/phax/phase4/issues/404) - thx @Dinpo
 
 v4.7.0 - 2026-09-23
 * Updated to peppol-commons 13.0.0.
   It introduces the network neutral submodules `edelivery-commons`, `edelivery-id`, `edelivery-sbdh`, `smp-client-base` and `bdxr-id`, so that Peppol, DBNAlliance, HR eDelivery and future networks share their base types instead of each copying them.
-  Several of the moved types are part of the phase4 API as well, so this version is **not** a drop-in replacement for v4.6.x. See [[Migrations]] for details
+  Several of the moved types are part of the phase4 API as well, so this version is **not** a drop-in replacement for v4.6.x.
+  See [[Migrations]] for details
   * `ISMPTransportProfile` moved from `com.helger.peppol.smp` to `com.helger.edelivery.smp`.
-    That changes the type of the constant `DEFAULT_TRANSPORT_PROFILE` as well as the signatures of `getTransportProfile()` and `setTransportProfile(ISMPTransportProfile)` in `AS4EndpointDetailProviderBDXR`, `AS4EndpointDetailProviderBDXR2`, `AS4EndpointDetailProviderPeppol` and `Phase4PeppolServletMessageProcessorSPI`. Backwards incompatible change
+    That changes the type of the constant `DEFAULT_TRANSPORT_PROFILE` as well as the signatures of `getTransportProfile()` and `setTransportProfile(ISMPTransportProfile)` in `AS4EndpointDetailProviderBDXR`, `AS4EndpointDetailProviderBDXR2`, `AS4EndpointDetailProviderPeppol` and `Phase4PeppolServletMessageProcessorSPI`.
+    Backwards incompatible change
   * `ESMPTransportProfile.TRANSPORT_PROFILE_DBNA_AS4_V1` and `ESMPTransportProfile.TRANSPORT_PROFILE_ERACUN_AS4_V1` were removed - a network no longer needs to modify a Peppol enum to make its transport profiles known.
     `Phase4DBNAllianceServletMessageProcessorSPI.DEFAULT_TRANSPORT_PROFILE` is now of type `EDBNAllianceTransportProfile` and `Phase4HREDeliveryServletMessageProcessorSPI.DEFAULT_TRANSPORT_PROFILE` is now of type `EHREDeliveryTransportProfile`.
     Backwards incompatible change
@@ -237,10 +250,13 @@ v4.6.2 - 2026-09-23
 v4.6.1 - 2026-08-24
 * A PMode template that is synthesized for an incoming message now carries the `Service` and the `Action` of that message.
   Previously `AS4DefaultPModeResolver` received both values, used them to look up an existing PMode, and silently dropped them when it had to fall back to the AS4 profile template.
-  As a result, a profile validator that checks `PMode.Leg[x].BusinessInfo.Service` or `...Action` could never succeed on such a template - which made every incoming message fail for receivers that do not pre-register their PModes. Of the shipped profiles, only BDEW performs those checks.
+  As a result, a profile validator that checks `PMode.Leg[x].BusinessInfo.Service` or `...Action` could never succeed on such a template - which made every incoming message fail for receivers that do not pre-register their PModes.
+  Of the shipped profiles, only BDEW performs those checks.
   See [#213](https://github.com/phax/phase4/issues/213) - thx @ErrorCode-404 and @haniatadapton
-  * Added the new method `IAS4Profile.createPModeTemplate(String,String,String,String,String)` that additionally takes the Service and the Action. It has a default implementation that delegates to the existing 3 argument method and afterwards fills in the Service and the Action of leg 1, but only if the created template left them empty - so existing implementations of `IAS4Profile` need no change
-  * Added the new method `AS4DefaultPModeResolver.createDefaultPMode(String,String,String,String,String)`, which is now used by `findPMode`. The 3 argument version was deprecated and is no longer called
+  * Added the new method `IAS4Profile.createPModeTemplate(String,String,String,String,String)` that additionally takes the Service and the Action.
+    It has a default implementation that delegates to the existing 3 argument method and afterwards fills in the Service and the Action of leg 1, but only if the created template left them empty - so existing implementations of `IAS4Profile` need no change
+  * Added the new method `AS4DefaultPModeResolver.createDefaultPMode(String,String,String,String,String)`, which is now used by `findPMode`.
+    The 3 argument version was deprecated and is no longer called
 * Which message parts must be covered by the signature of an incoming message is now AS4 profile specific, instead of being hard wired in `AS4IncomingHandler`.
   The generic default no longer requires the SOAP `Body` element to be signed, if the incoming message contains attachments: the AS4 profile chapter 5.1.4 requires the (possibly empty) SOAP `Body` to be part of the signature, but chapter 5.1.5 requires only the `eb:Messaging` header element and all MIME body parts for "SOAP with Attachments" messages - so the previous check was too strict for those.
   The ebMS `Messaging` header element and all attachments are still required to be covered in all cases.
@@ -250,7 +266,8 @@ v4.6.1 - 2026-08-24
     Profiles with different requirements can override it
   * Added the new static method `IAS4ProfileValidator.getDefaultRequiredSignedParts(boolean)` with the generic AS4 rules.
     It is used by the default implementation of `getRequiredSignedParts`, as well as for messages without an AS4 profile, and can be called by overriding implementations
-  * The AS4 profile is now determined before the signature coverage check instead of after it. None of the shipped profiles overrides the generic rules
+  * The AS4 profile is now determined before the signature coverage check instead of after it.
+    None of the shipped profiles overrides the generic rules
 * The dependency to `ph-bc` (Bouncy Castle) is now `optional` in `phase4-lib`, so that it is no longer inherited by every consumer.
   Only the deprecated Bouncy Castle based OID API - as well as reflection and AOT tooling that eagerly resolves all method descriptors - still requires it at runtime.
   Actual signing and encryption is unaffected and continues to run through WSS4J/JCA.
@@ -271,10 +288,13 @@ v4.6.0 - 2026-08-12
   Additionally `CachingSMPClientReadOnly` now uses the new shareable `SMPClientCache`, so its methods `setCacheTTL` / `getCacheTTL` and the constant `DEFAULT_CACHE_TTL` were removed
 * Updated to ph-web 11.4.3 - incoming requests are now wrapped in a `SafeHttpServletRequest`, which avoids "The request object has been recycled" errors, e.g. from the long running request monitor
 * Updated to commons-codec 1.22.1
-* The dependency to `phive-rules-en16931` is now explicitly declared in `phase4-peppol-client`, because `Phase4PeppolValidation` requires it but it was only present transitively. See [#388](https://github.com/phax/phase4/pull/388) - thx @gregjotau
-* The unused transitive dependency `ph-tenancy-accarea` - a new submodule of ph-masterdata 8.2.0 - is now excluded from `ph-oton-security` in `phase4-lib`. See [#390](https://github.com/phax/phase4/issues/390)
+* The dependency to `phive-rules-en16931` is now explicitly declared in `phase4-peppol-client`, because `Phase4PeppolValidation` requires it but it was only present transitively.
+  See [#388](https://github.com/phax/phase4/pull/388) - thx @gregjotau
+* The unused transitive dependency `ph-tenancy-accarea` - a new submodule of ph-masterdata 8.2.0 - is now excluded from `ph-oton-security` in `phase4-lib`.
+  See [#390](https://github.com/phax/phase4/issues/390)
 * The signature of an incoming message is now checked for its actual coverage.
-  So far it was sufficient that *any* element was correctly signed for a message to count as "signed" - it was never checked that the signature really covers the relevant message parts. This is the base of XML signature wrapping attacks.
+  So far it was sufficient that *any* element was correctly signed for a message to count as "signed" - it was never checked that the signature really covers the relevant message parts.
+  This is the base of XML signature wrapping attacks.
   Now the ebMS `Messaging` header element, the SOAP `Body` element and all attachments must be covered by the signature, otherwise the message is rejected with `EBMS:0103` (Policy Noncompliance).
   The comparison of the signed elements is based on object identity, so that a semantically equal but different element - as it is used in wrapping attacks - is not accepted.
   See [#318](https://github.com/phax/phase4/issues/318) - thx @gbdevw
@@ -282,12 +302,15 @@ v4.6.0 - 2026-08-12
   * The new configuration property `phase4.incoming.signature.requirefullcoverage` (default: `true`; see `AS4Configuration.isIncomingSignatureRequireFullCoverage()`) allows to fall back to the previous behaviour, in which an incomplete signature coverage is only logged as a warning
   * Behavioural change: incoming messages of non-conformant peers, that do not sign all of the mentioned parts, are now rejected by default
 * Incoming attachments are now protected against "decompression bombs" - a small compressed attachment that expands to an arbitrary large amount of data.
-  Because the decompression happens lazily while the payload is read, exceeding one of the limits surfaces as an `IOException` (of the new type `AS4SizeLimitException`) on the attachment stream. The message processors of the Peppol, DBNAlliance and HR eDelivery profiles translate this into the AS4 error `EBMS:0303` (Decompression Failure); custom `IAS4IncomingMessageProcessorSPI` implementations should do the same.
+  Because the decompression happens lazily while the payload is read, exceeding one of the limits surfaces as an `IOException` (of the new type `AS4SizeLimitException`) on the attachment stream.
+  The message processors of the Peppol, DBNAlliance and HR eDelivery profiles translate this into the AS4 error `EBMS:0303` (Decompression Failure); custom `IAS4IncomingMessageProcessorSPI` implementations should do the same.
   See [#318](https://github.com/phax/phase4/issues/318) - thx @gbdevw
   * Added the new configuration property `phase4.incoming.attachment.maxdecompressedsize.bytes` (default: 1 GB; see `AS4Configuration.getIncomingAttachmentMaxDecompressedSizeBytes()`) that limits the total decompressed size of a single attachment
-  * Added the new configuration property `phase4.incoming.attachment.maxcompressionratio` (default: `1000`; see `AS4Configuration.getIncomingAttachmentMaxCompressionRatio()`) that limits the ratio of decompressed to compressed bytes. The first 1 MB of decompressed content is always accepted, to avoid false positives caused by the read ahead buffering of the decompressing stream
+  * Added the new configuration property `phase4.incoming.attachment.maxcompressionratio` (default: `1000`; see `AS4Configuration.getIncomingAttachmentMaxCompressionRatio()`) that limits the ratio of decompressed to compressed bytes.
+    The first 1 MB of decompressed content is always accepted, to avoid false positives caused by the read ahead buffering of the decompressing stream
   * Added the new class `AS4DecompressLimitInputStream` that implements both checks in a streaming way
-* Incoming messages are now limited in their overall size, in the number of attachments and in the size of a single attachment. Exceeding one of the limits is answered with HTTP status code 400 (Bad Request, not retryable).
+* Incoming messages are now limited in their overall size, in the number of attachments and in the size of a single attachment.
+  Exceeding one of the limits is answered with HTTP status code 400 (Bad Request, not retryable).
   See [#318](https://github.com/phax/phase4/issues/318) - thx @gbdevw
   * Added the new configuration property `phase4.incoming.maxmessagesize.bytes` (default: 1 GB; see `AS4Configuration.getIncomingMaxMessageSizeBytes()`)
   * Added the new configuration property `phase4.incoming.maxattachmentcount` (default: `100`; see `AS4Configuration.getIncomingMaxAttachmentCount()`)
@@ -301,21 +324,26 @@ v4.6.0 - 2026-08-12
   * The header section of a single incoming MIME part is now limited in size, so that malformed or malicious parts can no longer consume unbounded heap memory via huge header sections.
     The limit can be changed via the new configuration property `phase4.incoming.mime.maxpartheadersize.bytes` (default: 65536 = 64 KB; see `AS4Configuration.getIncomingMimeMaxPartHeaderSizeBytes()`).
     Configured values below the minimum of 1024 bytes (see `AS4Configuration.MIN_PHASE4_INCOMING_MIME_MAX_PART_HEADER_SIZE_BYTES`) are ignored with a warning, and the default value is used instead
-  * The method `IAS4IncomingAttachmentFactory.createAttachment` now takes an `AS4IncomingMimePart` instead of a `MimeBodyPart` parameter - custom implementations of this interface must be adapted. Backwards incompatible change
+  * The method `IAS4IncomingAttachmentFactory.createAttachment` now takes an `AS4IncomingMimePart` instead of a `MimeBodyPart` parameter - custom implementations of this interface must be adapted.
+    Backwards incompatible change
   * Added the new overload `WSS4JAttachment.createIncomingFileAttachment(AS4IncomingMimePart, AS4ResourceHelper)` that spills the streamed content to a temporary file if it exceeds the in-memory threshold
-  * Deprecated `WSS4JAttachment.createIncomingFileAttachment(MimeBodyPart, AS4ResourceHelper)` as it requires the fully loaded MIME part. Marked as `forRemoval = true, since = "4.6.0"`
+  * Deprecated `WSS4JAttachment.createIncomingFileAttachment(MimeBodyPart, AS4ResourceHelper)` as it requires the fully loaded MIME part.
+    Marked as `forRemoval = true, since = "4.6.0"`
   * Added the new constant `WSS4JAttachment.MAX_IN_MEMORY_BYTES` that exposes the existing 64 KB in-memory threshold for incoming attachments
   * Attachments kept in memory now retain only an array of the exact content size instead of the full 64 KB read buffer
   * Malformed MIME parts (header section exceeding the configured maximum size, unknown `Content-Transfer-Encoding`) are now rejected with HTTP status code 400 (Bad Request, not retryable) instead of HTTP 500
 * Signed attachments that are backed by a temporary file are no longer pulled onto the heap while their signature digest is calculated.
   WSS4J digests every signed attachment via `mark()` / read-to-end / `reset()`, and the heap buffering streams used so far honoured that mark by keeping the whole attachment in memory - a 250 MB attachment peaked at ~390 MB of heap, defeating the temporary file spill exactly on the digest path.
-  Peak heap usage is now constant, and the previous ~2 GB limit of heap buffering `mark()` / `reset()` no longer applies to file backed attachments. Sending and receiving are affected alike.
+  Peak heap usage is now constant, and the previous ~2 GB limit of heap buffering `mark()` / `reset()` no longer applies to file backed attachments.
+  Sending and receiving are affected alike.
   See [#380](https://github.com/phax/phase4/issues/380) - thx @shunkica
-  * Added the new class `MarkableFileInputStream` that implements `mark()` / `reset()` by re-positioning the underlying `RandomAccessFile` instead of buffering the read bytes on the heap. It is now used for all file backed attachment source streams
+  * Added the new class `MarkableFileInputStream` that implements `mark()` / `reset()` by re-positioning the underlying `RandomAccessFile` instead of buffering the read bytes on the heap.
+    It is now used for all file backed attachment source streams
   * Known limitation: incoming attachments that are encrypted *and* signed are not covered yet, because WSS4J digests its own `CipherInputStream`, which does not support `mark()` / `reset()`
-  * Known limitation: verifying a signed attachment still costs one heap copy per signed reference, because WSS4J unconditionally enables the `javax.xml.crypto.dsig.cacheReference` property (see [WSS-727](https://issues.apache.org/jira/browse/WSS-727)). Sending is not affected by this
+  * Known limitation: verifying a signed attachment still costs one heap copy per signed reference, because WSS4J unconditionally enables the `javax.xml.crypto.dsig.cacheReference` property (see [WSS-727](https://issues.apache.org/jira/browse/WSS-727)).
+    Sending is not affected by this
 * Non-parseable bodies of non-success HTTP responses (status code &ge; 300) are now logged at `WARN` instead of `ERROR` level, as they typically represent infrastructure error pages (e.g. HTML from a load balancer or reverse proxy) rather than AS4 protocol violations.
-  Genuine inbound requests and signed error messages returned with a 2xx status code keep logging at `ERROR`. 
+  Genuine inbound requests and signed error messages returned with a 2xx status code keep logging at `ERROR`.
   See [#378](https://github.com/phax/phase4/issues/378) - thx @AnthonyL1996
 * `BasicHttpPoster` can now reuse HTTP connections across requests via an optional shared `HttpClientManager`.
   The new methods `getSharedHttpClientManager()` / `setSharedHttpClientManager(HttpClientManager)` let the caller supply a manager that is reused for all requests instead of creating and closing a new one per request.
@@ -324,11 +352,17 @@ v4.6.0 - 2026-08-12
 * Plain SOAP Fault responses are now explicitly detected, classified and surfaced on the client side.
   Per ebMS 3.0 Core, ebMS layer faults should be expressed as `eb:Error` signals, but a peer may still respond with a plain SOAP Fault (1.1 or 1.2) - previously such responses were misreported as "no Signal Message received" or pointlessly retried.
   See [[SOAP Handling]] for further details
-  * Added the new class `AS4SoapFault` that detects and represents a received SOAP Fault. Detection accepts both the SOAP 1.1 and the SOAP 1.2 namespace, independent of the SOAP version of the conversation, and works independent of the HTTP response status code (non-conforming peers may return faults with HTTP 200)
-  * Added the new enum `EAS4FaultDisposition` (`PERMANENT`/`TRANSIENT`). `AS4SoapFault.getDisposition()` maps the fault codes `Client`/`Sender`, `VersionMismatch` and `MustUnderstand` to `PERMANENT`; `Server`/`Receiver` as well as unknown or absent fault codes map to `TRANSIENT`
-  * Added the new enum `EAS4ResponseType` (`RECEIPT`, `EBMS_ERROR`, `SOAP_FAULT`, `EMPTY`, `UNPARSABLE`). The synchronous response to an outgoing AS4 UserMessage is now classified into this enum and logged accordingly
-  * Added the new callback interface `IAS4SoapFaultConsumer` that can be registered on the user message builders via the new method `AbstractAS4UserMessageBuilder.soapFaultConsumer(...)`. If no consumer is registered, a received SOAP Fault is logged on error level (see the new default implementation `LoggingAS4SoapFaultConsumer`). The raw fault XML is routed through the existing `IAS4IncomingDumper`
-  * Added the new overload `AS4BidirectionalClientHelper.sendAS4UserMessageAndReceiveAS4SignalMessage(...)` that additionally takes an `IAS4SoapFaultConsumer` as the last parameter. The previous overload without it was deprecated and marked as `forRemoval = true, since = "4.6.0"`
+  * Added the new class `AS4SoapFault` that detects and represents a received SOAP Fault.
+    Detection accepts both the SOAP 1.1 and the SOAP 1.2 namespace, independent of the SOAP version of the conversation, and works independent of the HTTP response status code (non-conforming peers may return faults with HTTP 200)
+  * Added the new enum `EAS4FaultDisposition` (`PERMANENT`/`TRANSIENT`).
+    `AS4SoapFault.getDisposition()` maps the fault codes `Client`/`Sender`, `VersionMismatch` and `MustUnderstand` to `PERMANENT`; `Server`/`Receiver` as well as unknown or absent fault codes map to `TRANSIENT`
+  * Added the new enum `EAS4ResponseType` (`RECEIPT`, `EBMS_ERROR`, `SOAP_FAULT`, `EMPTY`, `UNPARSABLE`).
+    The synchronous response to an outgoing AS4 UserMessage is now classified into this enum and logged accordingly
+  * Added the new callback interface `IAS4SoapFaultConsumer` that can be registered on the user message builders via the new method `AbstractAS4UserMessageBuilder.soapFaultConsumer(...)`.
+    If no consumer is registered, a received SOAP Fault is logged on error level (see the new default implementation `LoggingAS4SoapFaultConsumer`).
+    The raw fault XML is routed through the existing `IAS4IncomingDumper`
+  * Added the new overload `AS4BidirectionalClientHelper.sendAS4UserMessageAndReceiveAS4SignalMessage(...)` that additionally takes an `IAS4SoapFaultConsumer` as the last parameter.
+    The previous overload without it was deprecated and marked as `forRemoval = true, since = "4.6.0"`
   * Added the new constant `EAS4UserMessageSendResult.SOAP_FAULT_RECEIVED` that is returned by `sendMessageAndCheckForReceipt()` if a SOAP Fault was received as the response
   * Added the new exception class `AS4SoapFaultException` that is thrown if a received SOAP Fault has a `PERMANENT` disposition and the HTTP retries were stopped
   * Added the new methods `AS4SoapFault.getAsJsonObject()` and `AS4SoapFault.getAsMicroElement(String, String)` for standardized JSON and XML serialization of a received SOAP Fault
