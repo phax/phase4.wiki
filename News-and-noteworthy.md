@@ -23,7 +23,7 @@ v4.9.0 - work in progress
   If the SMP requests a longer waiting time, the lookup fails instead of blocking.
 * Reworked the HTTP retry handling of outgoing messages, to only retry if a retry is feasible.
   See [#416](https://github.com/phax/phase4/issues/416)
-  The guiding question is, whether the request could have reached the server.
+  The guiding question is whether the request could have reached the server.
   The new class `HttpRetryClassifier` with the enum `EHttpRetryClassification` contains the decision logic.
     * Retried for any request (the request was never sent): connection refused, connect timeout, connection request timeout, no route to host and unknown host (by default only 1 retry, see `HttpRetrySettings.setMaxRetriesUnknownHost(int)`)
     * Retried only if replaying is safe: `NoHttpResponseException`, read timeout, closed or reset connections and all other `IOException`s
@@ -37,6 +37,7 @@ v4.9.0 - work in progress
   If it exceeds `HttpRetrySettings.maxRetryAfter` (default 5 minutes), no retry happens.
 * Added the new property `HttpRetrySettings.jitterFactor` (default `0` = no jitter) to randomly change the waiting time before a retry by up to the provided factor.
 * Added the new property `HttpRetrySettings.maxDurationBeforeRetry` (default 5 minutes) to limit the increase of the waiting time via `retryIncreaseFactor`.
+  The jitter is applied on top of the limited waiting time.
 * The `retryIncreaseFactor` of `HttpRetrySettings` is now already applied to the second retry, as documented.
   Until now it was only applied from the third retry on.
 * A received SOAP Fault with a `PERMANENT` disposition is never retried, also if `phase4.http.response.accept.allstatuscodes` is enabled (the default) and the HTTP status code would allow a retry.
@@ -48,6 +49,7 @@ v4.9.0 - work in progress
   Until now the headers of all tries were accumulated.
 * A SOAP Fault received on a previous try is no longer reported, if the last try succeeded without a SOAP Fault.
 * Disabled the automatic retries of Apache HttpClient for all phase4 specific `HttpClientSettings` implementations, for `BasicHttpPoster.createDefaultHttpClientFactory()` and for the default of all message builders, because retries are handled on the phase4-level.
+  The only exception is `Phase4PeppolCRLHttpClientSettings`, which keeps the automatic retries, because CRL downloads are not retried on the phase4-level.
   Until now Apache HttpClient additionally retried once for the HTTP status codes `429` and `503`, waiting for any `Retry-After` duration without a limit.
   This requires ph-web 11.5.0 or later (`HttpClientSettings.setDisableAutomaticRetries(boolean)`).
 * Fixed the retry feasibility of failed SMP lookups (`Phase4SMPException.isRetryFeasible()` and therefore `EAS4UserMessageSendResult.TRANSPORT_ERROR` vs. `TRANSPORT_ERROR_NO_RETRY`) for the Peppol, BDXR and BDXR2 endpoint detail providers.
