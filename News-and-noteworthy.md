@@ -22,6 +22,13 @@ v5.0.0 - work in progress
 * Removed all elements that were deprecated for removal - see [[Migrations]] for the full list and the replacements
 * Removed the support for the configuration files `phase4.properties` and `private-phase4.properties` - use `application.properties` or `private-application.properties` instead
 
+v4.9.1 - work in progress
+* Fixed the SOAP Fault detection of the outgoing client for synchronous responses with a `multipart/related` Content-Type.
+  Only the first MIME part (the SOAP document) is now checked, instead of parsing the whole MIME message as XML.
+  This was a regression of v4.8.2.
+  See [#417](https://github.com/phax/phase4/issues/417) and [#418](https://github.com/phax/phase4/pull/418) - thanks to @koes-soptim
+* A response payload that is not XML no longer leads to an error being logged during the SOAP Fault detection of the outgoing client
+
 v4.9.0 - 2026-11-11
 * Requires at least ph-commons 12.6.0
 * Updated to ph-web 11.5.0
