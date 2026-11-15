@@ -22,7 +22,9 @@ v5.0.0 - work in progress
 * Removed all elements that were deprecated for removal - see [[Migrations]] for the full list and the replacements
 * Removed the support for the configuration files `phase4.properties` and `private-phase4.properties` - use `application.properties` or `private-application.properties` instead
 
-v4.9.1 - work in progress
+v4.9.1 - 2026-11-15
+* Added the new submodule `phase4-bom` as a Bill of Materials containing all phase4 library artefacts.
+  It should be imported instead of `phase4-parent-pom` - see [[Development]] for the details
 * Fixed the SOAP Fault detection of the outgoing client for synchronous responses with a `multipart/related` Content-Type.
   Only the first MIME part (the SOAP document) is now checked, instead of parsing the whole MIME message as XML.
   This was a regression of v4.8.2.

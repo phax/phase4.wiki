@@ -4,6 +4,7 @@ This page encapsulates the most relevant aspects on development with phase4
 
 phase4 currently consists of the following submodules:
 
+* **phase4-bom** (since v4.9.1) - Bill of Materials (BOM) containing all phase4 library artefacts
 * **phase4-lib** - basic data structures for AS4 handling, sending and receiving
 * **phase4-profile-...** - AS4 profile for `...` as well as the PMode and the respective validation
 * **phase4-test** - integration test project
@@ -20,6 +21,10 @@ If you want to use phase4 with Maven I suggest the following way:
 1. add the BOM into your `<dependencyManagement>` section and
 2. add the main artefacts without version in the `<dependency>` block to have a consistent versioning:
 
+Since v4.9.1 the dedicated artefact `phase4-bom` should be used as the BOM.
+It only contains the phase4 artefacts and no third-party dependency management.
+For older versions, use `phase4-parent-pom` instead.
+
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
 ...
@@ -29,7 +34,7 @@ If you want to use phase4 with Maven I suggest the following way:
       <!-- step 1 -->
       <dependency>
         <groupId>com.helger.phase4</groupId>
-        <artifactId>phase4-parent-pom</artifactId>
+        <artifactId>phase4-bom</artifactId>
         <version>x.y.z</version>
         <type>pom</type>
         <scope>import</scope>
