@@ -22,6 +22,11 @@ v5.0.0 - work in progress
 * Removed all elements that were deprecated for removal - see [[Migrations]] for the full list and the replacements
 * Removed the support for the configuration files `phase4.properties` and `private-phase4.properties` - use `application.properties` or `private-application.properties` instead
 
+v4.9.2 - 2026-11-16
+* Updated to WSS4J 4.0.3 - fixes [CVE-2026-115690](https://ws.apache.org/wss4j/advisories/CVE-2026-115690.txt)
+* Updated to peppol-reporting 4.5.0
+* The Peppol Reporting TSR and EUSR creation of `phase4-peppol-server-webapp` now aggregates the reporting items with `TSRReportingItemAccumulator` and `EUSRReportingItemAccumulator` while reading them from the backend, instead of collecting all items of the month in a list first
+
 v4.9.1 - 2026-11-15
 * Added the new submodule `phase4-bom` as a Bill of Materials containing all phase4 library artefacts.
   It should be imported instead of `phase4-parent-pom` - see [[Development]] for the details
@@ -149,7 +154,7 @@ v4.8.1 - 2026-10-09
 * Updated to peppol-commons 13.2.0
 
 v4.8.0 - 2026-10-01
-* Updated to WSS4J 4.0.2 - fixes [CVE-2026-89238](https://github.com/advisories/GHSA-wm7f-562f-9g52)
+* Updated to WSS4J 4.0.2 - fixes [CVE-2026-85532](https://ws.apache.org/wss4j/advisories/CVE-2026-85532.txt), [CVE-2026-87830](https://ws.apache.org/wss4j/advisories/CVE-2026-87830.txt), [CVE-2026-88920](https://ws.apache.org/wss4j/advisories/CVE-2026-88920.txt), [CVE-2026-89238](https://github.com/advisories/GHSA-wm7f-562f-9g52), [CVE-2026-92121](https://ws.apache.org/wss4j/advisories/CVE-2026-92121.txt), [CVE-2026-92899](https://ws.apache.org/wss4j/advisories/CVE-2026-92899.txt) and [CVE-2026-95616](https://ws.apache.org/wss4j/advisories/CVE-2026-95616.txt)
 * Added the new classes `AS4ConnectionDetails` and `AS4TlsConnectionDetails` that hold the details of the network connection a single AS4 message was transmitted over.
   `AS4ConnectionDetails` carries the HTTP version and the IP address and port of both ends, and - if TLS was used - an `AS4TlsConnectionDetails` with the protocol version, the cipher suite, the key size, the TLS session ID, the requested server names (SNI), the peer principal and certificate chain and the local principal and certificate chain.
   * For outgoing messages they are filled from the Apache HttpClient context and are available via `AS4ClientSentMessage.getConnectionDetails()` and the shortcut `getTlsConnectionDetails()`.
