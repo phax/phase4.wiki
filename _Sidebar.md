@@ -7,6 +7,7 @@
 * [[Runtime Considerations]]
 * [[AS4 Key Concepts]]
 * [[SOAP Handling]]
+* [[AS4 Errors]]
 * [[Profiles]]
   * [[Profile BDEW]]
   * [[Profile BPC]]
