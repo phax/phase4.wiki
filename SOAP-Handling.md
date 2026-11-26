@@ -138,16 +138,10 @@ It also decides whether the HTTP retries continue (see below):
 * A SOAP Fault with a `PERMANENT` disposition is **never retried** on the HTTP level - independent of the HTTP status code it is received with (e.g. `500` or `503`, which would otherwise be retried).
 * A SOAP Fault with a `TRANSIENT` disposition is retried according to the HTTP status code of the response, like any other HTTP response: `408`, `425`, `429` and `503` are always retried, `500`, `502` and `504` only if `HttpRetrySettings.isReplaySafe()` is `true` (the default), all others never. E.g. a `Receiver` fault with HTTP `503` is retried, but with HTTP `200` or `400` it is not. After the last try, the fault is surfaced to the caller.
 
-How a permanent fault stops the sending depends on the configuration property `phase4.http.response.accept.allstatuscodes` (see [[Configuration]]):
+Every HTTP response is processed, no matter its status code. For a permanent fault the retry is vetoed via `HttpRetryVeto`, the sending terminates regularly and the fault is surfaced to the caller.
 
-* `phase4.http.response.accept.allstatuscodes=true` (the **default**): every HTTP response is processed, no matter its status code. The retry is vetoed via `HttpRetryVeto`, the sending terminates regularly and the fault is surfaced to the caller.
-* `phase4.http.response.accept.allstatuscodes=false`: a response with a status code &ge; 300 leads to an exception. If it contains a SOAP Fault with a `PERMANENT` disposition, an `AS4SoapFaultException` is raised that **stops all remaining retries immediately**.
-
-Before v4.9.0, a transient SOAP Fault was only retried if `phase4.http.response.accept.allstatuscodes` was disabled, because phase4 did not retry based on HTTP status codes before.
-
-`AS4SoapFaultException` (package `com.helger.phase4.model.soapfault`) carries the received `AS4SoapFault` (via `getSoapFault()`) and the AS4 message ID of the sent message (via `getSentMessageID()` / `hasSentMessageID()`).
-It deliberately extends `java.io.IOException` and **not** `Phase4Exception`, so that it can pass through the Apache HttpClient response handler and the HTTP retry handling, whose signatures only allow `IOException`.
-On the level of the message builders it is translated into a `Phase4Exception` with `isRetryFeasible() == false`.
+Up to v4.x the configuration property `phase4.http.response.accept.allstatuscodes` (removed in v5.0.0) allowed to only process responses with a 2xx status code. In that mode a response with a status code &ge; 300 led to an exception, and a contained SOAP Fault with a `PERMANENT` disposition raised an `AS4SoapFaultException` that stopped all remaining retries immediately.
+The class `AS4SoapFaultException` was removed in v5.0.0 together with the property.
 
 ### Reacting on a received SOAP Fault
 

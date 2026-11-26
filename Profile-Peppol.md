@@ -105,7 +105,7 @@ It assumes you are running an Application server like [Apache Tomcat](https://to
   to handle incoming connections. Integrations into other application servers like vertx or even the deployment as an AWS Lambda is possible
   but needs a bit more hand-crafting.
 
-Register the Servlet `com.helger.phase4.servlet.AS4Servlet` in your application.
+Register the Servlet `com.helger.phase4.peppol.servlet.Phase4PeppolAS4Servlet` (since v4.2.6) in your application. It only accepts signatures that are based on a certificate (via `AS4CertificateOnlySignatureTrustValidator`).
 Then implement the SPI interface `com.helger.phase4.peppol.servlet.IPhase4PeppolIncomingSBDHandlerSPI` to handle incoming Peppol messages. See [Introduction to the Service Providers Interface](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html) if you are not familiar with the Java concept of SPI.
 
 Sample setup for `WEB-INF/web.xml`:
@@ -113,7 +113,7 @@ Sample setup for `WEB-INF/web.xml`:
 ```xml
 <servlet>
   <servlet-name>AS4Servlet</servlet-name>
-  <servlet-class>com.helger.phase4.servlet.AS4Servlet</servlet-class>
+  <servlet-class>com.helger.phase4.peppol.servlet.Phase4PeppolAS4Servlet</servlet-class>
 </servlet>
 <servlet-mapping>
   <servlet-name>AS4Servlet</servlet-name>
@@ -173,7 +173,11 @@ The basic steps to use `peppol-reporting` are:
 
 When sending messages via the builder classes `Phase4PeppolSender.PeppolUserMessageBuilder` or `Phase4PeppolSender.PeppolUserMessageSBDHBuilder` two new methods are provided
 * `createPeppolReportingItemAfterSending(...)` - creates an instance of `PeppolReportingItem` but you need to store the entry manually
-* `createAndStorePeppolReportingItemAfterSending(...)` - as the name suggest it use the above mentioned method to create a `PeppolReportingItem` and then stores it to a Reporting backend based on the `PeppolReportingBackend`
+* `createAndStorePeppolReportingItemAfterSending(...)` - as the name suggest it use the above mentioned method to create a `PeppolReportingItem` and then stores it to a Reporting backend
+    * Since v5.0.0 the backend to use should be provided via the builder method `peppolReportingBackend(IPeppolReportingBackend)`.
+      Create the backend once via `PeppolReportingBackend.createBackend(IConfig)` on application startup and close it on shutdown - the builder never closes it.
+      If no backend is provided, a temporary backend is created from the phase4 configuration and closed for every stored item, and a warning is logged.
+    * Since v5.0.0 the effective AS4 message ID (truncated to 64 characters) is used as the reporting item ID
     * This may fail if no Peppol Reporting Backend is configured (one implementation must be provided)
     * This may fail with a backend specific error (e.g. no database connection created)
     * Some document types are excluded from reporting, so they are not stored. This is ensured via `PeppolReportingHelper.isDocumentTypeEligableForReporting`
@@ -186,4 +190,4 @@ For receiving messages, the support is not as good as for sending, as additional
   most likely not available in the AccessPoint itself but in a separate system.
 
 The class `Phase4PeppolServletMessageProcessorSPI` received a static method `createPeppolReportingItemForReceivedMessage` to create a `PeppolReportingInstance` for
-  a received message. However no specific storage shortcut is provided as `PeppolReportingBackend.withBackendDo` already provides a relatively convenient wrapper.
+  a received message. No specific storage shortcut is provided - store the item in your long-living `IPeppolReportingBackend` via `storeReportingItem(String, PeppolReportingItem)`, e.g. with the AS4 message ID as the item ID.

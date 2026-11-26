@@ -8,6 +8,7 @@
 * [[AS4 Key Concepts]]
 * [[SOAP Handling]]
 * [[AS4 Errors]]
+* [[Security Hardening]]
 * [[Profiles]]
   * [[Profile BDEW]]
   * [[Profile BPC]]

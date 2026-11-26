@@ -128,8 +128,10 @@ This section lists the generic situations in `phase4-lib` that apply to all prof
 * The message is signed, but the signature does not cover all message parts required by the profile (the `eb:Messaging` header, the SOAP body or the attachments).
   This is only an error if `phase4.incoming.signature.requirefullcoverage` is `true` (the default).
   Which parts are required is profile specific - see [Profile validation](#profile-validation).
+* The incoming UserMessage is not signed and/or not encrypted, although the AS4 profile requires it, or it is signed and/or encrypted, although the AS4 profile forbids it (see `IAS4Profile.getIncomingSignatureRequirement()` and `getIncomingEncryptionRequirement()`).
+  This check is always performed (since v5.0.0).
 * The incoming UserMessage is not signed and/or not encrypted, although the effective PMode leg requires it.
-  This check is only performed if `phase4.incoming.security.enforcepmode` is `true` (default `false`).
+  This check is only performed if `phase4.incoming.security.enforcepmode` is `true` (the default since v5.0.0).
 
 ### `EBMS:0302` - InvalidReceipt
 * A received Receipt does not contain a `RefToMessageId`
@@ -177,11 +179,11 @@ Since Nemhandel uses `phase4-peppol-servlet` for receiving, this applies to Nemh
 
 | Check | Error code | Notes |
 |---|---|---|
-| The message is not encrypted | `EBMS:0102` | |
-| The message is not signed | `EBMS:0101` | |
+| The message is not encrypted | `EBMS:0103` | Since v5.0.0 checked in `AS4IncomingHandler` based on the requirements of the AS4 profile and independent of `phase4.incoming.security.enforcepmode`; before it was `EBMS:0102` |
+| The message is not signed | `EBMS:0103` | Since v5.0.0 checked in `AS4IncomingHandler` based on the requirements of the AS4 profile and independent of `phase4.incoming.security.enforcepmode`; before it was `EBMS:0101` |
 | The signing certificate is not provided as a `BinarySecurityToken` (direct reference) | `EBMS:0103` | Since v4.2.6 |
 | The decrypting certificate is not provided as a `BinarySecurityToken` (direct reference) | `EBMS:0103` | Since v4.2.6; only if "reject on non-compliance" is enabled |
-| The signing AP certificate is invalid (e.g. expired or revoked) | `EBMS:0101` | Only if the revocation check is enabled. With revocation soft-fail enabled, an unknown revocation status only logs a warning |
+| The signing AP certificate is invalid (e.g. expired or revoked) | `EBMS:0101` | The validity and the trust chain are always checked, the revocation unless the revocation check mode is `NONE` (since v5.0.0). With revocation soft-fail enabled, an unknown revocation status only logs a warning |
 | More than one attachment | `EBMS:0004` | Only if "reject on non-compliance" is enabled |
 | No attachment | `EBMS:0004` | |
 | The payload cannot be decompressed | `EBMS:0303` | |
@@ -190,6 +192,7 @@ Since Nemhandel uses `phase4-peppol-servlet` for receiving, this applies to Nemh
 | The `originalSender` / `finalRecipient` message property is missing, has no `type` or differs from the SBDH sender / receiver | `EBMS:0004` | Only if "reject on non-compliance" is enabled |
 | `PartyInfo/From` or `PartyInfo/To` does not contain exactly one `PartyId`, or the `PartyId/@type` is wrong | `EBMS:0004` | Only if "reject on non-compliance" is enabled |
 | The `PartyId` value does not match the Peppol seat ID pattern | `EBMS:0004` | Only if "reject on non-compliance" is enabled and `phase4.peppol.inbound.check-seat-id` is `true` (default) |
+| `CollaborationInfo/Service` (incl. `@type`) or `CollaborationInfo/Action` differs from the SBDH process resp. document type identifier | `EBMS:0004` | Only if "reject on non-compliance" is enabled (since v5.0.0; before only a warning was logged) |
 | `CollaborationInfo/Service` or `CollaborationInfo/Action` differs from the SBDH process / document type | - | Only a warning is logged |
 | Receiver check: no SMP endpoint is registered for the receiver, document type, process and transport profile | `EBMS:0004` | Error detail is `PEPPOL:NOT_SERVICED` as required by the Peppol AS4 profile; the description contains the human readable reason |
 | Receiver check: the SMP address cannot be resolved via DNS | `EBMS:0004` | Error detail is `PEPPOL:NOT_SERVICED` |
@@ -209,9 +212,9 @@ The class `Phase4DBNAllianceServletMessageProcessorSPI` works like the Peppol on
 
 | Check | Error code | Notes |
 |---|---|---|
-| The message is not encrypted | `EBMS:0102` | |
-| The message is not signed | `EBMS:0101` | |
-| The signing AP certificate is invalid | `EBMS:0101` | Only if the revocation check is enabled; revocation soft-fail as in Peppol |
+| The message is not encrypted | `EBMS:0103` | Since v5.0.0 checked in `AS4IncomingHandler` based on the requirements of the AS4 profile and independent of `phase4.incoming.security.enforcepmode`; before it was `EBMS:0102` |
+| The message is not signed | `EBMS:0103` | Since v5.0.0 checked in `AS4IncomingHandler` based on the requirements of the AS4 profile and independent of `phase4.incoming.security.enforcepmode`; before it was `EBMS:0101` |
+| The signing AP certificate is invalid | `EBMS:0101` | Revocation soft-fail as in Peppol |
 | Not exactly one attachment | `EBMS:0004` | Always rejected |
 | The payload cannot be decompressed | `EBMS:0303` | |
 | The attachment is not an XHE document, or the XHE does not follow the DBNAlliance rules | `EBMS:0004` | One `eb:Error` per XHE parsing error, prefixed with "DBNAlliance XHE Issue" |
@@ -227,9 +230,9 @@ The class `Phase4HREDeliveryServletMessageProcessorSPI` works like the Peppol on
 
 | Check | Error code | Notes |
 |---|---|---|
-| The message **is** encrypted | `EBMS:0102` | HR eDelivery messages must not be encrypted - this is the inverse of the Peppol and DBNAlliance check |
-| The message is not signed | `EBMS:0101` | |
-| The signing AP certificate is invalid | `EBMS:0101` | Only if the revocation check is enabled; revocation soft-fail as in Peppol |
+| The message **is** encrypted | `EBMS:0103` | HR eDelivery messages must not be encrypted - this is the inverse of the Peppol and DBNAlliance check. Since v5.0.0 checked in `AS4IncomingHandler` based on the requirements of the AS4 profile and independent of `phase4.incoming.security.enforcepmode`; before it was `EBMS:0102` |
+| The message is not signed | `EBMS:0103` | Since v5.0.0 checked in `AS4IncomingHandler` based on the requirements of the AS4 profile and independent of `phase4.incoming.security.enforcepmode`; before it was `EBMS:0101` |
+| The signing AP certificate is invalid | `EBMS:0101` | Revocation soft-fail as in Peppol |
 | Not exactly one attachment | `EBMS:0004` | Always rejected |
 | The payload cannot be decompressed | `EBMS:0303` | |
 | The first attachment is not an SBDH, or the SBDH does not follow the HR eDelivery rules | `EBMS:0004` | One `eb:Error` per SBDH parsing error, prefixed with "HR eDelivery SBDH Issue" |

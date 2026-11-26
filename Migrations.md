@@ -8,6 +8,10 @@ This page contains everything necessary related to migrating phase4 versions
   `AS4Configuration.createPhase4ValueProvider()` was removed - use `ConfigFactory.createDefaultValueProvider()` instead.
 * The client side validation of outgoing business documents was removed, together with the dependencies on phive and phive-rules.
   Remove all calls to `validationRegistry(...)`, `validationConfiguration(...)` and `disableValidation()` on the Peppol and HR eDelivery sender builders and validate the business document before sending it.
+* Updated to peppol-reporting 5.0.0. The reporting backend is now an `IPeppolReportingBackend` that is created via `PeppolReportingBackend.createBackend(IConfig)` and must be closed after usage.
+  Create the backend once on application startup, pass it to the Peppol sender builders via `peppolReportingBackend(...)` and close it on shutdown.
+  Without it, `createAndStorePeppolReportingItemAfterSending` creates and closes a temporary backend for every item and logs a warning.
+  If more than one backend module is on the classpath, select one with the configuration property `peppol.reporting.backend`.
 * All elements that were deprecated for removal were removed:
   * `AS4BidirectionalClientHelper`: the overloads of `sendAS4UserMessageAndReceiveAS4SignalMessage`, `sendAS4PullRequestAndReceiveAS4UserMessage` and `sendAS4PullRequestAndReceiveAS4UserOrSignalMessage` without the `IAS4SoapFaultConsumer` parameter - pass `null` as the last parameter instead
   * `AS4ClientSentMessage`: the constructor without `AS4ConnectionDetails` - pass `null` as the second parameter instead
@@ -26,20 +30,55 @@ This page contains everything necessary related to migrating phase4 versions
   * `Phase4PeppolSender`: the version of `createSBDH` without the `MLS_TO` and `MLS_TYPE` parameters - pass `null` for both instead
   * `Phase4PeppolDefaultReceiverConfiguration`: `isCheckSBDHForMandatoryCountryC1()` and `setCheckSBDHForMandatoryCountryC1(boolean)` - the check is always performed
   * `Phase4PeppolReceiverConfiguration`: `isCheckSBDHForMandatoryCountryC1()`, `isCheckSigningCertificateRevocation()` and the builder method `checkSBDHForMandatoryCountryC1(boolean)`.
-    Use `isCheckAPSigningCertificateRevocation()` instead of `isCheckSigningCertificateRevocation()`.
     The parameter `bCheckSBDHForMandatoryCountryC1` was removed from the constructor.
+    See below for the replacement of the signing certificate revocation flag.
+* The following types and members were renamed:
+  * `IAS4SignalMessageConsumer` to `IAS4IncomingSignalMessageConsumer` and `IAS4UserMessageConsumer` to `IAS4IncomingUserMessageConsumer` (both in package `com.helger.phase4.incoming`)
+  * `IAS4RetryCallback` to `IAS4OnRetryCallback` (package `com.helger.phase4.client`)
+  * `AS4IncomingHandler`: `processEbmsMessage` to `processIncomingEbmsMessage`, `parseSignalMessage` to `parseIncomingSignalMessage`, `parseUserMessage` to `parseIncomingUserMessage` and `parseUserOrSignalMessage` to `parseIncomingUserOrSignalMessage`
+  * `CAS4`: `ORIGINAL_SENDER` to `MESSAGE_PROPERTY_ORIGINAL_SENDER` and `FINAL_RECIPIENT` to `MESSAGE_PROPERTY_FINAL_RECIPIENT`
+  * Peppol and HR eDelivery: the "SBDH" was removed from the identifier factory names, because the identifier factory is not only used for the SBDH.
+    `Phase4PeppolDefaultReceiverConfiguration` and `Phase4HREDeliveryDefaultReceiverConfiguration`: `DEFAULT_SBDH_IDENTIFIER_FACTORY`, `getSBDHIdentifierFactory()` and `setSBDHIdentifierFactory(IIdentifierFactory)` are now `DEFAULT_IDENTIFIER_FACTORY`, `getIdentifierFactory()` and `setIdentifierFactory(IIdentifierFactory)`.
+    `Phase4PeppolReceiverConfiguration` and `Phase4HREDeliveryReceiverConfiguration`: `getSBDHIdentifierFactory()` is now `getIdentifierFactory()`, and the builder methods `sbdhIdentifierFactory(...)`, `sbdhIdentifierFactorySimple()` and `sbdhIdentifierFactoryPeppol()` are now `identifierFactory(...)`, `identifierFactorySimple()` and `identifierFactoryPeppol()`.
+  * DBNAlliance: likewise the "XHE" was removed from the identifier factory names in `Phase4DBNAllianceDefaultReceiverConfiguration` and `Phase4DBNAllianceReceiverConfiguration` (`DEFAULT_IDENTIFIER_FACTORY`, `getIdentifierFactory()`, `setIdentifierFactory(IIdentifierFactory)` and the builder methods `identifierFactory(...)` and `identifierFactorySimple()`)
+* The boolean flag for the revocation check of the incoming AP signing certificate was replaced by the revocation check mode, in the Peppol, DBNAlliance and HR eDelivery profiles.
+  The validity and the trust chain of the AP signing certificate are now always checked - previously, disabling the revocation check also skipped these checks.
+  * Removed `DEFAULT_CHECK_SIGNING_CERTIFICATE_REVOCATION`, `isCheckSigningCertificateRevocation()` and `setCheckSigningCertificateRevocation(boolean)` from `Phase4PeppolDefaultReceiverConfiguration`, `Phase4DBNAllianceDefaultReceiverConfiguration` and `Phase4HREDeliveryDefaultReceiverConfiguration` - use `setAPRevocationCheckMode(ERevocationCheckMode.NONE)` to disable the revocation check (not recommended)
+  * Removed `isCheckAPSigningCertificateRevocation()` and the builder methods `checkAPSigningCertificateRevocation(boolean)` and `checkSigningCertificateRevocation(boolean)` from `Phase4PeppolReceiverConfiguration`, as well as `isCheckSigningCertificateRevocation()` and the builder method `checkSigningCertificateRevocation(boolean)` from `Phase4DBNAllianceReceiverConfiguration` and `Phase4HREDeliveryReceiverConfiguration` - use the builder method `apRevocationCheckMode(ERevocationCheckMode.NONE)` instead.
+    The respective constructor parameters were removed as well.
+  * `Phase4DBNAllianceDefaultReceiverConfiguration`, `Phase4HREDeliveryDefaultReceiverConfiguration`, `Phase4DBNAllianceReceiverConfiguration` and `Phase4HREDeliveryReceiverConfiguration` got the revocation check mode (`get/setAPRevocationCheckMode`, builder method `apRevocationCheckMode`) that the Peppol profile already had
+* The configuration property `phase4.http.response.accept.allstatuscodes` was removed, together with `AS4Configuration.PROPERTY_PHASE4_HTTP_RESPONSE_ACCEPT_ALL_STATUS_CODES`, `DEFAULT_PHASE4_HTTP_RESPONSE_ACCEPT_ALL_STATUS_CODES` and `isHttpResponseAcceptAllStatusCodes()`.
+  All HTTP response status codes are always processed, which was the default since v4.1.1.
+  `GenericAS4HttpResponseHandler.handleResponse` no longer throws an `ExtendedHttpResponseException`.
+  The class `AS4SoapFaultException` was removed, because it was only thrown in this mode - a received SOAP Fault is always passed to the `IAS4SoapFaultConsumer`.
+* (Peppol) An incoming message whose AS4 `CollaborationInfo/Service` (incl. `@type`) or `CollaborationInfo/Action` differs from the process resp. document type identifier of the SBDH is now rejected with `EBMS:0004` (Peppol AS4 specification section 4.6).
+  Previously only a warning was logged.
+  Like the other Peppol compliance checks, this honours the configuration property `phase4.peppol.inbound.reject-on-non-compliance`.
+* An AS4 profile can now declare whether incoming UserMessages must be signed and/or encrypted, or must not be (`IAS4Profile.getIncomingSignatureRequirement()` and `getIncomingEncryptionRequirement()` with the new enum `EAS4ProfileSecurityRequirement`; new `AS4Profile` constructor with two additional parameters).
+  The requirement is checked in `AS4IncomingHandler` for every incoming UserMessage and cannot be disabled via configuration.
+  Peppol and DBNAlliance require signature and encryption, HR eDelivery requires the signature and forbids the encryption; all other profiles make no statement.
+  The respective checks were removed from the message processor SPIs of Peppol, DBNAlliance and HR eDelivery.
+  A violation is now reported as `EBMS:0103` (PolicyNoncompliance) instead of `EBMS:0101` (FailedAuthentication) or `EBMS:0102` (FailedDecryption), and it is detected before any message processor SPI is invoked.
+* (DBNAlliance, HR eDelivery) Use the new servlet `Phase4DBNAllianceAS4Servlet` resp. `Phase4HREDeliveryAS4Servlet` instead of `AS4Servlet` - like `Phase4PeppolAS4Servlet` it only accepts signatures that are based on a certificate
+* The default value of the configuration property `phase4.incoming.security.enforcepmode` changed from `false` to `true`.
+  Incoming UserMessages that are not signed and/or not encrypted although the effective PMode leg requires it are now rejected with `EBMS:0103`.
+  Set the property to `false` to restore the previous behaviour.
+* The default key store and trust store type (`CAS4Crypto.DEFAULT_KEY_STORE_TYPE` and `CAS4Crypto.DEFAULT_TRUST_STORE_TYPE`) changed from `JKS` to `PKCS12`.
+  It is used if the configuration properties `org.apache.wss4j.crypto.merlin.keystore.type` resp. `org.apache.wss4j.crypto.merlin.truststore.type` are not set - set them to `JKS` explicitly if you still use JKS files.
 
-## Upgrade from 4.8.x to 4.9.x
+## Upgrade from 4.8.x to 4.9.x (current)
 
 v4.9.0 changed the HTTP retry handling of outgoing messages (see [#416](https://github.com/phax/phase4/issues/416)).
 No source changes are required, but the behaviour changed:
 
-* Only failures that are classified as retriable by `HttpRetryClassifier` are retried. Until now every `IOException` was retried.
+* Only failures that are classified as retriable by `HttpRetryClassifier` are retried.
+  Until now every `IOException` was retried.
   Most notably SSL/TLS errors, HTTP protocol errors and interrupted requests are no longer retried.
 * The HTTP status codes `408`, `425`, `429` and `503` are now always retried, and `500`, `502` and `504` if `HttpRetrySettings.isReplaySafe()` is `true` (the default).
   This is independent of `phase4.http.response.accept.allstatuscodes`.
   Use `HttpRetrySettings.setReplaySafe(false)` to only retry the cases where the request provably did not reach the receiver.
-* A received SOAP Fault with a `PERMANENT` disposition is never retried. A SOAP Fault with a `TRANSIENT` disposition is retried according to the HTTP status code - e.g. a `Receiver` fault with HTTP `503` is now also retried if `phase4.http.response.accept.allstatuscodes` is enabled (the default).
+* A received SOAP Fault with a `PERMANENT` disposition is never retried.
+  A SOAP Fault with a `TRANSIENT` disposition is retried according to the HTTP status code - e.g. a `Receiver` fault with HTTP `503` is now also retried if `phase4.http.response.accept.allstatuscodes` is enabled (the default).
 * The retry feasibility of failed SMP lookups changed (see `SMPRetryClassifier`): an unreachable SMP and HTTP `5xx`/`429`/`408` responses now lead to `TRANSPORT_ERROR` (retry feasible), whereas HTTP `400`/`403`/`404` responses, invalid SMP responses and a missing endpoint now lead to `TRANSPORT_ERROR_NO_RETRY`.
 * An unknown host is retried only once by default - use `HttpRetrySettings.setMaxRetriesUnknownHost(int)` to change it.
 * A `Retry-After` response header longer than `HttpRetrySettings.getMaxRetryAfter()` (default 5 minutes) means no retry.
@@ -47,7 +86,7 @@ No source changes are required, but the behaviour changed:
 * The automatic retries of Apache HttpClient are now disabled in all phase4 provided `HttpClientSettings`.
   If you provide your own `HttpClientSettings`, call `setDisableAutomaticRetries(true)` on them, to avoid that Apache HttpClient retries a request in addition.
 
-## Upgrade from 4.7.x to 4.8.x (current)
+## Upgrade from 4.7.x to 4.8.x
 
 v4.8.0 changed the way the details of the TLS connection of a single AS4 message are surfaced, and it updated to WSS4J 4.0.2.
 The first two items below require source changes, and the WSS4J update affects interoperability with partners using AES-256, so v4.8.0 is not a drop-in replacement for v4.7.x.

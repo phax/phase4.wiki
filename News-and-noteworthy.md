@@ -1,6 +1,7 @@
 ## Releases
 
 v5.0.0 - work in progress
+* Requires Java 21 as the minimum version
 * Added AS4 **Multi-Hop Endpoint** support in the new submodule `phase4-multihop`.
   It implements the Multi-Hop Endpoint Conformance Clause of the AS4 Profile (section 6.6, referencing section 4) on top of ebMS3 Part 2 Advanced Features section 2:
   sending a User Message through an I-Cloud with the `nextmsh` SOAP role/actor attribute, answering such a message with a Receipt or Error that carries `wsa:To`, `wsa:Action` and `ebint:RoutingInput`, receiving routed signals synchronously and asynchronously, callback Receipts for pulled User Messages, and recognition of the ebMS errors `EBMS:0020` to `EBMS:0023`.
@@ -21,6 +22,30 @@ v5.0.0 - work in progress
   The business document must be validated by the caller before sending it.
 * Removed all elements that were deprecated for removal - see [[Migrations]] for the full list and the replacements
 * Removed the support for the configuration files `phase4.properties` and `private-phase4.properties` - use `application.properties` or `private-application.properties` instead
+* Renamed `IAS4SignalMessageConsumer` to `IAS4IncomingSignalMessageConsumer`, `IAS4UserMessageConsumer` to `IAS4IncomingUserMessageConsumer` and `IAS4RetryCallback` to `IAS4OnRetryCallback`
+* Renamed the `AS4IncomingHandler` methods `processEbmsMessage`, `parseSignalMessage`, `parseUserMessage` and `parseUserOrSignalMessage` to `processIncomingEbmsMessage`, `parseIncomingSignalMessage`, `parseIncomingUserMessage` and `parseIncomingUserOrSignalMessage`
+* Renamed the constants `CAS4.ORIGINAL_SENDER` and `CAS4.FINAL_RECIPIENT` to `CAS4.MESSAGE_PROPERTY_ORIGINAL_SENDER` and `CAS4.MESSAGE_PROPERTY_FINAL_RECIPIENT`
+* (Peppol, HR eDelivery, DBNAlliance) Removed "SBDH" resp. "XHE" from the names of the identifier factory members of the receiver configurations, e.g. `getIdentifierFactory()` instead of `getSBDHIdentifierFactory()`
+* (Peppol, HR eDelivery, DBNAlliance) Replaced the boolean flag for the revocation check of the incoming AP signing certificate with the revocation check mode - use `ERevocationCheckMode.NONE` to disable the revocation check.
+  The validity and the trust chain of the AP signing certificate are now always checked.
+  HR eDelivery and DBNAlliance got the configurable AP revocation check mode that Peppol already had.
+* Removed the configuration property `phase4.http.response.accept.allstatuscodes` - all HTTP response status codes are always processed
+  * Removed the class `AS4SoapFaultException`, because it was only thrown if the property was disabled
+* The configuration property `phase4.incoming.security.enforcepmode` is now `true` by default
+* Added `IAS4Profile.getIncomingSignatureRequirement()` and `getIncomingEncryptionRequirement()` so that an AS4 profile can require or forbid the signature and the encryption of incoming UserMessages.
+  This is checked centrally in `AS4IncomingHandler` and cannot be disabled via configuration.
+  (Peppol, DBNAlliance, HR eDelivery) The respective checks were moved from the message processor SPIs to the profile definition, and a violation is now reported as `EBMS:0103` instead of `EBMS:0101` / `EBMS:0102`
+* (Peppol) A mismatch between the AS4 `CollaborationInfo/Service` resp. `CollaborationInfo/Action` and the SBDH process resp. document type identifier now rejects the incoming message with `EBMS:0004` instead of logging a warning
+* The default key store and trust store type is now `PKCS12` instead of `JKS`
+* (DBNAlliance, HR eDelivery) Added the servlets `Phase4DBNAllianceAS4Servlet` and `Phase4HREDeliveryAS4Servlet` that, like `Phase4PeppolAS4Servlet`, only accept signatures that are based on a certificate
+* Added the missing test key store of `phase4-multihop` to the repository, so that its tests also run on CI
+* Added a security policy (`SECURITY.md`) and the new Wiki page [[Security Hardening]]
+* Updated to peppol-reporting 5.0.0
+  * Added the builder method `peppolReportingBackend(IPeppolReportingBackend)` to `Phase4PeppolSender.AbstractPeppolUserMessageBuilder`, so that `createAndStorePeppolReportingItemAfterSending` uses a long-living backend.
+    If no backend is set, a temporary backend is created and closed for each stored item, and a warning is logged.
+  * `createAndStorePeppolReportingItemAfterSending` stores the reporting item with the effective AS4 message ID as the item ID (truncated to 64 characters).
+    The new method `getEffectiveMessageID()` returns the effective AS4 message ID after sending.
+  * `phase4-peppol-server-webapp` creates the Peppol Reporting backend once on startup and closes it on shutdown (class `AppReportingBackend`)
 
 v4.9.2 - 2026-11-16
 * Updated to WSS4J 4.0.3 - fixes [CVE-2026-115690](https://ws.apache.org/wss4j/advisories/CVE-2026-115690.txt)

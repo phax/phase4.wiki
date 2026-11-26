@@ -36,5 +36,8 @@ phase4 servlet (since v3.1.0):
     </dependency>
 ```
 
+Register the Servlet `com.helger.phase4.dbnalliance.servlet.Phase4DBNAllianceAS4Servlet` (since v5.0.0) in your application. It only accepts signatures that are based on a certificate (via `AS4CertificateOnlySignatureTrustValidator`).
+Then implement the SPI interface `com.helger.phase4.dbnalliance.servlet.IPhase4DBNAllianceIncomingXHEHandlerSPI` to handle incoming DBNAlliance messages.
+
 Since v3.1.0 also an example Server component is available in submodule `phase4-dbnalliance-server-webapp`.
 It contains most of the boilerplate code that you need to run the respective server.

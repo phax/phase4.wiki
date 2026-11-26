@@ -73,15 +73,15 @@ It assumes you are running an Application server like [Apache Tomcat](https://to
   to handle incoming connections. Integrations into other application servers like vertx or even the deployment as an AWS Lambda is possible
   but needs a bit more hand-crafting.
 
-Register the Servlet `com.helger.phase4.servlet.AS4Servlet` in your application.
-Then implement the SPI interface `com.helger.phase4.peppol.servlet.IPhase4PeppolIncomingSBDHandlerSPI` to handle incoming Peppol messages. See [Introduction to the Service Providers Interface](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html) if you are not familiar with the Java concept of SPI.
+Register the Servlet `com.helger.phase4.hredelivery.servlet.Phase4HREDeliveryAS4Servlet` (since v5.0.0) in your application. It only accepts signatures that are based on a certificate (via `AS4CertificateOnlySignatureTrustValidator`).
+Then implement the SPI interface `com.helger.phase4.hredelivery.servlet.IPhase4HREDeliveryIncomingSBDHandlerSPI` to handle incoming HR eDelivery messages. See [Introduction to the Service Providers Interface](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html) if you are not familiar with the Java concept of SPI.
 
 Sample setup for `WEB-INF/web.xml`:
 
 ```xml
 <servlet>
   <servlet-name>AS4Servlet</servlet-name>
-  <servlet-class>com.helger.phase4.servlet.AS4Servlet</servlet-class>
+  <servlet-class>com.helger.phase4.hredelivery.servlet.Phase4HREDeliveryAS4Servlet</servlet-class>
 </servlet>
 <servlet-mapping>
   <servlet-name>AS4Servlet</servlet-name>
