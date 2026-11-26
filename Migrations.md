@@ -56,7 +56,7 @@ This page contains everything necessary related to migrating phase4 versions
   Like the other Peppol compliance checks, this honours the configuration property `phase4.peppol.inbound.reject-on-non-compliance`.
 * An AS4 profile can now declare whether incoming UserMessages must be signed and/or encrypted, or must not be (`IAS4Profile.getIncomingSignatureRequirement()` and `getIncomingEncryptionRequirement()` with the new enum `EAS4ProfileSecurityRequirement`; new `AS4Profile` constructor with two additional parameters).
   The requirement is checked in `AS4IncomingHandler` for every incoming UserMessage and cannot be disabled via configuration.
-  Peppol and DBNAlliance require signature and encryption, HR eDelivery requires the signature and forbids the encryption; all other profiles make no statement.
+  Peppol, DBNAlliance and BDEW require signature and encryption, HR eDelivery requires the signature and forbids the encryption; all other profiles make no statement.
   The respective checks were removed from the message processor SPIs of Peppol, DBNAlliance and HR eDelivery.
   A violation is now reported as `EBMS:0103` (PolicyNoncompliance) instead of `EBMS:0101` (FailedAuthentication) or `EBMS:0102` (FailedDecryption), and it is detected before any message processor SPI is invoked.
 * (DBNAlliance, HR eDelivery) Use the new servlet `Phase4DBNAllianceAS4Servlet` resp. `Phase4HREDeliveryAS4Servlet` instead of `AS4Servlet` - like `Phase4PeppolAS4Servlet` it only accepts signatures that are based on a certificate

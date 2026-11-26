@@ -35,6 +35,7 @@ v5.0.0 - work in progress
 * Added `IAS4Profile.getIncomingSignatureRequirement()` and `getIncomingEncryptionRequirement()` so that an AS4 profile can require or forbid the signature and the encryption of incoming UserMessages.
   This is checked centrally in `AS4IncomingHandler` and cannot be disabled via configuration.
   (Peppol, DBNAlliance, HR eDelivery) The respective checks were moved from the message processor SPIs to the profile definition, and a violation is now reported as `EBMS:0103` instead of `EBMS:0101` / `EBMS:0102`
+  (BDEW) The BDEW profile now requires the signature and the encryption of incoming UserMessages as well - previously it made no statement
 * (Peppol) A mismatch between the AS4 `CollaborationInfo/Service` resp. `CollaborationInfo/Action` and the SBDH process resp. document type identifier now rejects the incoming message with `EBMS:0004` instead of logging a warning
 * The default key store and trust store type is now `PKCS12` instead of `JKS`
 * (DBNAlliance, HR eDelivery) Added the servlets `Phase4DBNAllianceAS4Servlet` and `Phase4HREDeliveryAS4Servlet` that, like `Phase4PeppolAS4Servlet`, only accept signatures that are based on a certificate

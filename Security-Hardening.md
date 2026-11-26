@@ -35,7 +35,7 @@ To report a vulnerability, follow the [security policy](https://github.com/phax/
 These checks reject a non-compliant message with `EBMS:0103` before any message processor SPI is invoked (see [[AS4 Errors]]):
 
 * The AS4 profile can require or forbid the signature and the encryption (`IAS4Profile.getIncomingSignatureRequirement()` and `getIncomingEncryptionRequirement()`).
-  This check cannot be disabled. Peppol and DBNAlliance require signature and encryption, HR eDelivery requires the signature and forbids the encryption.
+  This check cannot be disabled. Peppol, DBNAlliance and BDEW require signature and encryption, HR eDelivery requires the signature and forbids the encryption.
 * **`phase4.incoming.security.enforcepmode`** (default `true`): the message must be signed and/or encrypted if the effective PMode leg defines a signature resp. encryption algorithm. Keep it enabled.
 * **`phase4.incoming.signature.requirefullcoverage`** (default `true`): the signature must cover all message parts required by the AS4 profile. This is the protection against XML signature wrapping attacks. Keep it enabled.
 
