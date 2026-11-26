@@ -6,6 +6,6 @@ This Wiki contains everything you need to know about phase4, the embeddable Java
 
 The sidebar on the right hand side provides you with direct links to certain aspects
 
---
+---
 
 This project is neither sponsored nor endorsed by OpenPeppol AISBL.
