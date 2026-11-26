@@ -177,6 +177,11 @@ Except for the Country C1 check mentioned last, none of them changes the AS4 beh
 * `BasicHttpPoster` can optionally reuse HTTP connections across requests via a shared `HttpClientManager` (see `setSharedHttpClientManager`).
   This is opt-in, but if it is used, the caller owns the manager and must close it, and the configured `HttpClientFactory` is ignored.
   See [#379](https://github.com/phax/phase4/pull/379)
+* phase4 4.6.0 updated to peppol-commons 12.8.0, which is relevant if you perform SMP lookups yourself (e.g. Peppol dynamic discovery):
+    * `SMPClientReadOnly.getServiceGroupOrNull` and `getServiceMetadataOrNull` (as well as the `BDXR2ClientReadOnly` counterparts) now throw the new exception `SMPClientSMPUnavailableException`, if the SMP could not be contacted at all, instead of returning `null`.
+      Code that interprets `null` as "the participant or document type is not registered" now receives an exception for an SMP outage instead - handle it as a temporary error.
+      `SMPClientSMPUnavailableException` derives from the deprecated `SMPClientParticipantNotFoundException`, so existing `catch` blocks keep working.
+    * `CachingSMPClientReadOnly` now uses the new shareable `SMPClientCache` - the methods `setCacheTTL` / `getCacheTTL` and the constant `DEFAULT_CACHE_TTL` were removed.
 
 ## Upgrade from 4.4.x to 4.5.x
 
