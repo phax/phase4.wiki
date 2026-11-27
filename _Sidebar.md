@@ -10,6 +10,7 @@
 * [[Incoming Payload Streaming]]
 * [[AS4 Errors]]
 * [[Security Hardening]]
+* [[Telemetry]]
 * [[Profiles]]
   * [[Profile BDEW]]
   * [[Profile BPC]]

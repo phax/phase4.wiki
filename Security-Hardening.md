@@ -62,7 +62,7 @@ phase4 detects duplicate incoming messages based on the AS4 message ID.
 This is *the* replay protection control:
 
 * **`phase4.incoming.duplicatedisposal`** (default 10 minutes): how long received message IDs are remembered. A message that is replayed after this period is not detected as a duplicate. Choose a value that is longer than the retry period of your senders.
-* **`phase4.incoming.duplicate.returnerror`** (default `true`): return an error for a detected duplicate.
+* **`phase4.incoming.duplicate.handling`** (default `error`): return an error for a detected duplicate (`error`), silently dismiss it (`dismiss`), or process it again (`process`). Only `error` and `dismiss` protect the SPIs against replays.
 * **`phase4.incoming.strict.messageids`** (default `true`): reject pushed UserMessages whose message ID is not a valid RFC 2822 `msg-id`.
 
 ## Logging and dumping

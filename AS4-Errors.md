@@ -141,7 +141,7 @@ This section lists the generic situations in `phase4-lib` that apply to all prof
 
 ### `EBMS:4001` - DuplicateDetected
 * A UserMessage with an already known `eb:MessageId` is received.
-  This error is only returned if `phase4.incoming.duplicate.returnerror` is `true` (the default); if `false`, the duplicate is silently ignored, no SPI is invoked and the usual Receipt is returned.
+  This error is only returned if `phase4.incoming.duplicate.handling` is `error` (the default); with `dismiss`, the duplicate is silently dismissed, no SPI is invoked and the usual Receipt is returned; with `process`, the duplicate is processed again like a new message.
   The duplicate check is skipped if the resolved PMode disables duplicate detection.
   See [[Configuration]].
 

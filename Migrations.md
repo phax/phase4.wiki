@@ -47,6 +47,10 @@ This page contains everything necessary related to migrating phase4 versions
   * Removed `isCheckAPSigningCertificateRevocation()` and the builder methods `checkAPSigningCertificateRevocation(boolean)` and `checkSigningCertificateRevocation(boolean)` from `Phase4PeppolReceiverConfiguration`, as well as `isCheckSigningCertificateRevocation()` and the builder method `checkSigningCertificateRevocation(boolean)` from `Phase4DBNAllianceReceiverConfiguration` and `Phase4HREDeliveryReceiverConfiguration` - use the builder method `apRevocationCheckMode(ERevocationCheckMode.NONE)` instead.
     The respective constructor parameters were removed as well.
   * `Phase4DBNAllianceDefaultReceiverConfiguration`, `Phase4HREDeliveryDefaultReceiverConfiguration`, `Phase4DBNAllianceReceiverConfiguration` and `Phase4HREDeliveryReceiverConfiguration` got the revocation check mode (`get/setAPRevocationCheckMode`, builder method `apRevocationCheckMode`) that the Peppol profile already had
+* The boolean configuration property `phase4.incoming.duplicate.returnerror` is deprecated and replaced by `phase4.incoming.duplicate.handling`.
+  Use `phase4.incoming.duplicate.handling=error` instead of `true` and `phase4.incoming.duplicate.handling=dismiss` instead of `false`.
+  The old property is still evaluated if the new one is not configured, and a warning is logged once.
+  `AS4Configuration.DEFAULT_PHASE4_INCOMING_DUPLICATE_RETURNERROR` and `isIncomingDuplicateReturnError()` were removed - use `AS4Configuration.getIncomingDuplicateHandling()` with the new enum `EAS4IncomingDuplicateHandling` instead; `PROPERTY_PHASE4_INCOMING_DUPLICATE_RETURNERROR` is deprecated for removal.
 * The configuration property `phase4.http.response.accept.allstatuscodes` was removed, together with `AS4Configuration.PROPERTY_PHASE4_HTTP_RESPONSE_ACCEPT_ALL_STATUS_CODES`, `DEFAULT_PHASE4_HTTP_RESPONSE_ACCEPT_ALL_STATUS_CODES` and `isHttpResponseAcceptAllStatusCodes()`.
   All HTTP response status codes are always processed, which was the default since v4.1.1.
   `GenericAS4HttpResponseHandler.handleResponse` no longer throws an `ExtendedHttpResponseException`.

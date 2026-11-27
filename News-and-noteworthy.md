@@ -15,6 +15,12 @@ v5.0.0 - work in progress
 * Added a new SPI `IAS4IncomingSignalMessagePModeProviderSPI` to resolve the PMode of an incoming standalone Receipt or Error.
   This fixes a real gap: a **signed** standalone Receipt or Error could not be processed by the AS4 servlet at all, because no PMode could be determined and the signature verification requires one.
   Unsigned standalone signals were never affected.
+* Added the possibility to process incoming duplicate messages again ([#371](https://github.com/phax/phase4/issues/371)).
+  The new configuration property `phase4.incoming.duplicate.handling` replaces the boolean `phase4.incoming.duplicate.returnerror` (which is deprecated, but still evaluated with a warning if the new property is not configured) and supports `error` (return `EBMS:4001`, the default), `dismiss` (no SPI invocation, usual Receipt) and `process` (invoke the SPIs again, usual Receipt).
+  Also available as the enum `EAS4IncomingDuplicateHandling`, via `AS4Configuration.getIncomingDuplicateHandling()` and per request handler via `AS4RequestHandler.setIncomingDuplicateHandling(...)`.
+  The SPIs can detect a duplicate via the new method `IAS4IncomingMessageState.isDuplicate()`.
+  See [[Migrations]] for the migration of the old property.
+* An incoming AS4 ping message is no longer passed to the SPIs, if errors occurred before or if it is a dismissed duplicate, even if the AS4 profile wants ping messages to be passed to the SPIs
 * Added `AbstractAS4Message.getMessaging()` so that an `IAS4ClientBuildMessageCallback` can modify the `eb:Messaging` element before the SOAP document is created
 * Removed the client side validation of outgoing business documents and with it the dependencies on phive and phive-rules.
   Removed the methods `validationRegistry`, `validationConfiguration` and `disableValidation` from `Phase4PeppolSender.PeppolUserMessageBuilder` as well as the classes `Phase4PeppolValidation`, `IPhase4PeppolValidationResultHandler`, `Phase4PeppolValidatonResultHandler` and `Phase4PeppolValidationException`.
@@ -55,7 +61,17 @@ v5.0.0 - work in progress
     `Phase4DBNAllianceIncomingXHE` also reads the content of a single payload, without re-serialising it: `openPayloadTextReader`, `openPayloadBinaryStream` (Base64 decoded while reading), `openPayloadXMLStreamReader` and `getPayloadElement`
   * Added `AS4ReadErrorRecordingInputStream` to tell decompression failures apart from parse errors
   * See the new page [[Incoming Payload Streaming]] on how to read the payload in a handler
+* Added tracing and metrics via [ph-telemetry](https://github.com/phax/ph-telemetry) ([#397](https://github.com/phax/phase4/issues/397)).
+  Spans and metrics are created for incoming AS4 requests (`AS4RequestHandler`), for sending user messages (`sendMessageAndCheckForReceipt`), for each outgoing HTTP attempt and retry (`BasicHttpPoster`) and for SMP lookups (phase4-dynamic-discovery).
+  Without a registered ph-telemetry backend (e.g. OpenTelemetry or Java Flight Recorder) everything is a no-op.
+  Participant identifiers are never recorded.
+  The names are available in the new class `CPhase4Telemetry`, the instruments in `Phase4Metrics`.
+  See the new page [[Telemetry]] for the details.
+* The internal WSS4J callback handler `AS4KeyStoreCallbackHandler` now only provides key passwords for the usages `DECRYPT` and `SIGNATURE` - all other password callbacks (e.g. for a WSS UsernameToken) are no longer answered
 * Updated to ph-commons 12.9.0 and peppol-commons 13.4.0
+
+v4.9.3 - 2026-11-27
+* The internal WSS4J callback handler `AS4KeyStoreCallbackHandler` now only provides key passwords for the usages `DECRYPT` and `SIGNATURE` - all other password callbacks (e.g. for a WSS UsernameToken) are no longer answered
 
 v4.9.2 - 2026-11-16
 * Updated to WSS4J 4.0.3 - fixes [CVE-2026-115690](https://ws.apache.org/wss4j/advisories/CVE-2026-115690.txt)
