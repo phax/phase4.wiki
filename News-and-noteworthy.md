@@ -47,6 +47,15 @@ v5.0.0 - work in progress
   * `createAndStorePeppolReportingItemAfterSending` stores the reporting item with the effective AS4 message ID as the item ID (truncated to 64 characters).
     The new method `getEffectiveMessageID()` returns the effective AS4 message ID after sending.
   * `phase4-peppol-server-webapp` creates the Peppol Reporting backend once on startup and closes it on shutdown (class `AppReportingBackend`)
+* Incoming payloads of Peppol, HR eDelivery and DBNAlliance are no longer held in memory (issue #414).
+  The SBDH resp. XHE is read with a streaming parser, all checks are performed before the handler is invoked, and the handler gets a new object that reads the payload again on demand.
+  In a test, a 256 MB SBD (GZIP compressed) passed all Peppol checks and was streamed to the handler with a 64 MB heap; the previous implementation ran out of memory with 1 GB.
+  * The new interface `IAS4IncomingDocument` and the classes `AS4IncomingDocument` and `AS4IncomingJAXBDocument` (package `com.helger.phase4.incoming`) give access to an incoming payload that can be read multiple times
+  * New classes `Phase4PeppolIncomingSBD`, `Phase4HREDeliveryIncomingSBD` and `Phase4DBNAllianceIncomingXHE`, passed to the respective handler SPIs.
+    `Phase4DBNAllianceIncomingXHE` also reads the content of a single payload, without re-serialising it: `openPayloadTextReader`, `openPayloadBinaryStream` (Base64 decoded while reading), `openPayloadXMLStreamReader` and `getPayloadElement`
+  * Added `AS4ReadErrorRecordingInputStream` to tell decompression failures apart from parse errors
+  * See the new page [[Incoming Payload Streaming]] on how to read the payload in a handler
+* Updated to ph-commons 12.9.0 and peppol-commons 13.4.0
 
 v4.9.2 - 2026-11-16
 * Updated to WSS4J 4.0.3 - fixes [CVE-2026-115690](https://ws.apache.org/wss4j/advisories/CVE-2026-115690.txt)
@@ -429,7 +438,8 @@ v4.5.4 - 2026-07-20
 * The original compressed attachment data is now preserved, so that it can be stored for non-repudiation purposes.
   This is necessary, because the digital signature digests are calculated over the compressed data, and e.g. GZIP compression is not deterministic, so the compressed data cannot be re-created from the decompressed data.
   See [#361](https://github.com/phax/phase4/issues/361) - thx @shunkica
-  * New method `IAS4Attachment.getCompressedSourceStreamProvider()` provides the attachment data in the compressed form - for incoming messages the data as received (after eventual decryption), for outgoing messages the data as transmitted (before eventual encryption). It returns `null` for non-compressed attachments.
+  * New method `IAS4Attachment.getCompressedSourceStreamProvider()` provides the attachment data in the compressed form - for incoming messages the data as received (after eventual decryption), for outgoing messages the data as transmitted (before eventual encryption).
+    It returns `null` for non-compressed attachments.
   * For incoming messages, the SPI handlers can use it on the received attachments, e.g. to store the compressed data as non-repudiation evidence together with the signed receipt
   * For outgoing messages, the new callback method `IAS4ClientBuildMessageCallback.onBuiltAttachments(...)` provides access to all attachments (including the compressed data) after compression, but before signing and encryption took place
   * Incoming compressed attachments of encrypted messages can now be read multiple times (previously they could only be read once)
@@ -441,33 +451,43 @@ v4.5.2 - 2026-07-02
 * Updated to peppol-commons 12.5.1
 * (DBNAlliance) Using the new `DBNAllianceIdentifierFactory` for all senders and receivers by default.
   It ensures that document type and process identifiers are handled case-insensitive.
-* (Peppol) Extended the Peppol sender builder with the method `performSeatIDCheck` to disable the check for Nemhandel. See [#376](https://github.com/phax/phase4/issues/376) - thx @MirzaSaadatBaig-NTTDATA
-* (Peppol) Extended `Phase4PeppolSender.createSBDH` to include MLS_TYPE and MLS_TO parameters. See [#377](https://github.com/phax/phase4/issues/377)
+* (Peppol) Extended the Peppol sender builder with the method `performSeatIDCheck` to disable the check for Nemhandel.
+  See [#376](https://github.com/phax/phase4/issues/376) - thx @MirzaSaadatBaig-NTTDATA
+* (Peppol) Extended `Phase4PeppolSender.createSBDH` to include MLS_TYPE and MLS_TO parameters.
+  See [#377](https://github.com/phax/phase4/issues/377)
 
 v4.5.1 - 2026-05-22
-* (Peppol) Improved backwards compatibility around the 4.5.0 AP TLS truststore default change. See [#372](https://github.com/phax/phase4/issues/372) - thx @Loulouw
+* (Peppol) Improved backwards compatibility around the 4.5.0 AP TLS truststore default change.
+  See [#372](https://github.com/phax/phase4/issues/372) - thx @Loulouw
   * `Phase4PeppolHttpClientSettings` got a new method `setSSLContextPeppolMozillaNSS()` that installs an `SSLContext` using the Mozilla NSS root certificate trust store from `peppol-commons` (`MozillaNSSTrustStore.TRUSTSTORE`) - the strictest production option for Peppol TLS, matching the trust store used by Mozilla products
   * The pre-4.5.0 "trust everything" behaviour can still be restored explicitly via the inherited `HttpClientSettings.setSSLContextTrustAll()` - the class-level Javadoc and a one-shot INFO log on construction now point users at both options
   * TLS handshake and PKIX certification path failures during message sending are now detected in `AbstractAS4UserMessageBuilderMIMEPayload` and wrapped in a `Phase4Exception` whose message points at the Migrations wiki page and the helper methods, instead of the previous generic `"Wrapped Phase4Exception"`
   * Wiki: `Profile-Peppol.md` gained a defaults-at-a-glance table for `Phase4PeppolHttpClientSettings`; `Development.md` gained contributor guidelines for soft-deprecating connectivity-default changes and a release-notes convention for `HttpClientSettings` changes; `Migrations.md` now lists the three explicit truststore options for the 4.4.x &rarr; 4.5.x upgrade
-* The remote TLS server certificate chain of an outbound HTTPS request is now captured and propagated to the response `IAS4IncomingMessageMetadata`, so consumers can validate the response signal against the TLS peer (e.g. the BDEW use case of validating the AS4 NRR signature against the TLS server certificate). See [#368](https://github.com/phax/phase4/issues/368) - thx @koes-soptim
+* The remote TLS server certificate chain of an outbound HTTPS request is now captured and propagated to the response `IAS4IncomingMessageMetadata`, so consumers can validate the response signal against the TLS peer (e.g. the BDEW use case of validating the AS4 NRR signature against the TLS server certificate).
+  See [#368](https://github.com/phax/phase4/issues/368) - thx @koes-soptim
   * `IAS4IncomingMessageMetadata` was extended to distinguish remote TLS *client* certs (presented by an inbound peer) from remote TLS *peer* certs (presented by an outbound server)
     * New methods `remoteTlsClientCerts()` / `hasRemoteTlsClientCerts()` and `remoteTlsPeerCerts()` / `hasRemoteTlsPeerCerts()`
     * Existing `remoteTlsCerts()` / `hasRemoteTlsCerts()` and `setRemoteTlsCerts(X509Certificate[])` are deprecated for removal and now delegate to the `*ClientCerts` variants (no behavioural change)
     * New setter `setRemoteTlsPeerCerts(ICommonsList<X509Certificate>)` on `AS4IncomingMessageMetadata`
-  * `BasicHttpPoster` and `IHttpPoster` got new overloads of `sendGenericMessage(...)` and `sendGenericMessageWithRetries(...)` that take an optional `Consumer<? super ICommonsList<X509Certificate>>` to surface the captured peer certificates. The previous overloads are deprecated for removal but keep working
-  * `AS4ClientSentMessage` got a new constructor parameter `aRemoteTlsPeerCerts` and a getter `getRemoteTlsPeerCerts()`. The previous 4-argument constructor is deprecated for removal
+  * `BasicHttpPoster` and `IHttpPoster` got new overloads of `sendGenericMessage(...)` and `sendGenericMessageWithRetries(...)` that take an optional `Consumer<? super ICommonsList<X509Certificate>>` to surface the captured peer certificates.
+    The previous overloads are deprecated for removal but keep working
+  * `AS4ClientSentMessage` got a new constructor parameter `aRemoteTlsPeerCerts` and a getter `getRemoteTlsPeerCerts()`.
+    The previous 4-argument constructor is deprecated for removal
   * `AS4BidirectionalClientHelper` automatically propagates the captured peer certificates onto the response metadata in all three `sendAS4...AndReceive...` methods
-* The usage of proxy configuration parameters, no longer needs the `http.proxy.enabled=true` configuration property to be present. This was an unfortunate regression in v4.5.0. See [#373](https://github.com/phax/phase4/issues/373) - thx @canardoFR
+* The usage of proxy configuration parameters, no longer needs the `http.proxy.enabled=true` configuration property to be present.
+  This was an unfortunate regression in v4.5.0.
+  See [#373](https://github.com/phax/phase4/issues/373) - thx @canardoFR
 
 v4.5.0 - 2026-05-01
 * Updated to ph-commons 12.2.5
 * Updated to ph-web 11.4.0
 * Updated to peppol-commons 12.5.0
-* `AS4Configuration` configuration item `phase4.incoming.duplicatedisposal.minutes` is now also supported as `phase4.incoming.duplicatedisposal` using the new unit-less duration format introduced in ph-commons 12.2.5 (e.g. `10m` or `1h 30m`). The legacy `.minutes` key keeps working but logs a deprecation warning.
+* `AS4Configuration` configuration item `phase4.incoming.duplicatedisposal.minutes` is now also supported as `phase4.incoming.duplicatedisposal` using the new unit-less duration format introduced in ph-commons 12.2.5 (e.g. `10m` or `1h 30m`).
+  The legacy `.minutes` key keeps working but logs a deprecation warning.
   * New method `AS4Configuration.getIncomingDuplicateDisposal()` returning a `Duration`
   * Existing method `AS4Configuration.getIncomingDuplicateDisposalMinutes()` is deprecated and now delegates to the Duration-based getter
-* HTTP client timeout, retry interval and other duration-style configuration values consumed via `HttpClientSettingsConfig` (from ph-web 11.4.0) now accept the new unit-less form (`http.timeout.connect=5s`, `http.timeout.response=2m`, `http.retry.interval=10s`, ...). The legacy `.millis`/`.seconds`/`.minutes`/`.hours` per-unit-suffix keys keep working but log a deprecation warning.
+* HTTP client timeout, retry interval and other duration-style configuration values consumed via `HttpClientSettingsConfig` (from ph-web 11.4.0) now accept the new unit-less form (`http.timeout.connect=5s`, `http.timeout.response=2m`, `http.retry.interval=10s`, ...).
+  The legacy `.millis`/`.seconds`/`.minutes`/`.hours` per-unit-suffix keys keep working but log a deprecation warning.
 * Made 4-argument `AS4DuplicateItem` constructor public
 * Added new EBMS error code `EBMS:4001` which is phase4 specific and refers to receiving a duplicate AS4 message
 * (Peppol) The CRL downloader for Peppol is now limited to downloading CRLs from `http://crl.one.nl.digicert.com/` and below
@@ -477,7 +497,8 @@ v4.5.0 - 2026-05-01
 * (Peppol) Extended `Phase4PeppolReceiverConfiguration` and `Phase4PeppolDefaultReceiverConfiguration` with new options to control the revocation check of SMP response certificates
   * New builder methods `smpRevocationCheckMode(ERevocationCheckMode)` and `smpRevocationSoftFail(boolean)`
   * Matching static getters/setters on `Phase4PeppolDefaultReceiverConfiguration`
-  * Both values are applied to SMP clients created internally via `getOrCreateSMPClientForRecipient(IParticipantIdentifier)`. Pre-built SMP clients passed via `serviceMetadataProvider(...)` must be configured by the caller.
+  * Both values are applied to SMP clients created internally via `getOrCreateSMPClientForRecipient(IParticipantIdentifier)`.
+    Pre-built SMP clients passed via `serviceMetadataProvider(...)` must be configured by the caller.
 * (Peppol) Extended `Phase4PeppolSender` builder with new options to control the revocation check of the receiver AP certificate on a per-send basis
   * New builder methods `apRevocationCheckMode(ERevocationCheckMode)` and `apCacheRevocationCheckResult(ETriState)`
   * Defaults preserve the previous behaviour (use the JVM-wide defaults from `CertificateRevocationCheckerDefaults`)
@@ -497,7 +518,8 @@ v4.4.2 - 2026-03-28
   * New builder methods `smlInfo(ISMLInfo)` and `smpURLProvider(ISMPURLProvider)`
   * New method `getOrCreateSMPClientForRecipient(IParticipantIdentifier)` to dynamically create an SMP client per recipient
 * (Peppol) Extended `Phase4PeppolDefaultReceiverConfiguration` with static `setSMLInfo(ISMLInfo)` and `setSMPURLProvider(ISMPURLProvider)` methods
-* (ENTSOG) Added support for ENTSOG AS4 v4.0 profile (EdDSA/X25519 and ECDSA/ECDH-ES). See [#296](https://github.com/phax/phase4/issues/296)
+* (ENTSOG) Added support for ENTSOG AS4 v4.0 profile (EdDSA/X25519 and ECDSA/ECDH-ES).
+  See [#296](https://github.com/phax/phase4/issues/296)
   * New profile IDs `entsog4-eddsa` (primary) and `entsog4-ecdsa` (alternative)
   * New classes `ENTSOG4PMode` and `ENTSOG4CompatibilityValidator` for v4.0 specific PMode creation and validation
   * New sender builders `Phase4ENTSOGSender.builderEdDSA()` and `Phase4ENTSOGSender.builderECDSA()` for v4.0
@@ -522,7 +544,8 @@ v4.4.0 - 2026-03-19
   * Added convenience methods `setEDelivery2KeyAgreementX25519()` and `setEDelivery2KeyAgreementECDHES()`
 * Extended `AS4Encryptor` to support key agreement-based encryption (X25519/ECDH-ES + HKDF + AES KeyWrap) as an alternative to RSA-OAEP key transport
 * Successfully tested against the EC eDelivery2 AS4 Security Validator
-* Removed OSGi bundle support from all submodules - packaging changed from `bundle` to `jar`. The `Automatic-Module-Name` manifest entry is preserved for JPMS compatibility.
+* Removed OSGi bundle support from all submodules - packaging changed from `bundle` to `jar`.
+  The `Automatic-Module-Name` manifest entry is preserved for JPMS compatibility.
 
 v4.3.2 - 2026-03-10
 * Updated to ph-commons 12.1.4 improves certificate revocation check caching (independent of check date time)
@@ -542,13 +565,17 @@ v4.3.1 - 2026-03-03
 * (Peppol) Added an undocumented, temporary configuration property to disable rejecting messages on non-compliance
 
 v4.3.0 - 2026-02-17
-* Extended the SPI method `IAS4IncomingMessageProcessorSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList`. Backwards incompatible change
-* (Peppol) Extended the SPI method `IPhase4PeppolIncomingSBDHandlerSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList` and made it non-default. Backwards incompatible change
-* Extended the interface method `IAS4RequestHandlerErrorConsumer.onAS4ErrorMessage` with an additional `IAS4IncomingMessageMetadata` parameter. Backwards incompatible change
+* Extended the SPI method `IAS4IncomingMessageProcessorSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList`.
+  Backwards incompatible change
+* (Peppol) Extended the SPI method `IPhase4PeppolIncomingSBDHandlerSPI.processAS4ResponseMessage` with a parameter `AS4ErrorList` and made it non-default.
+  Backwards incompatible change
+* Extended the interface method `IAS4RequestHandlerErrorConsumer.onAS4ErrorMessage` with an additional `IAS4IncomingMessageMetadata` parameter.
+  Backwards incompatible change
 * (Peppol) Receiving messages are checking for the layout of the `PartyInfo/From/PartyId` and `PartyInfo/To/PartyId` constraints 
 
 v4.2.7 - 2026-02-13
-* (Peppol) Improved the error handling on invalid `originalSender` and `finalRecipient` properties was improved. See [#356](https://github.com/phax/phase4/issues/356) - thx @mikkelbm
+* (Peppol) Improved the error handling on invalid `originalSender` and `finalRecipient` properties was improved.
+  See [#356](https://github.com/phax/phase4/issues/356) - thx @mikkelbm
 * (Peppol) Improved the verification of `FromPartyId` and `ToPartyId` on the sending side, to follow the Peppol Seat-ID regular expression.
 
 v4.2.6 - 2026-02-02
@@ -556,7 +583,8 @@ v4.2.6 - 2026-02-02
 * (Peppol) Introduced new class `Phase4PeppolAS4Servlet` that uses `AS4CertificateOnlySignatureTrustValidator`
 * Extended `IAS4IncomingMessageState` with the possibility to store the signing and decrypting certificate reference type
 * (Peppol) The default inbound Peppol processor added a check that both signing and decrypting certificates are provided as direct references
-* (Peppol) The scheduled time to transmit reports to OpenPeppol can be customized. See [#355](https://github.com/phax/phase4/pull/355) - thx @alvarolivie
+* (Peppol) The scheduled time to transmit reports to OpenPeppol can be customized.
+  See [#355](https://github.com/phax/phase4/pull/355) - thx @alvarolivie
 
 v4.2.5 - 2026-01-27
 * (Peppol) The verification of Peppol Participant Identifier Values became more strict to be 100% aligned with the Peppol Policy for use of Identifiers 4.4.0
@@ -600,27 +628,34 @@ v4.2.0 - 2025-12-09
 * (DBNAlliance) Extended the sender builder to include the possibility to retrieve the technical contact from SMP query
 
 v4.1.1 - 2025-11-24
-* phase4 now tries to parse all messages received via HTTP, independent of the HTTP status code provided. Previously only messages using HTTP status code 2xx were parsed
+* phase4 now tries to parse all messages received via HTTP, independent of the HTTP status code provided.
+  Previously only messages using HTTP status code 2xx were parsed
 * Introduced the new configuration property `phase4.http.response.accept.allstatuscodes` - by setting it to `false` phase4 will only process messages with HTTP status code 2xx as it did before  
 
 v4.1.0 - 2025-11-16
 * Updated to ph-commons 12.1.0
 * Using JSpecify annotations
 * (HR) Fixed check that `CollaborationInfo/AgreementRef` must not be present
-* (HR) Fixed the mandatory check that incoming messages must have been encrypted. To the contrary - they must not be encrypted according to the HR AS4 spec.
+* (HR) Fixed the mandatory check that incoming messages must have been encrypted.
+  To the contrary - they must not be encrypted according to the HR AS4 spec.
 * (HR) Using a constant payload ID and payload Mime Type `text/xml` (instead of `application/xml`)
 
 v4.0.2 - 2025-11-12
 * Updated to BouncyCastle 1.82
 * Updated to wss4j 4.0.1
 * Updated to peppol-commons 12.1.1
-* Fixed cloning `SubjectCertConstraints` in signing parameters - so the annoying warning message "No Subject DN Certificate Constraints were defined. This could be a security issue" for Peppol is finally gone
+* Fixed cloning `SubjectCertConstraints` in signing parameters - so the annoying warning message "No Subject DN Certificate Constraints were defined.
+  This could be a security issue" for Peppol is finally gone
 * (HR) Added the new submodules `phase4-profile-hredelivery`, `phase4-hredelivery-client` and `phase4-hredelivery-servlet` to support the Croatian eDelivery variant 
 
 v4.0.1 - 2025-09-09
-* The usage of the configuration file `phase4.properties` and `private-phase4.properties` becomes deprecated. Use `application.properties` or `private-application.properties` instead. Support for these files will be removed in the next major release.
-* (BDEW) Changed the default key identifier type for crypting. See [#332](https://github.com/phax/phase4/pull/332) - thx @beth-soptim
-* Added specfic Domibus compatibility flag, because Domibus can't handle XSD timestamp with less then 3 fraction second digits. See [#335](https://github.com/phax/phase4/issues/335)
+* The usage of the configuration file `phase4.properties` and `private-phase4.properties` becomes deprecated.
+  Use `application.properties` or `private-application.properties` instead.
+  Support for these files will be removed in the next major release.
+* (BDEW) Changed the default key identifier type for crypting.
+  See [#332](https://github.com/phax/phase4/pull/332) - thx @beth-soptim
+* Added specfic Domibus compatibility flag, because Domibus can't handle XSD timestamp with less then 3 fraction second digits.
+  See [#335](https://github.com/phax/phase4/issues/335)
 
 v4.0.0 - 2025-08-27
 * Requires Java 17 as the minimum version
@@ -636,19 +671,22 @@ v3.2.2 - 2025-08-13
 * Any proxy configuration for `HttpClientSettings` can now differentiate between "http" and "https" target hosts
 
 v3.2.1 - 2025-07-10
-* Ensuring that the `mustUnderstand` attribute of SOAP is present in each ebMS `Messaging` element. See [#328](https://github.com/phax/phase4/issues/328) - thx @EnjoyPrasad
+* Ensuring that the `mustUnderstand` attribute of SOAP is present in each ebMS `Messaging` element.
+  See [#328](https://github.com/phax/phase4/issues/328) - thx @EnjoyPrasad
 * Fixed a `NullPointerException` if no mandatory Security header is present
 
 v3.2.0 - 2025-06-18
 * Requires at least peppol-commons 11.0.0
 * (Peppol) All traces of the Peppol Policy for use of Identifiers 4.2.0 were removed
 * The exception class `Phase4Exception` was extended with a field, to indicate if retry is feasible or not
-* Introduced the new sending status code `EAS4UserMessageSendResult.TRANSPORT_ERROR_NO_RETRY` for transport errors that won't benefit from retrying. See [#325](https://github.com/phax/phase4/issues/325) - thx @chamikaCN
+* Introduced the new sending status code `EAS4UserMessageSendResult.TRANSPORT_ERROR_NO_RETRY` for transport errors that won't benefit from retrying.
+  See [#325](https://github.com/phax/phase4/issues/325) - thx @chamikaCN
 * Added interface method `IAS4EndpointDetailProvider.getReceiverTechnicalContact()`
 * (Peppol) Extended `Phase4PeppolSendingReport` to include a field on "C3 technical contact"
 * (Peppol) Added `technicalContactConsumer` callback to `Phase4PeppolSender` to be able to add it to the sending report
 * Ensuring that the `Timestamp` element is always provided in UTC (according to ebMS Core 3.0 spec)
-* Improved the error propagation for XML error handling on synchronous responses. See [#324](https://github.com/phax/phase4/issues/324) - thx @chamikaCN
+* Improved the error propagation for XML error handling on synchronous responses.
+  See [#324](https://github.com/phax/phase4/issues/324) - thx @chamikaCN
 
 v3.1.1  - 2025-05-13
 * (Peppol) Extended the `PeppolUserMessageBuilder` with methods to explicitly set the SBDH `MLS_TO` and `MLS_TYPE` parameters as needed by the MLS specification
@@ -664,7 +702,8 @@ v3.1.0  - 2025-05-11
 
 v3.1.0-rc1 - 2025-04-29
 * Requires at least peppol-commons 10.3.2
-* Implemented the possibility to provide common log prefix and suffixes for all loggers. See [#312](https://github.com/phax/phase4/issues/312) - thx @chamikaCN
+* Implemented the possibility to provide common log prefix and suffixes for all loggers.
+  See [#312](https://github.com/phax/phase4/issues/312) - thx @chamikaCN
 * The method `AbstractAS4MessageBuilder.finishFields` (and in all derived classes) now have an `AS4ResourceHelper` parameter
 * (Peppol) Extended the `Phase4PeppolSendingReport` to contain the codelist status of Document Type and Process ID
 * (Peppol) Class `Phase4PeppolServletMessageProcessorSPI` received built-in support for Peppol Policy for use of Identifiers 4.3.0
@@ -684,8 +723,10 @@ v3.1.0-beta1 - 2025-04-12
 * (DBNAlliance) Added new submodules `phase4-dbnalliance-servlet` and `phase4-dbnalliance-server-webapp` as easy-to-use server components
 
 v3.0.7 - 2025-04-03
-* Allowing to set certificate issuer constraints when verifying certificates. See [#307](https://github.com/phax/phase4/issues/307) - thx @beth-soptim
-* PMode validation errors now lead to a correct AS4 Error Message instead of an HTTP 400. See [#313](https://github.com/phax/phase4/issues/313) - thx @taalexlistex
+* Allowing to set certificate issuer constraints when verifying certificates.
+  See [#307](https://github.com/phax/phase4/issues/307) - thx @beth-soptim
+* PMode validation errors now lead to a correct AS4 Error Message instead of an HTTP 400.
+  See [#313](https://github.com/phax/phase4/issues/313) - thx @taalexlistex
 * (Peppol) Made sure that EN16931 validation artefacts are available before the Peppol rules (required for phive-rules 3.2.8 and later)
 * Improved honouring `phase4.errormsg.include.stacktraces` configuration, in case SPI handler was throwing an exception
 * Converting all SPI handler exceptions into AS4 error messages
@@ -697,7 +738,7 @@ v3.0.6 - 2025-03-06
 * Updated to ph-oton 9.3.x
 * If no Java SPI handlers are registered for handling an incoming message, and the production mode is enabled (`global.production` = `true`) than incoming messages are effectively rejected and not just logged and ignored
 * A potentially wrong `Content-Type` response header in MIME encoded responses was fixed
-* (BDEW) Avoid setting empty BDEW propperty values.   
+* (BDEW) Avoid setting empty BDEW propperty values.  
 * (DBNAlliance) Fixed invalid constants when using the predefined XHE handler
 * (Peppol) Updated to eDEC Code Lists v9.1
 
@@ -710,7 +751,8 @@ v3.0.5 - 2025-02-06
 v3.0.4 - 2025-02-03
 * Updated to ph-commons 11.2.0
 * (Peppol) Updated to peppol-commons 10.0.0
-* Avoid unnecessary warning log entry, if a custom crypto factory is used. See [#295](https://github.com/phax/phase4/issues/295) - thx @koes-soptim
+* Avoid unnecessary warning log entry, if a custom crypto factory is used.
+  See [#295](https://github.com/phax/phase4/issues/295) - thx @koes-soptim
 
 v3.0.3 - 2025-01-23
 * (Peppol) Extended `Phase4PeppolReceiverConfiguration` and `Phase4PeppolDefaultReceiverConfiguration` with a Peppol AP CA Checker 
@@ -725,15 +767,20 @@ v3.0.2 - 2025-01-21
 
 v3.0.1 - 2024-12-06
 * Updated to ph-commons 11.1.11
-* Configuration properties can now use default values. See [#291](https://github.com/phax/phase4/discussions/291) - thx @piotr-dajlido
-* Added getter and setter for `IAS4SignalMessageValidationResultHandler` to `AbstractAS4PullRequestBuilder` and `AbstractAS4UserMessageBuilder`. See [#220](https://github.com/phax/phase4/issues/220) - thx @problemzebra2
+* Configuration properties can now use default values.
+  See [#291](https://github.com/phax/phase4/discussions/291) - thx @piotr-dajlido
+* Added getter and setter for `IAS4SignalMessageValidationResultHandler` to `AbstractAS4PullRequestBuilder` and `AbstractAS4UserMessageBuilder`.
+  See [#220](https://github.com/phax/phase4/issues/220) - thx @problemzebra2
 * Added a check on message reception that the encryption and signature algorithms from the PMode are actually used
-* Added new default `ICryptoSessionKeyProvider` instances for AES-128-GCM and AES-256-GCM. See [#289](https://github.com/phax/phase4/discussions/289) - thx @piotr-dajlido
+* Added new default `ICryptoSessionKeyProvider` instances for AES-128-GCM and AES-256-GCM.
+  See [#289](https://github.com/phax/phase4/discussions/289) - thx @piotr-dajlido
 * Added class `Phase4RuntimeException`
 * Return values of `AS4KeyStoreDescriptor.createFromConfig` may now be nullable
 * The constructors of class `AS4CryptoFactoryConfiguration` now throw a `Phase4RuntimeException` if there is a keystore misconfiguration
-* (Peppol) Added possibility to customize the Identifier Factory to be used for SBDH parsing via `Phase4PeppolDefaultReceiverConfiguration.setSBDHIdentifierFactory` and `Phase4PeppolReceiverConfigurationBuilder.sbdhIdentifierFactory`. The default is `SimpleIdentifierFactory` for backwards compatibility.
-* (BDEW) Added possibility to define `BDEWApplicationReference`. See [#292](https://github.com/phax/phase4/pull/292) - thx @beth-soptim  
+* (Peppol) Added possibility to customize the Identifier Factory to be used for SBDH parsing via `Phase4PeppolDefaultReceiverConfiguration.setSBDHIdentifierFactory` and `Phase4PeppolReceiverConfigurationBuilder.sbdhIdentifierFactory`.
+  The default is `SimpleIdentifierFactory` for backwards compatibility.
+* (BDEW) Added possibility to define `BDEWApplicationReference`.
+  See [#292](https://github.com/phax/phase4/pull/292) - thx @beth-soptim  
 
 v3.0.0 - 2024-11-17
 * Updated to WSS4J 3.0.4
@@ -759,9 +806,12 @@ v3.0.0-beta5 - 2024-11-04
 * Fixed an exception when using `AS4Configuration` and the default configuration properties were missing.
 
 v3.0.0-beta2 - 2024-10-25
-* Moved classes to different packages without changing the internals. See [[Migrations]] for details
-* The configuration files `private-crypto.properties` and `crypto.properties` are also deprecated. Please move the properties to `application.properties`, environment variables or Java system properties instead.
-* Added verification of AS4 Receipt XMLDSig "Reference" objects against the ones sent out in the User Message. See [#220](https://github.com/phax/phase4/issues/220) - thx @problemzebra2
+* Moved classes to different packages without changing the internals.
+  See [[Migrations]] for details
+* The configuration files `private-crypto.properties` and `crypto.properties` are also deprecated.
+  Please move the properties to `application.properties`, environment variables or Java system properties instead.
+* Added verification of AS4 Receipt XMLDSig "Reference" objects against the ones sent out in the User Message.
+  See [#220](https://github.com/phax/phase4/issues/220) - thx @problemzebra2
 * Added new interface `IAS4SignalMessageValidationResultHandler` to customize the result handling of DSig reference verification
 * The internal configuration object now needs to implement `IConfigWithFallback` instead of just `IConfig`
 * Implementations of `IAS4CryptoFactory` now need to implement ´getKeyPasswordPerAliasCharArray` instead of `getKeyPasswordPerAlias`
@@ -781,18 +831,23 @@ v3.0.0-beta2 - 2024-10-25
 * Added new key encrypt algorithms in `ECryptoKeyEncryptionAlgorithm`
 
 v3.0.0-beta1 - 2024-09-20
-* Moved classes to different packages without changing the internals. See [[Migrations]] for details
+* Moved classes to different packages without changing the internals.
+  See [[Migrations]] for details
 * (BPC) Removed the profile `phase4-profile-bpc` in favour of `phase4-profile-dbnalliance` 
 * Removed all deprecated methods marked for removal
-* Added possibility to Dynamically set responder address. See [#233](https://github.com/phax/phase4/issues/233) - thx @koes-soptim
+* Added possibility to Dynamically set responder address.
+  See [#233](https://github.com/phax/phase4/issues/233) - thx @koes-soptim
 * Added new classes `IAS4IncomingReceiverConfiguration` and `AS4IncomingReceiverConfiguration` for receiver checks
-* (Peppol) Added a "/peppol-status" status endpoint to the demo application. See [#215](https://github.com/phax/phase4/issues/215) - thx @RichardVanMaaren
-* (EuCtp) Renamed class `EuCtpPullRequestBuilder` to `AbstractEuCtpPullRequestBuilder` and made abstract. Use `Phase4EuCtpSender.builderPullRequest ()` instead
+* (Peppol) Added a "/peppol-status" status endpoint to the demo application.
+  See [#215](https://github.com/phax/phase4/issues/215) - thx @RichardVanMaaren
+* (EuCtp) Renamed class `EuCtpPullRequestBuilder` to `AbstractEuCtpPullRequestBuilder` and made abstract.
+  Use `Phase4EuCtpSender.builderPullRequest ()` instead
 * (EuCtp) Renamed method `Phase4EuCtpSender.builder` to `builderUserMessage`
 * Added new method `IAS4IncomingMessageState.getEffectiveDecryptedSoapDocument`
 * Added getters for nearly all sender builder properties
 * If an AS4 Receipt does not contain non-repudiation information, it now contains the original user message wrapped, to stay XSD compliant
-* The class `AS4ClientReceipt` can now also take an outside RefToMessageId. See [#267](https://github.com/phax/phase4/pull/267) - thx @sywong2000
+* The class `AS4ClientReceipt` can now also take an outside RefToMessageId.
+  See [#267](https://github.com/phax/phase4/pull/267) - thx @sywong2000
 * The AS4 Timestamp manager is now limiting the precision to milliseconds to ensure safe XML serializability.
 * Added new class `Ebms3UserMessageMarshaller` to solely serialize the `UserMessage` object
 
@@ -801,7 +856,8 @@ v2.9.3 - 2025-04-03 (backport)
 * Converting all SPI handler exceptions into AS4 error messages
 
 v2.9.2 - 2025-02-13 (backport)
-* (BDEW) Added possibility to define `BDEWApplicationReference`. See [#292](https://github.com/phax/phase4/pull/292) and [#29[(https://github.com/phax/phase4/issues/298) - thx @beth-soptim and @koreiffer
+* (BDEW) Added possibility to define `BDEWApplicationReference`.
+  See [#292](https://github.com/phax/phase4/pull/292) and [#29[(https://github.com/phax/phase4/issues/298) - thx @beth-soptim and @koreiffer
 
 v2.9.1 - 2025-02-11 (backport)
 * Updated to BouncyCastle 1.80
@@ -824,45 +880,56 @@ v2.9.0 - 2024-11-28
 
 v2.8.6 - 2024-10-03
 * (DBNAlliance) Fixed an exception in the sender builder, if the XHE payload was created on the outside.
-* Class `AS4OutgoingAttachment` and the builder can now deal with custom properties. See [#276](https://github.com/phax/phase4/discussions/276) - thx @piotr-dajlido 
+* Class `AS4OutgoingAttachment` and the builder can now deal with custom properties.
+  See [#276](https://github.com/phax/phase4/discussions/276) - thx @piotr-dajlido 
 
 v2.8.5 - 2024-09-17
 * (Peppol) Updated to phive 10.x and phive-rules 3.2.x
 
 v2.8.4 - 2024-09-12
-* Using BouncyCastle `bcjmail` artefact instead of `bcmail` to use the Jakarta namespace correctly. See [#271](https://github.com/phax/phase4/issues/271) - thx @problemzebra2
+* Using BouncyCastle `bcjmail` artefact instead of `bcmail` to use the Jakarta namespace correctly.
+  See [#271](https://github.com/phax/phase4/issues/271) - thx @problemzebra2
 
 v2.8.3 - 2024-09-10
 * Updated to ph-commons 11.1.8 making sure the `Content-Type` HTTP header only uses a single space as separator between parameters
 
 v2.8.2 - 2024-08-23
-* Added support for selecting AS4 profile on sending. See [#244](https://github.com/phax/phase4/issues/244)
-* Improved the overall AS4 `Content-Type` header. See [#263](https://github.com/phax/phase4/issues/263)
+* Added support for selecting AS4 profile on sending.
+  See [#244](https://github.com/phax/phase4/issues/244)
+* Improved the overall AS4 `Content-Type` header.
+  See [#263](https://github.com/phax/phase4/issues/263)
 * Added some sanity methods in `AS4XServletHandler`
 
 v2.8.1 - 2024-08-13
 * (Peppol) Extended client builder by adding `smpClient` overload including the wildcard selection mode
 
 v2.8.0 - 2024-07-30
-* Extended the UserMessage builder to be able to set the AgreementRef "type" value. See [#243](https://github.com/phax/phase4/pull/243) - thx @sywong2000
+* Extended the UserMessage builder to be able to set the AgreementRef "type" value.
+  See [#243](https://github.com/phax/phase4/pull/243) - thx @sywong2000
 * (Peppol) Updated to dnsjava 3.6.0 fixing CVE-2024-25638
 * (Peppol) Updated to peppol-reporting 3.0.0
 * (Peppol) Updated to Peppol eDEC Code Lists v8.9
-* (EuCtp) Added new AS4 profiles for "EU CTP" supporting the exchange of messages in customs. See [#39](https://github.com/phax/phase4/pull/239) - thx @jonrios
-* (BDEW) Extended the PMode configuration for the BDEW profile. See [#251](https://github.com/phax/phase4/pull/251) - thx @koreiffer
-* (DBNAlliance) improved the DBNAlliance client to create the XHE. See [#247](https://github.com/phax/phase4/pull/247) - thx @robinsongarciax
+* (EuCtp) Added new AS4 profiles for "EU CTP" supporting the exchange of messages in customs.
+  See [#39](https://github.com/phax/phase4/pull/239) - thx @jonrios
+* (BDEW) Extended the PMode configuration for the BDEW profile.
+  See [#251](https://github.com/phax/phase4/pull/251) - thx @koreiffer
+* (DBNAlliance) improved the DBNAlliance client to create the XHE.
+  See [#247](https://github.com/phax/phase4/pull/247) - thx @robinsongarciax
 
 v2.7.7 - 2024-05-24
 * Updated to peppol-commons 9.4.0
-* (DBNAlliance) Added new submodule `phase4-dbnalliance-client`. 
-* Renamed the AS4 profile names for the EESPA module to "GENA". The AS4 profile IDs are unchanged.
+* (DBNAlliance) Added new submodule `phase4-dbnalliance-client`
+* Renamed the AS4 profile names for the EESPA module to "GENA".
+  The AS4 profile IDs are unchanged.
 * Added new `ICryptoSessionKeyProvider.INSTANCE_RANDOM_AES_256` constant
 * (BPC) Deprecated the BPC PMode classes
 
 v2.7.6 - 2024-05-07
 * Updated to BouncyCastle 1.78
-* (BDEW) Increased the compliance of the validator to check for EMT/MAKO certificates. See [#235](https://github.com/phax/phase4/pull/235) - thx @problemzebra2
-* Extended API to support `AgreementRef/@type` attribute as well. See [#238](https://github.com/phax/phase4/pull/238) - thx @sywong2000
+* (BDEW) Increased the compliance of the validator to check for EMT/MAKO certificates.
+  See [#235](https://github.com/phax/phase4/pull/235) - thx @problemzebra2
+* Extended API to support `AgreementRef/@type` attribute as well.
+  See [#238](https://github.com/phax/phase4/pull/238) - thx @sywong2000
 * In case a reception SPI processor returned a failure without an error message, a default error message with code `EBMS:0004` is returned.
 
 v2.7.5 - 2024-03-29
@@ -871,8 +938,10 @@ v2.7.5 - 2024-03-29
 * Updated to ph-commons 11.1.5
 * Ensured Java 21 compatibility
 * Added new class `Ebms3SignalMessageMarshaller` to easy the logging of `Ebms3SignalMessage` messages
-* Added new configuration property `phase4.errormsg.include.stacktraces` to be able to disable stack traces in AS4 Error messages. See [#225](https://github.com/phax/phase4/issues/225)
-* Started more structured logging around specific activity sections. See [#219](https://github.com/phax/phase4/issues/219) - thx @Stefan4112
+* Added new configuration property `phase4.errormsg.include.stacktraces` to be able to disable stack traces in AS4 Error messages.
+  See [#225](https://github.com/phax/phase4/issues/225)
+* Started more structured logging around specific activity sections.
+  See [#219](https://github.com/phax/phase4/issues/219) - thx @Stefan4112
 
 v2.7.4 - 2024-01-29
 * (Peppol) Updated to peppol-reporting 2.2.2
@@ -884,13 +953,18 @@ v2.7.4 - 2024-01-29
 v2.7.3 - 2024-01-23
 * (Peppol) Updated to peppol-commons 9.3.0
 * The `IAS4IncomingMessageMetadata` now also contains the HTTP headers of the source request
-* Fixed a typo in an error message. Used that to further improve the specific error messages. See [#211](https://github.com/phax/phase4/pull/211) - thanks @problemzebra2
+* Fixed a typo in an error message.
+  Used that to further improve the specific error messages.
+  See [#211](https://github.com/phax/phase4/pull/211) - thanks @problemzebra2
 * (Peppol) Extended `Phase4PeppolReceiverCheckData` with the SMP wildcard lookup selection mode
-* (Peppol) Incoming messages can now also checked using the Wildcard lookup. Added `Phase4PeppolServletConfiguration.setWildcardSelectionMode` to configure this. See [#209](https://github.com/phax/phase4/issues/209) - thanks @sakasaka19
+* (Peppol) Incoming messages can now also checked using the Wildcard lookup.
+  Added `Phase4PeppolServletConfiguration.setWildcardSelectionMode` to configure this.
+  See [#209](https://github.com/phax/phase4/issues/209) - thanks @sakasaka19
 
 v2.7.2 - 2024-01-10
 * (Peppol) Updated to peppol-commons 9.2.3
-* (Peppol) The default revocation check method for Peppol was changed from `OCSP` to `CRL_BEFORE_OCSP` to work around the issue mentioned at https://github.com/phax/phase4/issues/124#issuecomment-1884441835. Use `CertificateRevocationChecker.setRevocationCheckMode (ERevocationCheckMode)` to change the default value in your code.
+* (Peppol) The default revocation check method for Peppol was changed from `OCSP` to `CRL_BEFORE_OCSP` to work around the issue mentioned at https://github.com/phax/phase4/issues/124#issuecomment-1884441835.
+  Use `CertificateRevocationChecker.setRevocationCheckMode (ERevocationCheckMode)` to change the default value in your code.
 
 v2.7.1 - 2024-01-09
 * (Peppol) Updated to peppol-commons 9.2.2

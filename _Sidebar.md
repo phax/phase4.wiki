@@ -7,6 +7,7 @@
 * [[Runtime Considerations]]
 * [[AS4 Key Concepts]]
 * [[SOAP Handling]]
+* [[Incoming Payload Streaming]]
 * [[AS4 Errors]]
 * [[Security Hardening]]
 * [[Profiles]]

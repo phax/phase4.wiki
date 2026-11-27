@@ -107,6 +107,7 @@ It assumes you are running an Application server like [Apache Tomcat](https://to
 
 Register the Servlet `com.helger.phase4.peppol.servlet.Phase4PeppolAS4Servlet` (since v4.2.6) in your application. It only accepts signatures that are based on a certificate (via `AS4CertificateOnlySignatureTrustValidator`).
 Then implement the SPI interface `com.helger.phase4.peppol.servlet.IPhase4PeppolIncomingSBDHandlerSPI` to handle incoming Peppol messages. See [Introduction to the Service Providers Interface](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html) if you are not familiar with the Java concept of SPI.
+  Since v5.0.0 the payload is passed to the handler as a stream - see [[Incoming Payload Streaming]] on how to read it.
 
 Sample setup for `WEB-INF/web.xml`:
 

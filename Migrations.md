@@ -65,6 +65,18 @@ This page contains everything necessary related to migrating phase4 versions
   Set the property to `false` to restore the previous behaviour.
 * The default key store and trust store type (`CAS4Crypto.DEFAULT_KEY_STORE_TYPE` and `CAS4Crypto.DEFAULT_TRUST_STORE_TYPE`) changed from `JKS` to `PKCS12`.
   It is used if the configuration properties `org.apache.wss4j.crypto.merlin.keystore.type` resp. `org.apache.wss4j.crypto.merlin.truststore.type` are not set - set them to `JKS` explicitly if you still use JKS files.
+* (Peppol, HR eDelivery, DBNAlliance) The incoming payload is no longer read into memory, so the signatures of the handler SPIs changed:
+  * `IPhase4PeppolIncomingSBDHandlerSPI.handleIncomingSBD`: the parameters `byte[] aSBDBytes` and `StandardBusinessDocument aSBD` were replaced by `Phase4PeppolIncomingSBD aIncomingSBD`
+  * `IPhase4HREDeliveryIncomingSBDHandlerSPI.handleIncomingSBD`: the parameters `byte[] aSBDBytes` and `StandardBusinessDocument aSBD` were replaced by `Phase4HREDeliveryIncomingSBD aIncomingSBD`
+  * `IPhase4DBNAllianceIncomingXHEHandlerSPI.handleIncomingXHE`: the parameters `byte[] aSBDBytes` and `XHE10XHEType aXHE` were replaced by `Phase4DBNAllianceIncomingXHE aIncomingXHE`
+  * Replace `aSBDBytes` by `aIncomingSBD.getInputStream()` (preferred, e.g. to copy the payload to storage) or by `aIncomingSBD.getAllBytes()` (holds the payload in memory as before).
+    Every call reads the payload again, so it may be read multiple times.
+  * Replace `aSBD` resp. `aXHE` by `getStandardBusinessDocument()` resp. `getXHE()` - the document is parsed on the first call, which needs as much memory as before
+  * The payload is backed by temporary files that are deleted after the message was processed, so it must be consumed inside the handler method
+  * `PeppolSBDHData` and `HREDeliverySBDHData` passed to the handlers no longer contain the business message (`hasBusinessMessage()` is `false`).
+    Use `getBusinessMessageNamespaceURI()` and `getBusinessMessageLocalName()` for the root element name, and e.g. `aIncomingSBD.getStandardBusinessDocument().getAny()` for the content.
+    Likewise the `DBNAlliancePayload` objects of `DBNAllianceXHEData` contain no payload content - use `getPayloadContentKind()` and the payload methods of `Phase4DBNAllianceIncomingXHE`
+  * See [[Incoming Payload Streaming]] for details and examples
 
 ## Upgrade from 4.8.x to 4.9.x (current)
 
