@@ -38,6 +38,9 @@ v5.0.0 - work in progress
 * Removed the configuration property `phase4.http.response.accept.allstatuscodes` - all HTTP response status codes are always processed
   * Removed the class `AS4SoapFaultException`, because it was only thrown if the property was disabled
 * The configuration property `phase4.incoming.security.enforcepmode` is now `true` by default
+* Added the configuration property `phase4.outgoing.response.maxsize.bytes` to limit the size of the HTTP response to an outgoing message that is read into memory. The default is 100 MB.
+  A larger response leads to the new `AS4HttpResponseTooLargeException`, which is never retried.
+  Added `GenericAS4HttpResponseHandler.getEntityBytes(...)`, which replaces the deprecated `EntityUtils.toByteArray(HttpEntity)` and, unlike `EntityUtils.toByteArray(HttpEntity, int)`, never silently truncates the response
 * Added `IAS4Profile.getIncomingSignatureRequirement()` and `getIncomingEncryptionRequirement()` so that an AS4 profile can require or forbid the signature and the encryption of incoming UserMessages.
   This is checked centrally in `AS4IncomingHandler` and cannot be disabled via configuration.
   (Peppol, DBNAlliance, HR eDelivery) The respective checks were moved from the message processor SPIs to the profile definition, and a violation is now reported as `EBMS:0103` instead of `EBMS:0101` / `EBMS:0102`

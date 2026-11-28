@@ -56,6 +56,12 @@ All of them are described in detail on the [[Configuration]] page.
 
 A value &lt; 0 disables the respective check (except for the MIME part header size) - do not do this in production.
 
+## Outgoing messages: response size limit
+
+The HTTP response to an outgoing message is read into memory.
+**`phase4.outgoing.response.maxsize.bytes`** (default `104857600`, 100 MB) limits its size, so that a malicious or broken peer cannot exhaust the memory of the sender.
+A larger response is rejected and never retried. A value &lt; 0 disables the check - do not do this in production.
+
 ## Replay protection
 
 phase4 detects duplicate incoming messages based on the AS4 message ID.
