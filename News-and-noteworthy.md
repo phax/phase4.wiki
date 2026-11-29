@@ -1,6 +1,6 @@
 ## Releases
 
-v5.0.0 - work in progress
+v5.0.0-rc1 - 2026-11-30
 * Requires Java 21 as the minimum version
 * Added AS4 **Multi-Hop Endpoint** support in the new submodule `phase4-multihop`.
   It implements the Multi-Hop Endpoint Conformance Clause of the AS4 Profile (section 6.6, referencing section 4) on top of ebMS3 Part 2 Advanced Features section 2:
