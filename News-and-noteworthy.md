@@ -1,5 +1,9 @@
 ## Releases
 
+v5.0.0 - work in progress
+* `CAS4Version` now reads the version via `BuildVersionInfo` from ph-commons
+* Requires at least ph-commons 12.9.2
+
 v5.0.0-rc1 - 2026-11-30
 * Requires Java 21 as the minimum version
 * Added AS4 **Multi-Hop Endpoint** support in the new submodule `phase4-multihop`.
