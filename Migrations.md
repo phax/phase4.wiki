@@ -81,6 +81,8 @@ This page contains everything necessary related to migrating phase4 versions
     Use `getBusinessMessageNamespaceURI()` and `getBusinessMessageLocalName()` for the root element name, and e.g. `aIncomingSBD.getStandardBusinessDocument().getAny()` for the content.
     Likewise the `DBNAlliancePayload` objects of `DBNAllianceXHEData` contain no payload content - use `getPayloadContentKind()` and the payload methods of `Phase4DBNAllianceIncomingXHE`
   * See [[Incoming Payload Streaming]] for details and examples
+* A received AS4 Receipt whose NRR does not match the DSig references of the sent UserMessage now lets `sendMessageAndCheckForReceipt` return `INVALID_SIGNAL_MESSAGE_RECEIVED` (before it returned `SUCCESS` and only logged an error).
+  To keep the old behaviour, set the configuration property `phase4.outgoing.strict.receiptnrr=false` or call `strictReceiptNrr(false)` on the sender builder.
 
 ## Upgrade from 4.8.x to 4.9.x (current)
 

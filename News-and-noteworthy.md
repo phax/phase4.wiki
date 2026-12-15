@@ -7,6 +7,9 @@ v5.0.0 - work in progress
   Certain web application firewalls (e.g. OWASP CRS rule `920300`) flag requests without an `Accept` header.
   An `Accept` header set by the caller via the HTTP customizer takes precedence; the `Accept` header is never quoted. See [#422](https://github.com/phax/phase4/issues/422)
 * Deprecated `IHttpPoster.isQuoteHttpHeaders()` / `setQuoteHttpHeaders(boolean)` and `BasicHttpPoster.DEFAULT_QUOTE_HTTP_HEADERS` for removal. Quoting was always disabled by default, because it breaks the multipart `Content-Type` header of MIME messages and some receivers (e.g. Oxalis) reject quoted header values
+* The NRR (`NonRepudiationInformation`) of a received AS4 Receipt is now validated strictly by default: if it does not match the DSig references of the sent UserMessage, `sendMessageAndCheckForReceipt` returns `INVALID_SIGNAL_MESSAGE_RECEIVED` instead of `SUCCESS`.
+  Until now the mismatch was only logged. Use the new configuration property `phase4.outgoing.strict.receiptnrr` (default `true`) or the builder method `strictReceiptNrr(false)` to return to the lenient behaviour.
+  Also, every sent reference must now be matched by exactly one received reference, so that duplicate received references can no longer cover up a missing one. See [#424](https://github.com/phax/phase4/issues/424)
 
 v5.0.0-rc1 - 2026-11-30
 * Requires Java 21 as the minimum version

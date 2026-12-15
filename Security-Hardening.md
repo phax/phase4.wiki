@@ -62,6 +62,11 @@ The HTTP response to an outgoing message is read into memory.
 **`phase4.outgoing.response.maxsize.bytes`** (default `104857600`, 100 MB) limits its size, so that a malicious or broken peer cannot exhaust the memory of the sender.
 A larger response is rejected and never retried. A value &lt; 0 disables the check - do not do this in production.
 
+## Outgoing messages: Receipt NRR validation
+
+**`phase4.outgoing.strict.receiptnrr`** (default `true`) lets `sendMessageAndCheckForReceipt` fail with `INVALID_SIGNAL_MESSAGE_RECEIVED`, if the NRR of the received Receipt does not match the DSig references of the sent UserMessage.
+Keep it enabled, because a Receipt with a non-matching NRR is no proof that the receiver got the message as it was sent.
+
 ## Replay protection
 
 phase4 detects duplicate incoming messages based on the AS4 message ID.
