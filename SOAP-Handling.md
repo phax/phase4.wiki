@@ -35,6 +35,20 @@ The SOAP version is also part of the PMode, in `PModeLegProtocol` (see `getSoapV
 Marshalling of the SOAP envelope is done via the classes `Soap11EnvelopeMarshaller` and `Soap12EnvelopeMarshaller` (package `com.helger.phase4.marshaller`), that work on the JAXB generated classes in the packages `com.helger.phase4.soap11` and `com.helger.phase4.soap12`.
 For "SOAP with Attachments" the class `AS4SoapMimeMultipart` (package `com.helger.phase4.messaging.mime`) creates a `multipart/related` MIME message and adds the `type` parameter with the MIME type of the used SOAP version to the `Content-Type` header - as required by RFC 2387. No `charset` parameter is added to the multipart `Content-Type` (see [#263](https://github.com/phax/phase4/issues/263)).
 
+Since v5.0.0 every outgoing AS4 request (User Messages, Pull Requests, other Signal Messages and asynchronous responses) carries an HTTP `Accept` header (see [#422](https://github.com/phax/phase4/issues/422)).
+It contains the MIME type of the used SOAP version (for plain SOAP responses), `multipart/related` (for MIME responses with attachments) and a low-priority `*/*;q=0.1`, as provided by `ESoapVersion.getHttpAcceptHeaderValue()`:
+
+| SOAP version | `Accept` header |
+|---|---|
+| `SOAP_12` (AS4 default) | `application/soap+xml, multipart/related, */*;q=0.1` |
+| `SOAP_11` | `text/xml, multipart/related, */*;q=0.1` |
+
+The header is optional according to SOAP 1.2 Part 2, section 7.1.4, so conforming receivers must not mind it.
+It avoids problems with web application firewalls that flag requests without an `Accept` header, such as rule `920300` of the OWASP Core Rule Set.
+The `*/*;q=0.1` entry keeps receivers that perform content negotiation from rejecting the request with HTTP 406 if they answer with a different media type.
+The default is only added if the custom HTTP headers of the built message do not contain an `Accept` header yet.
+To send a different value, use an HTTP customizer on the `BasicHttpPoster`: `BasicHttpPoster` applies the `Accept` header of the custom HTTP headers only after the customizer, and only if the customizer did not set one. The `Accept` header is never quoted, even if the deprecated `BasicHttpPoster.setQuoteHttpHeaders(true)` is used.
+
 ### Incoming messages
 
 For incoming messages the SOAP version is determined dynamically:
@@ -43,6 +57,9 @@ For incoming messages the SOAP version is determined dynamically:
 
 If the SOAP version cannot be determined, the message is not processed any further and no message processing callback is invoked.
 The problem is logged on error level - or on warning level only, if this is the response to an outgoing message that used a non-success HTTP status code, because such a body is most likely an infrastructure error page rather than an AS4 protocol violation (see [#378](https://github.com/phax/phase4/issues/378)).
+
+The HTTP `Accept` header of incoming requests is deliberately ignored: phase4 never answers with HTTP status code 406.
+SOAP 1.2 Part 2, section 7.5.2 defines no rules about `Accept` for the responding SOAP node.
 
 ## Incoming SOAP header processing
 

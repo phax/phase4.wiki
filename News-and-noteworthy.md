@@ -3,6 +3,10 @@
 v5.0.0 - work in progress
 * `CAS4Version` now reads the version via `BuildVersionInfo` from ph-commons
 * Requires at least ph-commons 12.9.2
+* Every outgoing AS4 request now carries an HTTP `Accept` header: `application/soap+xml, multipart/related, */*;q=0.1` for SOAP 1.2 and `text/xml, multipart/related, */*;q=0.1` for SOAP 1.1.
+  Certain web application firewalls (e.g. OWASP CRS rule `920300`) flag requests without an `Accept` header.
+  An `Accept` header set by the caller via the HTTP customizer takes precedence; the `Accept` header is never quoted. See [#422](https://github.com/phax/phase4/issues/422)
+* Deprecated `IHttpPoster.isQuoteHttpHeaders()` / `setQuoteHttpHeaders(boolean)` and `BasicHttpPoster.DEFAULT_QUOTE_HTTP_HEADERS` for removal. Quoting was always disabled by default, because it breaks the multipart `Content-Type` header of MIME messages and some receivers (e.g. Oxalis) reject quoted header values
 
 v5.0.0-rc1 - 2026-11-30
 * Requires Java 21 as the minimum version
