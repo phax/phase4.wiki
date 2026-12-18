@@ -3,6 +3,8 @@ This page contains everything necessary related to migrating phase4 versions
 
 ## Upgrade from 4.x to 5.x (in development)
 
+* Java 21 is now the minimum version (was Java 17).
+* ph-commons 12.9.3 is now the minimum version - applications that pin ph-commons must update it as well.
 * The usage of the configuration file `phase4.properties` and `private-phase4.properties` was removed.
   Use `application.properties` or `private-application.properties`, environment variables or system properties instead.
   `AS4Configuration.createPhase4ValueProvider()` was removed - use `ConfigFactory.createDefaultValueProvider()` instead.
@@ -83,6 +85,18 @@ This page contains everything necessary related to migrating phase4 versions
   * See [[Incoming Payload Streaming]] for details and examples
 * A received AS4 Receipt whose NRR does not match the DSig references of the sent UserMessage now lets `sendMessageAndCheckForReceipt` return `INVALID_SIGNAL_MESSAGE_RECEIVED` (before it returned `SUCCESS` and only logged an error).
   To keep the old behaviour, set the configuration property `phase4.outgoing.strict.receiptnrr=false` or call `strictReceiptNrr(false)` on the sender builder.
+* `IHttpPoster.isQuoteHttpHeaders()` / `setQuoteHttpHeaders(boolean)` and `BasicHttpPoster.DEFAULT_QUOTE_HTTP_HEADERS` were removed - HTTP header values are never quoted any more.
+  Remove all calls to `setQuoteHttpHeaders(...)`; custom `IHttpPoster` implementations must remove their overrides.
+  Quoting was disabled by default, so only callers that explicitly enabled it see a different behaviour.
+* Every outgoing AS4 request now carries an HTTP `Accept` header: `application/soap+xml, multipart/related, */*;q=0.1` for SOAP 1.2 and `text/xml, multipart/related, */*;q=0.1` for SOAP 1.1 (see [#422](https://github.com/phax/phase4/issues/422)).
+  Until now no `Accept` header was sent.
+  To send a different value, set it via the HTTP customizer of `BasicHttpPoster` (`setHttpCustomizer`) or via the custom HTTP headers - a value set by the customizer takes precedence.
+  Custom `IHttpPoster` implementations receive the header in the custom HTTP header map and must send it.
+* (Peppol, DBNAlliance, HR eDelivery) The JSON and XML representations of `Phase4PeppolSendingReport`, `Phase4DBNAllianceSendingReport` and `Phase4HREdeliverySendingReport` now contain the IDs of the C3 certificate check result and of the AS4 sending result instead of the Java enum constant names, e.g. `success` instead of `SUCCESS`, `transport-error` instead of `TRANSPORT_ERROR` and `valid` instead of `VALID`.
+  Code that parses or compares these values (including stored reports) must use the IDs, e.g. via `EAS4UserMessageSendResult.getFromIDOrNull(...)`.
+* The WSS4J callback handler `AS4KeyStoreCallbackHandler` now only provides key passwords for the usages `DECRYPT` and `SIGNATURE`.
+  All other password callbacks (e.g. for a WSS UsernameToken) are ignored with a warning - use a custom callback handler for them.
+* An incoming AS4 ping message is no longer passed to the SPIs if errors occurred before or if it is a dismissed duplicate, even if the AS4 profile wants ping messages to be passed to the SPIs.
 
 ## Upgrade from 4.8.x to 4.9.x (current)
 

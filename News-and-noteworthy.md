@@ -6,12 +6,20 @@ v5.0.0 - work in progress
 * Every outgoing AS4 request now carries an HTTP `Accept` header: `application/soap+xml, multipart/related, */*;q=0.1` for SOAP 1.2 and `text/xml, multipart/related, */*;q=0.1` for SOAP 1.1.
   Certain web application firewalls (e.g. OWASP CRS rule `920300`) flag requests without an `Accept` header.
   An `Accept` header set by the caller via the HTTP customizer takes precedence; the `Accept` header is never quoted. See [#422](https://github.com/phax/phase4/issues/422)
-* Deprecated `IHttpPoster.isQuoteHttpHeaders()` / `setQuoteHttpHeaders(boolean)` and `BasicHttpPoster.DEFAULT_QUOTE_HTTP_HEADERS` for removal. Quoting was always disabled by default, because it breaks the multipart `Content-Type` header of MIME messages and some receivers (e.g. Oxalis) reject quoted header values
+* Removed `IHttpPoster.isQuoteHttpHeaders()` / `setQuoteHttpHeaders(boolean)` and `BasicHttpPoster.DEFAULT_QUOTE_HTTP_HEADERS` (breaking change). HTTP header values are never quoted any more. Quoting was always disabled by default, because it breaks the multipart `Content-Type` header of MIME messages and some receivers (e.g. Oxalis) reject quoted header values
 * The NRR (`NonRepudiationInformation`) of a received AS4 Receipt is now validated strictly by default: if it does not match the DSig references of the sent UserMessage, `sendMessageAndCheckForReceipt` returns `INVALID_SIGNAL_MESSAGE_RECEIVED` instead of `SUCCESS`.
   Until now the mismatch was only logged. Use the new configuration property `phase4.outgoing.strict.receiptnrr` (default `true`) or the builder method `strictReceiptNrr(false)` to return to the lenient behaviour.
   Also, every sent reference must now be matched by exactly one received reference, so that duplicate received references can no longer cover up a missing one. See [#424](https://github.com/phax/phase4/issues/424)
 * Values controlled by the remote party (e.g. AS4 message ID, PartyId, Service, Action, Content-ID, SBDH/XHE values, SOAP Fault texts of the response) are now escaped before they are logged (`\r`, `\n`, `\t` and `\uXXXX` for other control characters), using `LogEscapeHelper` from ph-commons 12.9.3.
   This prevents forged log entries (log injection, CWE-117). The values sent on the wire are not changed. See [#425](https://github.com/phax/phase4/issues/425)
+* The JSON and XML representations of `Phase4PeppolSendingReport`, `Phase4DBNAllianceSendingReport` and `Phase4HREdeliverySendingReport` now contain the IDs of the C3 certificate check result and of the AS4 sending result instead of the Java enum constant names (e.g. `success` instead of `SUCCESS`, `transport-error` instead of `TRANSPORT_ERROR`, `valid` instead of `VALID`).
+  Consumers that evaluate these values must be adapted.
+* `MessageHelperMethods.setCustomMessageIDSuffix` and `getCustomMessageIDSuffix` are now thread-safe
+* `MetaAS4Manager.setFactory` / `getFactory` / `getTimestampMgr` and `AS4ResourceHelper.setTempDir` / `getTempDir` are now thread-safe
+* Fixed a race condition in the phase4 Peppol server webapp: when several outgoing HTTP clients were created at the same time on startup, the configured outbound HTTP proxy could be skipped for some of them
+* `AS4RawResponseConsumerWriteToFile.setFileOpenCallback` is now annotated `@Nullable`, as documented
+* The build now runs the forbidden-apis checks
+* Added the missing thread-safety annotations (`@Immutable`, `@ThreadSafe`, `@NotThreadSafe`) to public classes and the missing `@ReturnsMutableCopy` / `@ReturnsMutableObject` annotations to methods returning collections or arrays
 
 v5.0.0-rc1 - 2026-11-30
 * Requires Java 21 as the minimum version

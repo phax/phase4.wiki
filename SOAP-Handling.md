@@ -47,7 +47,7 @@ The header is optional according to SOAP 1.2 Part 2, section 7.1.4, so conformin
 It avoids problems with web application firewalls that flag requests without an `Accept` header, such as rule `920300` of the OWASP Core Rule Set.
 The `*/*;q=0.1` entry keeps receivers that perform content negotiation from rejecting the request with HTTP 406 if they answer with a different media type.
 The default is only added if the custom HTTP headers of the built message do not contain an `Accept` header yet.
-To send a different value, use an HTTP customizer on the `BasicHttpPoster`: `BasicHttpPoster` applies the `Accept` header of the custom HTTP headers only after the customizer, and only if the customizer did not set one. The `Accept` header is never quoted, even if the deprecated `BasicHttpPoster.setQuoteHttpHeaders(true)` is used.
+To send a different value, use an HTTP customizer on the `BasicHttpPoster`: `BasicHttpPoster` applies the `Accept` header of the custom HTTP headers only after the customizer, and only if the customizer did not set one. HTTP header values, including the `Accept` header, are never quoted.
 
 ### Incoming messages
 
