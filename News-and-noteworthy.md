@@ -5,17 +5,26 @@ v5.0.0 - work in progress
 * Requires at least ph-commons 12.9.3
 * Every outgoing AS4 request now carries an HTTP `Accept` header: `application/soap+xml, multipart/related, */*;q=0.1` for SOAP 1.2 and `text/xml, multipart/related, */*;q=0.1` for SOAP 1.1.
   Certain web application firewalls (e.g. OWASP CRS rule `920300`) flag requests without an `Accept` header.
-  An `Accept` header set by the caller via the HTTP customizer takes precedence; the `Accept` header is never quoted. See [#422](https://github.com/phax/phase4/issues/422)
-* Removed `IHttpPoster.isQuoteHttpHeaders()` / `setQuoteHttpHeaders(boolean)` and `BasicHttpPoster.DEFAULT_QUOTE_HTTP_HEADERS` (breaking change). HTTP header values are never quoted any more. Quoting was always disabled by default, because it breaks the multipart `Content-Type` header of MIME messages and some receivers (e.g. Oxalis) reject quoted header values
+  An `Accept` header set by the caller via the HTTP customizer takes precedence; the `Accept` header is never quoted.
+  See [#422](https://github.com/phax/phase4/issues/422)
+* Removed `IHttpPoster.isQuoteHttpHeaders()` / `setQuoteHttpHeaders(boolean)` and `BasicHttpPoster.DEFAULT_QUOTE_HTTP_HEADERS` (breaking change). HTTP header values are never quoted any more.
+  Quoting was always disabled by default, because it breaks the multipart `Content-Type` header of MIME messages and some receivers (e.g. Oxalis) reject quoted header values
 * The NRR (`NonRepudiationInformation`) of a received AS4 Receipt is now validated strictly by default: if it does not match the DSig references of the sent UserMessage, `sendMessageAndCheckForReceipt` returns `INVALID_SIGNAL_MESSAGE_RECEIVED` instead of `SUCCESS`.
-  Until now the mismatch was only logged. Use the new configuration property `phase4.outgoing.strict.receiptnrr` (default `true`) or the builder method `strictReceiptNrr(false)` to return to the lenient behaviour.
-  Also, every sent reference must now be matched by exactly one received reference, so that duplicate received references can no longer cover up a missing one. See [#424](https://github.com/phax/phase4/issues/424)
+  Until now the mismatch was only logged.
+  Use the new configuration property `phase4.outgoing.strict.receiptnrr` (default `true`) or the builder method `strictReceiptNrr(false)` to return to the lenient behaviour.
+  Also, every sent reference must now be matched by exactly one received reference, so that duplicate received references can no longer cover up a missing one.
+  See [#424](https://github.com/phax/phase4/issues/424)
 * Values controlled by the remote party (e.g. AS4 message ID, PartyId, Service, Action, Content-ID, SBDH/XHE values, SOAP Fault texts of the response) are now escaped before they are logged (`\r`, `\n`, `\t` and `\uXXXX` for other control characters), using `LogEscapeHelper` from ph-commons 12.9.3.
-  This prevents forged log entries (log injection, CWE-117). The values sent on the wire are not changed. See [#425](https://github.com/phax/phase4/issues/425)
+  This prevents forged log entries (log injection, CWE-117).
+  The values sent on the wire are not changed.
+  See [#425](https://github.com/phax/phase4/issues/425)
 * The JSON and XML representations of `Phase4PeppolSendingReport`, `Phase4DBNAllianceSendingReport` and `Phase4HREdeliverySendingReport` now contain the IDs of the C3 certificate check result and of the AS4 sending result instead of the Java enum constant names (e.g. `success` instead of `SUCCESS`, `transport-error` instead of `TRANSPORT_ERROR`, `valid` instead of `VALID`).
   Consumers that evaluate these values must be adapted.
 * `MessageHelperMethods.setCustomMessageIDSuffix` and `getCustomMessageIDSuffix` are now thread-safe
 * `MetaAS4Manager.setFactory` / `getFactory` / `getTimestampMgr` and `AS4ResourceHelper.setTempDir` / `getTempDir` are now thread-safe
+* Fixed a race condition in `AS4CryptoFactoryInMemoryKeyStore.getCrypto` (and therefore `AS4CryptoFactoryConfiguration`): when called concurrently for the first time, another thread could get the WSS4J `Crypto` instance before its key store and trust store were set
+* Added `AS4CryptoFactoryInMemoryKeyStore.setCACertsPassword(String)` / `getCACertsPassword()` to use a Java runtime trust store (cacerts) whose password is not `changeit`. It is only used if no trust store is configured
+* (Peppol) Added the class `AS4PeppolConfiguration` (in `phase4-profile-peppol`) with constants and getters for the configuration properties `phase4.peppol.inbound.reject-on-non-compliance` and `phase4.peppol.inbound.check-seat-id`
 * Fixed a race condition in the phase4 Peppol server webapp: when several outgoing HTTP clients were created at the same time on startup, the configured outbound HTTP proxy could be skipped for some of them
 * `AS4RawResponseConsumerWriteToFile.setFileOpenCallback` is now annotated `@Nullable`, as documented
 * The build now runs the forbidden-apis checks
@@ -59,7 +68,8 @@ v5.0.0-rc1 - 2026-11-30
 * Removed the configuration property `phase4.http.response.accept.allstatuscodes` - all HTTP response status codes are always processed
   * Removed the class `AS4SoapFaultException`, because it was only thrown if the property was disabled
 * The configuration property `phase4.incoming.security.enforcepmode` is now `true` by default
-* Added the configuration property `phase4.outgoing.response.maxsize.bytes` to limit the size of the HTTP response to an outgoing message that is read into memory. The default is 100 MB.
+* Added the configuration property `phase4.outgoing.response.maxsize.bytes` to limit the size of the HTTP response to an outgoing message that is read into memory.
+  The default is 100 MB.
   A larger response leads to the new `AS4HttpResponseTooLargeException`, which is never retried.
   Added `GenericAS4HttpResponseHandler.getEntityBytes(...)` and `getEntityString(...)`, which replace the deprecated `EntityUtils.toByteArray(HttpEntity)` and `EntityUtils.toString(HttpEntity)` and, unlike `EntityUtils.toByteArray(HttpEntity, int)` and `EntityUtils.toString(HttpEntity, int)`, never silently truncate the response
 * Added `IAS4Profile.getIncomingSignatureRequirement()` and `getIncomingEncryptionRequirement()` so that an AS4 profile can require or forbid the signature and the encryption of incoming UserMessages.
