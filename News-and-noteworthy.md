@@ -23,6 +23,8 @@ v5.0.0 - work in progress
 * `MessageHelperMethods.setCustomMessageIDSuffix` and `getCustomMessageIDSuffix` are now thread-safe
 * `MetaAS4Manager.setFactory` / `getFactory` / `getTimestampMgr` and `AS4ResourceHelper.setTempDir` / `getTempDir` are now thread-safe
 * Fixed a race condition in `AS4CryptoFactoryInMemoryKeyStore.getCrypto` (and therefore `AS4CryptoFactoryConfiguration`): when called concurrently for the first time, another thread could get the WSS4J `Crypto` instance before its key store and trust store were set
+* Removed the undocumented test-only configuration property `as4.internal.no.custom.content.in.receipt`. Receipts now always contain the phase4 marker and, without non-repudiation information, the original UserMessage
+* Added the `AS4Configuration` constants `PROPERTY_PHASE4_DEFAULT_PROFILE`, `PROPERTY_PHASE4_PROFILE_LEGACY`, `PROPERTY_PHASE4_DUMP_PATH`, `PROPERTY_PHASE4_ENDPOINT_ADDRESS`, `PROPERTY_PHASE4_ERRORMSG_INCLUDE_STACKTRACES` and `PROPERTY_PHASE4_COMPATIBILITY_DOMIBUS` (with the respective `DEFAULT_` constants) for configuration properties that had none
 * Added `AS4CryptoFactoryInMemoryKeyStore.setCACertsPassword(String)` / `getCACertsPassword()` to use a Java runtime trust store (cacerts) whose password is not `changeit`. It is only used if no trust store is configured
 * (Peppol) Added the class `AS4PeppolConfiguration` (in `phase4-profile-peppol`) with constants and getters for the configuration properties `phase4.peppol.inbound.reject-on-non-compliance` and `phase4.peppol.inbound.check-seat-id`
 * Fixed a race condition in the phase4 Peppol server webapp: when several outgoing HTTP clients were created at the same time on startup, the configured outbound HTTP proxy could be skipped for some of them
