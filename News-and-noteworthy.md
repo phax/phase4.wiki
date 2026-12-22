@@ -1,6 +1,9 @@
 ## Releases
 
 v5.0.0 - work in progress
+* Added `ESmpLookupErrorCode` and `Phase4SMPException.getErrorCode()` / `isNegativeAnswer()`, so that callers can tell a missing SMP registration (`NO_SERVICE_METADATA`, `NO_MATCHING_ENDPOINT`) apart from an unusable SMP (`SMP_UNAVAILABLE`) without evaluating the exception message.
+  The constructors of `Phase4SMPException` without an error code were removed (they are deprecated in 4.9.4).
+  See [phoss-ap#158](https://github.com/phax/phoss-ap/issues/158)
 * `CAS4Version` now reads the version via `BuildVersionInfo` from ph-commons
 * Requires at least ph-commons 12.9.3
 * Every outgoing AS4 request now carries an HTTP `Accept` header: `application/soap+xml, multipart/related, */*;q=0.1` for SOAP 1.2 and `text/xml, multipart/related, */*;q=0.1` for SOAP 1.1.
@@ -105,6 +108,11 @@ v5.0.0-rc1 - 2026-11-30
   See the new page [[Telemetry]] for the details.
 * The internal WSS4J callback handler `AS4KeyStoreCallbackHandler` now only provides key passwords for the usages `DECRYPT` and `SIGNATURE` - all other password callbacks (e.g. for a WSS UsernameToken) are no longer answered
 * Updated to ph-commons 12.9.0 and peppol-commons 13.4.0
+
+v4.9.4 - work in progress
+* Added `ESmpLookupErrorCode` and `Phase4SMPException.getErrorCode()` / `isNegativeAnswer()`, so that callers can tell a missing SMP registration (`NO_SERVICE_METADATA`, `NO_MATCHING_ENDPOINT`) apart from an unusable SMP (`SMP_UNAVAILABLE`) without evaluating the exception message.
+  The constructors of `Phase4SMPException` without an error code are deprecated.
+  See [phoss-ap#158](https://github.com/phax/phoss-ap/issues/158)
 
 v4.9.3 - 2026-11-27
 * The internal WSS4J callback handler `AS4KeyStoreCallbackHandler` now only provides key passwords for the usages `DECRYPT` and `SIGNATURE` - all other password callbacks (e.g. for a WSS UsernameToken) are no longer answered

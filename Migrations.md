@@ -27,6 +27,7 @@ This page contains everything necessary related to migrating phase4 versions
   * `AS4IncomingMessageMetadata`: `setRemoteTlsCerts(X509Certificate[])` - use `setRemoteTlsClientCerts(X509Certificate[])` instead
   * `IHttpPoster` and `BasicHttpPoster`: the overloads of `sendGenericMessage` and `sendGenericMessageWithRetries` without the `Consumer<AS4ConnectionDetails>` parameter - pass `null` as the last parameter instead.
     The overloads with the consumer parameter no longer have a default implementation in `IHttpPoster`, so custom implementations must implement them.
+  * `Phase4SMPException`: the constructors without `ESmpLookupErrorCode` (deprecated in 4.9.4) - pass the error code as the first parameter instead
   * `WSS4JAttachment`: `createIncomingFileAttachment(MimeBodyPart, AS4ResourceHelper)` - use `createIncomingFileAttachment(AS4IncomingMimePart, AS4ResourceHelper)` instead
   * `Phase4PeppolSender`: `REGEX_SEAT_ID` - use `PeppolIdentifierHelper.REGEX_SEAT_ID` instead
   * `Phase4PeppolSender`: the version of `createSBDH` without the `MLS_TO` and `MLS_TYPE` parameters - pass `null` for both instead
