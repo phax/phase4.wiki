@@ -1,6 +1,13 @@
 ## Releases
 
 v5.0.0 - work in progress
+* All AS4 `*HttpClientSettings` classes now derive from the new class `Phase4HttpClientSettings`, which disables the cookie management of the HTTP client, because AS4 is stateless.
+  A long living HTTP client otherwise keeps sending outdated cookies, that some firewalls answer with unexpected responses.
+  `BasicHttpPoster.createDefaultHttpClientFactory ()` uses it as well.
+  The CRL downloads (`Phase4PeppolCRLHttpClientSettings`, `DBNAllianceCRLDownloader` and `HREDeliveryCRLDownloader`) keep using cookies.
+  Cookies can be enabled again via `setCookieManagementEnabled (true)`.
+  See [phoss-ap#160](https://github.com/phax/phoss-ap/issues/160)
+* Requires at least ph-web 11.5.3
 * Added `ESmpLookupErrorCode` and `Phase4SMPException.getErrorCode()` / `isNegativeAnswer()`, so that callers can tell a missing SMP registration (`NO_SERVICE_METADATA`, `NO_MATCHING_ENDPOINT`) apart from an unusable SMP (`SMP_UNAVAILABLE`) without evaluating the exception message.
   The constructors of `Phase4SMPException` without an error code were removed (they are deprecated in 4.9.4).
   See [phoss-ap#158](https://github.com/phax/phoss-ap/issues/158)
@@ -110,6 +117,13 @@ v5.0.0-rc1 - 2026-11-30
 * Updated to ph-commons 12.9.0 and peppol-commons 13.4.0
 
 v4.9.4 - work in progress
+* All AS4 `*HttpClientSettings` classes now derive from the new class `Phase4HttpClientSettings`, which disables the cookie management of the HTTP client, because AS4 is stateless.
+  A long living HTTP client otherwise keeps sending outdated cookies, that some firewalls answer with unexpected responses.
+  `BasicHttpPoster.createDefaultHttpClientFactory ()` uses it as well.
+  The CRL downloads (`Phase4PeppolCRLHttpClientSettings`, `DBNAllianceCRLDownloader` and `HREDeliveryCRLDownloader`) keep using cookies.
+  Cookies can be enabled again via `setCookieManagementEnabled (true)`.
+  See [phoss-ap#160](https://github.com/phax/phoss-ap/issues/160)
+* Requires at least ph-web 11.5.3
 * Added `ESmpLookupErrorCode` and `Phase4SMPException.getErrorCode()` / `isNegativeAnswer()`, so that callers can tell a missing SMP registration (`NO_SERVICE_METADATA`, `NO_MATCHING_ENDPOINT`) apart from an unusable SMP (`SMP_UNAVAILABLE`) without evaluating the exception message.
   The constructors of `Phase4SMPException` without an error code are deprecated.
   See [phoss-ap#158](https://github.com/phax/phoss-ap/issues/158)
